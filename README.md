@@ -137,11 +137,17 @@ the page where an admin sees what each extension may do.
 
 <br /><br />
 
-<img src="images/admin-roles.png" alt="The roles and permissions matrix in the admin console" width="860" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/admin-roles-dark.png" />
+  <img src="images/admin-roles.png" alt="The roles and permissions matrix in the admin console" width="860" />
+</picture>
 
 <br /><br />
 
-<img src="images/admin-extensions.png" alt="The extensions page, showing what each extension may do" width="860" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/admin-extensions-dark.png" />
+  <img src="images/admin-extensions.png" alt="The extensions page, showing what each extension may do" width="860" />
+</picture>
 
 </div>
 
