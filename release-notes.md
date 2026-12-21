@@ -22,6 +22,11 @@ Changes on the way to the next release.
 - **Restoring a backup empties the database first**, so going back to an earlier version leaves
   nothing a newer one added behind.
 
+- **No call buttons without a media server.** A server that runs without LiveKit no longer
+  shows the call and meeting buttons, which could only answer that calls are not set up.
+- **Dutch keeps the usual IT words.** The Dutch interface says thread, workspace, direct message,
+  call and audit log, as Dutch teams do, and names the Enterprise features as the site does.
+
 **Action needed:** with Docker Compose, take the new `docker-compose.yml` and `.env.example`
 from the deploy files; your `.env` keeps working as it is.
 
