@@ -10,6 +10,14 @@ any in between, before you [upgrade](upgrade-guide.md). Anything you must do is 
 
 Changes on the way to the next release.
 
+- **Themes and display.** Four themes (light, dark and a high-contrast version of each), a theme
+  of your own with its accent and tint, and choices for spacing, text size, motion, the key that
+  sends, how names are shown and whether pictures start folded. They follow you to every device
+  ([Theme and display](user-guide.md#theme-and-display)).
+- **Your organisation's brand.** A sign-in picture, a default theme and links to your own terms,
+  privacy statement and help. With Enterprise also a style sheet, a home page, your own name in
+  place of Relay's, the themes people may choose and a theme per team
+  ([Own brand](operate.md#own-brand)).
 - **Enterprise features stop when a licence lapses.** WhatsApp, SMS and Telegram channels no
   longer take messages in or send agents' replies out without a valid licence, and the audit
   stream, scheduled compliance exports and connected-workspace delivery wait until there is one
@@ -22,13 +30,19 @@ Changes on the way to the next release.
 - **Restoring a backup empties the database first**, so going back to an earlier version leaves
   nothing a newer one added behind.
 
+- **Extensions without a network, also in the image.** The image ran on a version of Node.js that
+  left the network open to extensions; it now runs on Node.js 26, which closes it, and Relay starts
+  no extension on a version that cannot.
+- **Recordings that always end.** Stopping a recording right after it started could be missed and
+  leave it running; Relay now asks until it has ended. A recording that reaches a limit is kept.
 - **No call buttons without a media server.** A server that runs without LiveKit no longer
   shows the call and meeting buttons, which could only answer that calls are not set up.
 - **Dutch keeps the usual IT words.** The Dutch interface says thread, workspace, direct message,
   call and audit log, as Dutch teams do, and names the Enterprise features as the site does.
 
 **Action needed:** with Docker Compose, take the new `docker-compose.yml` and `.env.example`
-from the deploy files; your `.env` keeps working as it is.
+from the deploy files; your `.env` keeps working as it is. To use Own brand, ask for your licence
+to be issued again: one made before this version does not name it.
 
 ## 0.2.0 (25 November 2026)
 

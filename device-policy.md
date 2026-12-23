@@ -8,13 +8,13 @@ after a second factor and through single sign-on. People who are already signed 
 
 ## Rules
 
-- **Who may sign in from** — web browsers, the desktop app, phones and tablets. The kind of
+- **Allowed device types** — web browsers, the desktop app, phones and tablets. The kind of
   device is read from the browser's user agent. A determined person can fake it, so treat this as
   a guard rail rather than a lock. You cannot save a policy that excludes the device you are using.
-- **Devices signed in at once per person** — 0 means no limit. A device counts while it has a
+- **Maximum devices per user** — 0 means no limit. A device counts while it has a
   live session. Over the limit, the person must sign out on another device first. Someone who
   has lost a device can ask an administrator to sign them out everywhere.
-- **New devices must be confirmed by email** — the first sign-in from a browser or app sends the
+- **Email confirmation for new devices** — the first sign-in from a browser or app sends the
   person a link. Once they open the link and confirm, they sign in again. A device stays
   confirmed after that. This needs a mail server, and accounts without an email address cannot
   confirm new devices. The device on which an account was created is trusted from the start.
@@ -23,7 +23,7 @@ after a second factor and through single sign-on. People who are already signed 
 
 Three more rules are carried out by Relay for Android and for iPhone and iPad:
 
-- **Opening the app needs fingerprint, face or passcode** — the app stays covered until the
+- **App lock with fingerprint, face or passcode** — the app stays covered until the
   person unlocks it with what their device offers, each time they come back to it. Without
   this rule people can still switch the lock on for themselves.
 - **Block screenshots and screen recording** — the app's screen cannot be captured and is

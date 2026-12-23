@@ -44,17 +44,17 @@ and each reply after the message it answers.
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `user`    | `id`, `username`, `email` (optional; matches an existing account), `displayName`, `deactivated` (a person who left: kept as author, cannot sign in), `bot`                                                                                                                                                      |
 | `team`    | `id`, `name`, `description`, `members` (user ids)                                                                                                                                                                                                                                                               |
-| `room`    | `id`, `kind` (`channel` anyone may join, `private`, or `direct` for a conversation between people), `name` (not for `direct`), `topic`, `team` (a team id), `members` (user ids), `archived`                                                                                                                    |
+| `room`    | `id`, `kind` (`channel` anyone may join, `private`, or `direct` for messages between people), `name` (not for `direct`), `topic`, `team` (a team id), `members` (user ids), `archived`                                                                                                                          |
 | `message` | `id`, `room`, `author`, `at` (date and time with its offset, such as `2024-03-01T09:30:00Z`), `text` (Markdown), `thread` (the id of the message it answers), `reactions` (a list of `{ "emoji": "thumbsup", "by": [user ids] }`; an emoji or its short name), `files` (a list of `{ "name", "path", "type" }`) |
 
 Names are adjusted when they are taken: a second room called `general` becomes `general-2`.
-Files must be of a type the workspace allows (**Settings → Files**). Anything Relay cannot use
+Files must be of a type the workspace allows (**Administration → Messages and files**). Anything Relay cannot use
 is reported with the line it is on and the reason, and the rest is imported.
 
 ## Worked example
 
 A small team moving from another system: two people, a team with one channel, a direct
-conversation, and a short history with a thread, a reaction and a file. The file `notes.txt` sits
+message, and a short history with a thread, a reaction and a file. The file `notes.txt` sits
 in the `.zip` under `files/`.
 
 ```jsonl
@@ -70,5 +70,5 @@ in the `.zip` under `files/`.
 
 Tried first, the report says it would create 2 people, 1 team, 2 rooms, 3 messages, 1 reaction
 and 1 file, and changes nothing. Imported, `#engine-design` sits in the _Engine_ team with Ada's
-reply in the thread under Charles's message, and Ada and Charles have their direct conversation.
+reply in the thread under Charles's message, and Ada and Charles have their direct message.
 Running the same file again reports all eight records as already imported.

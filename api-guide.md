@@ -23,7 +23,7 @@ administrator doing that for you, also ends your tokens.
 A **bot** is an account for an integration. An administrator creates it under
 _Administration → Integrations_ and gets its token once; add the bot to the rooms it should work in.
 
-Every example starts with this small helper. Set `RELAY_URL` to your Relay's address and
+Every example starts with this small helper. Set `RELAY_URL` to your Relay's URL and
 `RELAY_TOKEN` to a token with the `read` and `write` scopes.
 
 ```js prelude
@@ -134,7 +134,7 @@ console.log(`Uploaded ${posted.attachments[0].name} (${posted.attachments[0].siz
 ## Post from another system with an incoming webhook
 
 An administrator creates an incoming webhook for a room under _Administration → Integrations_
-(or with the API, as here, using a token with the `admin` scope). Its address contains a secret;
+(or with the API, as here, using a token with the `admin` scope). Its URL contains a secret;
 anything that can make an HTTP request can post with it, no token needed.
 
 Cards (`embeds`) have a title, Markdown text, a link, a colour and fields.
@@ -228,7 +228,7 @@ the answer in the room; by default only the person who ran it sees it. For a cli
 
 Relay has a Model Context Protocol endpoint at `/api/v1/mcp`, so an AI tool that speaks the
 protocol can list your rooms, read them, search them and post in them. Make a personal access
-token under _Settings → API tokens_ and give the tool the address and the token:
+token under _Settings → API tokens_ and give the tool the URL and the token:
 
 ```json
 {

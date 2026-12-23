@@ -30,10 +30,10 @@ Docker Compose is one point of failure by nature, and is recovered from backups.
 - **Files:** S3-compatible storage (`STORAGE_DRIVER=s3`); a local volume serves one instance
   only. Use a provider or setup that replicates across zones.
 - **Postgres:** a managed database with automatic failover, or a cluster operator such as
-  CloudNativePG or Patroni with at least one synchronous standby. Give Relay the address that
+  CloudNativePG or Patroni with at least one synchronous standby. Give Relay the URL that
   always points at the current primary. A separate read replica (`DATABASE_REPLICA_URL`) spreads
   reading load; when it is unreachable Relay reads from the primary.
-- **Valkey:** a managed Valkey or Redis with automatic failover, behind one address. Relay needs
+- **Valkey:** a managed Valkey or Redis with automatic failover, behind one URL. Relay needs
   it to answer: while it is down, `/readyz` reports not ready.
 - **LiveKit:** sized and made redundant separately; calls in progress end when their LiveKit node
   stops, and people rejoin.

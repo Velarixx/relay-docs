@@ -5,104 +5,333 @@
 Relay is your organisation's chat: channels for teams and topics, private rooms, direct
 messages, calls, and the chat window customers use on your website.
 
+## Finding your way
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chat-dark.png" />
+  <img src="images/chat-light.png" alt="Relay with the bar at the top, the areas and the room list at the left, and a channel in the middle" width="860" />
+</picture>
+
+</div>
+
+Every page of Relay is laid out the same way:
+
+- **The bar at the top** has the search field in the middle. At the right are **People**, the
+  bell for **Activity**, and your picture. Your picture opens your own menu: your status and
+  availability, your profile, **Settings**, the theme, the keyboard shortcuts, help and signing
+  out.
+- **The areas** are the icons at the far left: **Chat**, and when you may use them **Customer
+  conversations**, **Workflows** and **Administration**. An area that is not yours to use is not
+  shown.
+- **The room list** is beside the areas: **Threads**, **Drafts** and **Saved** at the top, then
+  your rooms in sections.
+- **The room** you opened fills the middle: its name and actions at the top, the messages, and
+  the message box at the bottom.
+- **One panel** opens at the right when you ask for it: a thread, the room's details, or a
+  customer's details. Opening another one replaces it; the cross closes it.
+
+Pictures in this guide follow your device: light by day, dark when your device is set to dark.
+
 ## Getting started
 
 - **Sign in** with the username or email and password you chose, or with your organisation's
   single sign-on button. If your admin requires it, you also set up two-factor sign-in with an
   authenticator app, email codes or recovery codes.
-- **Your profile** (account menu → Settings): name, picture, language (English, Nederlands, Deutsch, Français or Español),
-  light or dark theme, and notification preferences.
-- **Your status**: set a short status with an emoji, and choose automatic, away, busy or
-  appear offline. Relay marks you away by itself when you are idle.
+- **Your settings** are in the menu under your picture, under **Settings**: your name and
+  picture, language (English, Nederlands, Deutsch, Français or Español), notifications and
+  more; see [Your settings](#your-settings). **Theme**, in the same menu, is light, dark, a
+  high-contrast version of either, or **Match system**.
+- **Your status**: **Set a status…** in that menu sets a short status with an emoji, and
+  **Availability** chooses automatic, away, busy or appear offline. Relay marks you away by
+  itself when you are idle. The statuses you used last, and those your workspace suggests, are one
+  click away in the same window.
 
 ## Rooms
 
-- **Channels** are open to everyone in the workspace; find them in the **Directory**.
-- **Private rooms** are for invited members only.
-- **Direct messages** are one-to-one or small group conversations.
-- **Teams** group rooms together; joining a team can add you to its rooms.
+- **Channels** are open to everyone in the workspace. **Browse channels**, under the plus
+  above the room list, lists them all with their members and topic and marks the ones you
+  are in. Open one to read it first, or choose **Join**. **Archived** shows the channels that
+  are no longer in use; they can still be read.
+- **Channels anyone can read**: your admins can open a channel to people without an account. A line
+  in the room tells you so; what you write there, with your name, can be read outside.
+- **Private rooms** are for invited members only. An owner can let a private room be found:
+  others then see its name and topic under **Browse channels** and choose **Ask to join**.
+  The owners and moderators see the request above the messages and let the person in or not.
+- **Channels with a password** can be found by everyone; reading and joining take the
+  password. Its members can tell you what it is.
+- **Direct messages** are between two people or a small group. Anyone in a group message can
+  turn it into a private room under **Room details**. **Notes to yourself**, under
+  **New message**, is a place only you can see.
+- **Teams** group rooms together; joining a team can add you to its rooms. In **Room
+  settings** an owner moves a room into a team, or turns the room itself into one.
 - **Discussions** split a topic off from a room or a message into its own room.
 - **Broadcast rooms** are for announcements: only owners and moderators post; others reply
   in threads.
 
-The sidebar groups your rooms into favourites, channels and direct messages, shows unread
-counts and mentions, and can be sorted.
+The room list groups your rooms into sections (favourites, channels, private rooms, direct
+messages and sections of your own) under **Threads**, **Drafts** and **Saved**. Click a
+section's name to fold it; a folded section shows how many of its rooms are unread. The three
+buttons above the list are **Show unread only**, **Create or join** (the plus: a new room, a
+direct message, or **Browse channels**) and **Room list options**, which sorts the list by
+recent activity or by name. The menu at the end of a room's line adds it to your favourites
+or moves it to a section of your own. **Hide from the list** in the same menu takes a room out of
+sight until something new is said in it; search still finds it.
 
-- **Bookmarks**: the bar at the top of a room keeps links, files and messages; its moderators
-  add, name and order them (**Edit bookmarks**, or **Add to bookmarks** in a message's menu).
-- **Who may do what**: in **Room settings**, moderators choose who may post, reply in threads,
-  react, mention everyone and add people: everyone, everyone but guests, or moderators only.
-  If you may not post, the message box says why.
-- **Groups** such as `@design` are listed in the **Directory**. Mentioning a group notifies its
+The top of a room shows its name, the bell for your own notifications in that room, and its
+topic. Beside them are at most five actions: start a call, pinned messages, members, room
+details and **More**. Everything else you can do with the room is under **More**: threads,
+discussions, saved messages, files, a video call, a meeting, a bookmark, the room's settings
+and leaving it. On a narrow window the actions move into **More** so that the name stays
+whole; on a phone the top of a room is the way back, the name and **More**.
+
+- **Room details** open beside the messages, with tabs: **About** (topic, description, how
+  long messages are kept, who made the room and when), **Members**, **Pinned** and **Files**.
+  Files lists everything shared in the room, newest first, and finds a file by its name. A
+  thread opens in the same place, so one panel is open at a time.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/room-details-dark.png" />
+  <img src="images/room-details-light.png" alt="A channel with its room details open at the right: About, Members, Pinned and Files" width="860" />
+</picture>
+
+</div>
+
+- **Bookmarks**: a bar at the top of a room keeps links, files and messages. It appears with
+  the first bookmark, which a moderator adds with **More → Add a bookmark** or **Add to
+  bookmark bar** in a message's menu; **Edit bookmarks** names and orders them.
+- **Room settings** are a page of the room details, for the room's moderators, in sections:
+  **General** (name, topic, description, announcement), **Permissions**, **Notifications** and
+  **Danger zone** (archive and delete, for owners).
+- **Who may do what**: under **Permissions**, moderators choose who may post, reply in threads,
+  react and add people, and under **Notifications** who may mention everyone: everyone,
+  everyone but guests, or moderators only. If you may not post, the message box says why.
+- **Groups** such as `@design` are listed under **People**, on the **Groups** tab. Mentioning a group notifies its
   members in that room, and **Add** in a room's member list can add a whole group.
 
 ## Messages
 
 - Write in the box at the bottom and press **Enter** to send; **Shift+Enter** starts a new
-  line. Formatting: `**bold**`, `_italic_`, `` `code` ``, code blocks with three backticks,
-  lists, links, and `$math$`.
+  line. The bar above the text formats what you have selected: **bold**, _italic_,
+  strikethrough, hidden text, code, link, list, task list and quote. You can also type it:
+  `**bold**`, `_italic_`, `` `code` ``, code blocks with three backticks, lists, links, and
+  `$math$`.
+- **Tables** are typed with bars: a line `| Who | Hours |`, under it `|---|---|`, then a line
+  for each row. **Tasks** are `- [ ] to do` and `- [x] done`; edit the message to tick one.
+- **Hidden text** goes between double bars, `||like this||`. It shows once someone presses it,
+  and stays hidden in notifications and email.
+- **Pictures** from the web stand in the text with `![what it shows](https://…)`. Your server
+  fetches them, so the site they are on does not learn who read your message.
+- **`#name`** links to the room of that name for people who may see it. Any other `#word` is a
+  hashtag: press it to find every message with it.
+- **Times** written as `<2026-12-24T15:00Z>` show to each reader in their own time zone.
+- A block of code has a button that **copies** it.
+- The formatting **shows while you type**; the eye at the end of the bar previews the message as
+  others will see it.
+- Typing `#` suggests your rooms, as `@` suggests people. Name someone who is not in the room
+  and you are offered to add them. Naming `@all` or `@here` in a room of more than 20 members
+  asks first.
+- Text too long for one message is sent as a text file. In a direct message a line above
+  the box says when the other person gets no notifications right now.
+- **Quote part of a message**: select the words, then choose **Quote selected words** in the
+  message's menu.
+
+- Under the text are the icons to **attach** files, add an **emoji**, **mention** someone and
+  **record** a voice or video message.
 - **Mention** someone with `@name`; `@here` reaches people who are online, `@all` the whole
   room.
-- Hover a message (or focus it with the keyboard) to **react**, **reply in a thread**,
-  **quote**, **pin**, **star**, **edit**, **delete**, copy a **link**, or set a **reminder**.
-- **Files**: drag them in, paste them, or use the paperclip. Images get previews; you can also
-  record a voice message.
+- Point at a message (or focus it with the keyboard) and four icons appear: **react**, **reply
+  in a thread**, **save** and **More**. More is in groups: **Reply and share** (quote, reply
+  privately, start a discussion, forward, copy a link), **Remember** (remind me, pin, add to
+  the bookmark bar, mark unread), **Change** (edit, translate) and, last, delete.
+- **Reactions**: point at one to see who gave it; **See who reacted** in the message's menu
+  lists everyone. The emoji list starts with the ones you used last, and keeps the skin tone
+  you choose, on all your devices. **Settings → Display** can put your last three emoji beside
+  every message, to react in one click.
+- **Previews of links** in your own messages can be folded or removed, for everyone.
+- **Threads** keep an answer with its question. **Reply in a thread** opens the thread beside
+  the room; the message then shows how many replies it has, and that line opens the thread
+  again.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/thread-dark.png" />
+  <img src="images/thread-light.png" alt="A thread open beside the room, with the question and its two replies" width="860" />
+</picture>
+
+</div>
+
+- When several people join or leave one after the other, the room shows it as one line; click
+  the line to see each of them.
+- **Files**: drag them in, paste them, or use the paperclip. The button beside it attaches files
+  with a **description** each, which is read out to people who cannot see the picture. You can
+  also record a voice message.
+- **Open a file in Relay**: pictures open large, with the ones around them a step away; PDF,
+  text, code and the text of office documents open in a viewer. A message with more files has
+  **Download all**.
+- **Sounds and voice messages keep playing** in a bar at the bottom while you read elsewhere,
+  at the speed you choose.
+- **Public link**: where your admin allows it, a file's options make a link that opens it
+  without an account, and take it back again.
+- Your server takes the place and the camera out of the pictures you send, unless your admin
+  chose to keep them.
+- **A window of its own**: **Open in a new window**, in a room's **More** menu, on a thread and
+  on a search, shows only that beside the rest of your work.
 - **Out of office**: in **Set a status…**, choose **Out of office** and the day you are back.
   Anyone who sends you a direct message meanwhile gets one automatic notice.
 - **Your profile** can show fields your admin added, such as job title or office
   (**Settings → Profile**).
-- **Schedule** a message to be sent later.
-- Drafts are kept per room until you send them. **Drafts** in the sidebar lists the ones on this
-  device, with your scheduled messages; **Threads** lists every thread you follow and what is
-  unread in it.
-- **Priority**: above the message box, mark a message **Important** or **Urgent** and ask
-  people to **acknowledge** it. You see who has; urgent messages remind those who have not a
-  few times. Sending urgent messages needs permission.
+- **Send later**: the arrow beside **Send** has **Send later…**, where you choose the day and
+  time, and whether it **repeats**: every day, weekday, week or month, at the same hour on your
+  clock. A message sent later goes out without priority or other options.
+- **Set a reminder**, in the same menu or by typing `/remind`, brings back a text of your own at the
+  time you choose, once or repeating: for yourself, in **Notes to yourself**, or for everyone in the
+  room. **Activity → Reminders** lists what is coming up, to change or delete.
+- **Create a poll**, in the same menu, asks the room a question with up to twelve options. Choose
+  whether people may give several answers, whether the poll is anonymous and when it ends. In an
+  anonymous poll nobody can see who chose what, your admins included.
+- **Share where you are**, in the same menu, finds your position when you press the button, shows it to
+  you, and sends it as coordinates once you agree. Where your workspace chose a map, a link opens it.
+- **Drafts** are kept until you send them and follow you to every device where you are signed in;
+  drafts of encrypted rooms and of customer conversations stay on the device. **Drafts** above your
+  rooms lists them, with your scheduled messages; **Threads** lists every thread you follow and what
+  is unread in it.
+- **Message options**: one button beside **Send** holds the priority (**Important** or
+  **Urgent**), asking people to **acknowledge** the message and, on Enterprise, burn after
+  reading. The button shows what is set, and the next message starts with nothing set. You
+  see who has acknowledged; urgent messages remind those who have not a few times. Sending
+  urgent messages needs permission.
+- **A reply for everyone**: in a thread, tick **Also send to the room** and your reply is
+  shown in the room as well, marked **Replied in a thread**. That needs the right to post in
+  the room, and it is not offered in customer conversations.
 - **Forward** a message (from its menu) to other rooms or people, with a note. The copy links
   back to the original. Members-only rooms allow it only when their moderators turn on
   **Allow forwarding**; encrypted rooms never.
+- **Move to another room** (Enterprise), in the menu of a message, takes it with all its replies to
+  another room. It is for the room's moderators, who must also be allowed to post in the other room.
+  A line stays behind that says so.
 - **Links to messages** show a preview of that message to everyone who may read it, and
   nothing to those who may not.
-- **Video messages**: the 🎬 button records a clip of up to two minutes from your camera or
+- **Video messages**: the clapperboard icon records a clip of up to two minutes from your camera or
   your screen.
-- **Slash commands**: type `/` to see them, for example `/invite`, `/topic` and `/status`.
+- **Slash commands**: type `/` as the first thing in a message and the commands you can use
+  in that room are listed, each with what it does. The arrow keys and **Enter** choose one;
+  keep typing to narrow the list. Built in are `/invite`, `/leave`, `/mute`, `/topic`,
+  `/status`, `/away` (said once more, it takes it back) and `/shortcuts`, which lists the
+  keyboard shortcuts. Commands your admin installed are in the same list.
 
 ### End-to-end encryption
 
 Private rooms and direct messages can be encrypted end to end, so only members can read them.
 You set a passphrase once; keep it safe, because it is the only way to read encrypted history
-on a new device. Search, link previews and calls are not available in encrypted rooms.
+on a new device. Search and link previews are not available in encrypted rooms. Calls are, and
+their sound and picture are encrypted end to end as well.
 
 ## Finding things
 
-- **Ctrl+K** (⌘K on Mac) opens the quick switcher: type part of a room or person's name and
-  press Enter.
-- **Search** finds messages across the rooms you can read.
-- **Ask** on the home page (when your workspace has the assistant) answers a question from
+- **Ctrl+K** (⌘K on Mac) puts the cursor in the search field at the top. It lists the rooms
+  you used last and, as you type, the rooms and people that match: pick one with the arrow
+  keys and Enter. Rooms show how much is unread in them; a person you have not written to
+  yet is marked **New message**, and choosing them starts the direct message. Enter on its
+  own searches the messages for what you typed.
+- **People**, the icon next to the bell, lists everyone with their picture, role and status.
+  Type a name, a username or something from a profile, such as a department. Click a person
+  for their profile card, with **Message** and **Call**.
+- **Search** finds messages across the rooms you can read, and files by their name or by what
+  they say. Each result shows the room, the sender, the date and the words that matched;
+  click it to go to the message in its room.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/search-dark.png" />
+  <img src="images/search-light.png" alt="The search page with the words that matched marked in each result" width="860" />
+</picture>
+
+</div>
+
+- **Filters** narrow a search. Type them among the words, or choose **Add filter**:
+  `from:` and a username, `in:` and a room name (in double quotes when the name has spaces),
+  `has:file`, `has:link`, `is:pinned`, `is:saved`, and `on:`, `before:` or `after:` a date such
+  as `2026-01-31`, or `during:` a month such as `2026-01`. Each filter shows as a chip under the
+  box; the cross on it takes it away. The URL of the page holds the whole
+  search, so you can keep it or pass it on.
+- **Exact words** go between double quotes: `"budget plan"`. A minus leaves a word out:
+  `budget -draft`.
+- **Jump to date**, in a room's **More** menu, goes to the first message of a day.
+- **Ask** on the search page (when your workspace has the assistant) answers a question from
   what was said in the rooms you can read, and lists the messages and files it used, each a
   link. Encrypted rooms are never used; when nothing fits, it says so.
-- **Agents** your admins set up answer when you mention them (for example `@helper`) in a
+- **AI agents** your admins set up answer when you mention them (for example `@helper`) in a
   room they serve. They reply in a thread and can only find or do what you could yourself.
 - **Ctrl+/** lists every keyboard shortcut. Everything in Relay works with the keyboard; the
   first Tab on any page offers **Skip to content**.
 
 ## Notifications
 
-- The bell shows mentions, replies to your threads and reminders.
-- Desktop and phone notifications can be switched on in Settings, per room too
-  (all messages, mentions only, or nothing), and **do not disturb** silences them all.
-- Unread mentions you have not seen are emailed after a short while, unless you turn that off.
+- The bell at the top opens **Activity**: everything you were notified of, newest first, with
+  tabs for **All**, **Mentions**, **Thread replies** and **Reminders**. What you have not
+  read yet carries a dot; opening one takes you to the message, and **Mark all as read**
+  clears the rest. The number on the bell is how much is unread.
+- **Saved** in the list on the left shows the messages you saved in every room, the last
+  saved first. Open one to go to it in its room, or take it off the list there.
+- **Settings → Notifications** is where you say what you hear of: every message, only mentions or
+  nothing, apart for channels, private rooms and direct messages, and apart for this computer,
+  your phone and email. What you choose in the menu of one room goes before that.
+- **Keywords** are words that alert you like a mention, wherever you can read along. They are
+  marked in the messages. Text in encrypted rooms is not searched for them.
+- **Notification sound** offers a few sounds, and those your workspace added.
+- **Pause notifications**, in the menu under your picture, keeps Relay quiet for half an hour, an
+  hour, two hours or until tomorrow morning. **Do not disturb** does the same every day during
+  the hours you set. What arrives meanwhile waits under the bell.
+- What you have not read is emailed after a short while, unless you turn that off. Where your
+  workspace allows it, you can answer such an email: your answer is posted in the room, or in the
+  thread, that it was about.
+- Nothing arrives? **Send a test notification** in the same settings, and Relay says what stands
+  in the way, such as a browser that blocks notifications or a pause you forgot.
 - Relay installs as an app on your phone or computer from the browser's menu.
+
+## On a phone
+
+On a phone, or in a narrow window, Relay shows one thing at a time:
+
+- **The list comes first.** The areas are at the bottom of the screen, the room list fills the
+  rest. Tap a room to open it; the arrow at the top left goes back to the list.
+- **Panels are screens.** A thread, room details and a customer's details each fill the screen,
+  with the way back at the top.
+- **Actions are under More.** The top of a room keeps the way back, the room's name and
+  **More**, which holds calls, pinned messages, members, room details and the rest.
+- **Tap a message** to see its four icons: react, reply in a thread, save and **More**.
+- **Settings and Administration** start with their list of sections; each section has a way
+  back to it.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/phone-list-dark.png" />
+  <img src="images/phone-list-light.png" alt="The room list on a phone, with the areas at the bottom" width="280" />
+</picture>
+&nbsp;&nbsp;
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/phone-room-dark.png" />
+  <img src="images/phone-room-light.png" alt="A channel on a phone, with the way back, its name and More at the top" width="280" />
+</picture>
+
+</div>
 
 ## The mobile apps
 
 Relay for Android and for iPhone and iPad is the same Relay you know from the browser, in an
 app of its own.
 
-- **First start.** The app asks for your server's address, for example `chat.example.com`.
+- **First start.** The app asks for your server address, for example `chat.example.com`.
   Your administrator can tell you what it is. The app checks that a Relay server answers there
   and remembers it. To use another server, choose **Connect to a different server** on the
-  sign-in page. If your organisation manages your device, the address may already be filled in.
+  sign-in page. If your organisation manages your device, the server address may already be filled in.
 - **Signing in** works as in the browser, including two-step sign-in and your organisation's
   single sign-on.
 - **Notifications.** The app asks once whether it may notify you. After that, mentions, direct
@@ -114,27 +343,27 @@ app of its own.
   a room you choose.
 - **Photos and calls.** The paperclip offers your camera and photo library, and voice and video
   calls work as in the browser. The app asks for the camera and microphone the first time.
-- **App lock.** Under **Settings → Security**, switch on **Ask for fingerprint, face or passcode
+- **App lock.** Under **Settings → Devices**, switch on **Ask for fingerprint, face or passcode
   when opening the app**. Your workspace may require it.
-- **Your devices.** **Settings → Security** lists everywhere you are signed in, the app on each
+- **Your devices.** **Settings → Devices** lists everywhere you are signed in, the app on each
   phone included. Sign a device out there if you lose it; its notifications stop too.
 
 ## Calls
 
 Start a voice or video call in any room, or call someone directly. You can mute, turn your
-camera on or off, share your screen and choose your microphone and camera. Calls are not
-available in encrypted rooms.
+camera on or off, share your screen and choose your microphone and camera. To call one
+person, open their profile card and choose **Call**.
 
 ## Workflows
 
 A workflow is a checklist a team works through together in a room: stages of tasks, each with
-someone responsible and, if you like, a time it is due by. **Workflows** in the sidebar lists the
-templates; people allowed to make them (admins, by default) create, change, export and import
-them there.
+someone responsible and, if you like, a time it is due by. People allowed to make
+templates (admins, by default) create, change, export and import them in the **Workflows**
+area; everyone else starts and follows a run in its room.
 
 Start a run from a template with **Workflows** at the top of a room, by typing
 `/workflow start <template name>`, or by writing one of the template's keywords in a message.
-Other systems can start one through the template's webhook address. Starting one in a new room
+Other systems can start one through the template's webhook URL. Starting one in a new room
 makes a private room for it.
 
 Everyone in the room sees the checklist and works through it: tick tasks off, change who does
@@ -149,14 +378,87 @@ every run with how long it and each of its stages took, and how many tasks ran l
 template and dates. A run's timeline can be downloaded as a PDF or CSV file from there, or from
 the timeline under its checklist by anyone who can read the room.
 
-## Livechat (for support agents)
+## Customer conversations (for support agents)
 
-If you are a livechat agent, **Livechat** in the sidebar shows waiting customers and your open
-conversations. Take a conversation from the queue, answer with canned responses, add internal
-notes the customer never sees, tag it, transfer it to a colleague or department, and close it
-with a summary. Managers also see reports, business hours, departments and the monitoring view.
+If you answer customers, **Customer conversations** is an area of its own, opened with the
+headset icon. It has three parts:
 
-## Your data
+<div align="center">
 
-From your account settings you can download an export of your own data, see and sign out your
-other sessions, create personal access tokens for scripts, and delete your account.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/customers-dark.png" />
+  <img src="images/customers-light.png" alt="Customer conversations: who is waiting and your own conversations at the side, the conversation in the middle, the customer beside it" width="860" />
+</picture>
+
+</div>
+
+- **At the side**, who is waiting (a queue for each department) and the
+  conversations you are handling, with the number of unread messages. Under them are the pages
+  of the area: **Contacts** for everyone, and **Monitoring**, **Reports** and **Set-up** for
+  managers.
+- **In the middle**, the conversation. **Take** moves a waiting customer to your own
+  conversations and opens it. Answer with canned responses, and tick **Internal note** for a
+  line the customer never sees.
+- **Beside it**, the customer: who they are, what they asked before, tags, handing the
+  conversation over to a colleague or department, putting it on hold, and closing it with a
+  summary.
+
+The **Available** switch at the top of the list says whether new conversations may be handed to
+you; it is in view on every screen of the area. On a phone the list is the first screen, a
+conversation the second, and the customer's details open from the **More** menu.
+
+## Your settings
+
+**Settings**, in the menu under your picture, has a list of sections at the side:
+
+- **Profile**: your picture, name and username, and the fields your admin added.
+- **Notifications**: what you hear of and where, keywords, the sound, a pause, and hours in which
+  Relay stays quiet; see [Notifications](#notifications).
+- **Display**: how Relay looks and reads; see [Theme and display](#theme-and-display). Your
+  language, time zone and time format are here as well. Every time you read or type in Relay is on
+  the clock of that time zone. The time zone starts as the one your
+  browser is in; to change it, type a city and choose it from the list. The time format is a 12
+  or 24 hour clock, or what is usual for your language.
+- **Security**: your password, two-factor sign-in and the passphrase for encrypted rooms.
+- **Devices**: every browser and app you are signed in with, named by browser and system.
+  Sign out the ones you no longer use.
+- **Advanced**: personal access tokens for scripts, accounts linked through extensions, a
+  download of your own data, and deleting your account.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/settings-dark.png" />
+  <img src="images/settings-light.png" alt="Settings with its sections at the side and Display open" width="860" />
+</picture>
+
+</div>
+
+### Theme and display
+
+What you choose here is kept on your account, so every device you sign in on follows.
+
+- **Theme**: light, dark, or a high-contrast version of either. **Match system** follows your
+  device, for contrast as well. **Workspace default** is what your admin chose; your team may
+  have a theme of its own.
+- **A theme of your own**: start from one of the four and choose an accent and a tint for the
+  surfaces. The page shows it while you choose. When a colour makes text hard to read, Relay
+  says which. For an accent it offers the nearest one that works; for a tint, choose one closer
+  to the background of the theme you started from. Save the theme as a file to give it to a
+  colleague, who loads it on the same page.
+- **Spacing**: comfortable, or compact to fit more messages on the screen.
+- **Text size**: small, normal, large or larger.
+- **Motion**: reduced leaves out movement on the page. Relay does this by itself when your
+  device asks for it.
+- **Send messages with**: Enter, or Ctrl+Enter when you often write several lines.
+- **Names**: the full name, the username or both.
+- **Pictures and previews** can start folded, and typed smileys such as :-) can become emoji.
+
+## If you are a guest
+
+A guest is someone from outside the organisation who was let into one or a few rooms. As a
+guest you see those rooms and nothing else: the room list, the rooms' messages, threads and
+files, your own **Activity**, **Saved** and **Settings**. There is no list of everyone in the
+workspace, no **Browse channels** and no other area; you talk with people in the rooms you
+share with them. What you may do in a room (post, react, add files) is decided by its
+moderators; when you may not post, the message box says why.

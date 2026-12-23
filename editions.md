@@ -11,37 +11,38 @@ The site's comparison is made from the same list as this table.
 
 <!-- editions-table -->
 
-|                                                                                                                                         | Community | Enterprise |
-| --------------------------------------------------------------------------------------------------------------------------------------- | --------- | ---------- |
-| Channels, private rooms, direct messages, threads, files and search                                                                     | yes       | yes        |
-| Voice and video calls with screen sharing                                                                                               | yes       | yes        |
-| Single sign-on (OIDC, SAML, LDAP) and two-factor sign-in                                                                                | yes       | yes        |
-| Roles and permissions, guests, an audit log and an admin console                                                                        | yes       | yes        |
-| A livechat widget for your website, with agents and departments                                                                         | yes       | yes        |
-| Webhooks, bots, slash commands, an API and extensions                                                                                   | yes       | yes        |
-| End-to-end encrypted private rooms                                                                                                      | yes       | yes        |
-| Runs with Docker Compose or on Kubernetes                                                                                               | yes       | yes        |
-| [Message auditing](#message-auditing)                                                                                                   | no        | yes        |
-| [Read receipts](#read-receipts)                                                                                                         | no        | yes        |
-| [Guest management](#guest-management)                                                                                                   | no        | yes        |
-| [Retention policies and legal hold](#retention-policies-and-legal-hold)                                                                 | no        | yes        |
-| [Compliance export](#compliance-export)                                                                                                 | no        | yes        |
-| [Engagement dashboard](#engagement-dashboard)                                                                                           | no        | yes        |
-| [Attribute-based room access](#attribute-based-room-access)                                                                             | no        | yes        |
-| [Advanced livechat](#advanced-livechat)                                                                                                 | no        | yes        |
-| [Device policy](#device-policy)                                                                                                         | no        | yes        |
-| [Data-loss rules](#data-loss-rules)                                                                                                     | no        | yes        |
-| [AI assistant](#ai-assistant)                                                                                                           | no        | yes        |
-| [Message translation](#message-translation)                                                                                             | no        | yes        |
-| [Provisioning (SCIM) and directory groups](#provisioning-scim-and-directory-groups)                                                     | no        | yes        |
-| [Audit stream to your log collector](#audit-stream-to-your-log-collector)                                                               | no        | yes        |
-| [Terms of use, network rules and classification labels](#terms-of-use-network-rules-and-classification-labels)                          | no        | yes        |
-| [Burn after reading and message flagging](#burn-after-reading-and-message-flagging)                                                     | no        | yes        |
-| [Call recording](#call-recording)                                                                                                       | no        | yes        |
-| [Live captions, transcripts and call summaries](#live-captions-transcripts-and-call-summaries)                                          | no        | yes        |
-| [OpenSearch as the search provider](#opensearch-as-the-search-provider)                                                                 | no        | yes        |
-| [Workflow reports: run history, time per stage and timeline exports](#workflow-reports-run-history-time-per-stage-and-timeline-exports) | no        | yes        |
-| [Connected workspaces: rooms shared with other Relay servers](#connected-workspaces-rooms-shared-with-other-relay-servers)              | no        | yes        |
+|                                                                                                  | Community | Enterprise |
+| ------------------------------------------------------------------------------------------------ | --------- | ---------- |
+| Channels, private rooms, direct messages, threads, files and search                              | yes       | yes        |
+| Voice and video calls with screen sharing                                                        | yes       | yes        |
+| Single sign-on (OIDC, SAML, LDAP) and two-factor sign-in                                         | yes       | yes        |
+| Roles and permissions, guests, an audit log and an admin console                                 | yes       | yes        |
+| A livechat widget for your website, with agents and departments                                  | yes       | yes        |
+| Webhooks, bots, slash commands, an API and extensions                                            | yes       | yes        |
+| End-to-end encrypted private rooms                                                               | yes       | yes        |
+| Runs with Docker Compose or on Kubernetes                                                        | yes       | yes        |
+| [Message auditing](#message-auditing)                                                            | no        | yes        |
+| [Read receipts](#read-receipts)                                                                  | no        | yes        |
+| [Guest management](#guest-management)                                                            | no        | yes        |
+| [Retention policies and legal hold](#retention-policies-and-legal-hold)                          | no        | yes        |
+| [Compliance export](#compliance-export)                                                          | no        | yes        |
+| [Engagement dashboard](#engagement-dashboard)                                                    | no        | yes        |
+| [Attribute-based room access](#attribute-based-room-access)                                      | no        | yes        |
+| [Advanced livechat](#advanced-livechat)                                                          | no        | yes        |
+| [Device policy](#device-policy)                                                                  | no        | yes        |
+| [Data-loss rules](#data-loss-rules)                                                              | no        | yes        |
+| [AI assistant](#ai-assistant)                                                                    | no        | yes        |
+| [Message translation](#message-translation)                                                      | no        | yes        |
+| [SCIM provisioning and directory groups](#scim-provisioning-and-directory-groups)                | no        | yes        |
+| [Audit stream to your log collector](#audit-stream-to-your-log-collector)                        | no        | yes        |
+| [Terms of use, network rules and classification](#terms-of-use-network-rules-and-classification) | no        | yes        |
+| [Burn after reading and message flagging](#burn-after-reading-and-message-flagging)              | no        | yes        |
+| [Call recording](#call-recording)                                                                | no        | yes        |
+| [Live captions, transcripts and call summaries](#live-captions-transcripts-and-call-summaries)   | no        | yes        |
+| [OpenSearch as the search provider](#opensearch-as-the-search-provider)                          | no        | yes        |
+| [Workflow reports and timeline exports](#workflow-reports-and-timeline-exports)                  | no        | yes        |
+| [Connected workspaces](#connected-workspaces)                                                    | no        | yes        |
+| [Own style sheet, home page, themes and name](#own-style-sheet-home-page-themes-and-name)        | no        | yes        |
 
 <!-- /editions-table -->
 
@@ -81,7 +82,7 @@ checksums. See [Compliance export](compliance-export.md).
 
 ### Engagement dashboard
 
-Active people, messages and the busiest rooms over time, under **Administration → Engagement**.
+Active users, messages and the busiest rooms over time, under **Administration → Engagement**.
 
 ### Attribute-based room access
 
@@ -91,7 +92,7 @@ taken from single sign-on or the directory. People without them cannot join or b
 ### Advanced livechat
 
 Priorities with response-time targets, an estimate of the wait for visitors in the queue,
-supervisors watching conversations live, PDF transcripts, and WhatsApp, SMS and Telegram as
+supervisors watching customer conversations live, PDF transcripts, and WhatsApp, SMS and Telegram as
 channels next to the website and email. See [Livechat](livechat.md).
 
 ### Device policy
@@ -107,34 +108,38 @@ posted. See [Data-loss rules](data-loss-rules.md).
 ### AI assistant
 
 Summaries of threads and of what someone missed, answers to questions with links to the
-messages they came from, reply suggestions for livechat agents, and agents in rooms, using a
+messages they came from, reply suggestions for livechat agents, and AI agents in rooms, using a
 model you choose. See [AI assistant](ai-assistant.md).
 
 ### Message translation
 
 Translate messages into the reader's language, through your language model or a
-LibreTranslate-compatible server. See [AI assistant](ai-assistant.md).
+LibreTranslate-compatible server. Incoming messages can be translated by themselves, for a room or
+for one person, with the original one click away. See [AI assistant](ai-assistant.md).
 
-### Provisioning (SCIM) and directory groups
+### SCIM provisioning and directory groups
 
 Your identity provider creates, changes and deactivates people through SCIM 2.0, and groups
-from SCIM, LDAP, SAML or OIDC become user groups that rooms and teams can follow. See
-[Identity](identity.md).
+from SCIM, LDAP, SAML or OIDC become user groups that rooms and teams can follow. New members
+start with a room list that is already in sections, which you set up under
+**Administration → Settings → Accounts**. See [Identity](identity.md).
 
 ### Audit stream to your log collector
 
-Every audit event is sent as JSON to a syslog collector over TLS or to an HTTPS address, kept
+Every audit event is sent as JSON to a syslog collector over TLS or to an HTTPS URL, kept
 while the collector is unreachable and delivered afterwards, under
 **Administration → Audit log**.
 
-### Terms of use, network rules and classification labels
+### Terms of use, network rules and classification
 
 - **Terms of use:** a text people must accept before using the workspace, and again after it
   changes; acceptances can be exported.
-- **Network rules:** the address ranges that may open the admin console, use access tokens or
+- **Network rules:** the address ranges that may open Administration, use access tokens or
   sign in at all.
 - **Classification labels:** levels you define, shown as a banner on a room and its exports,
   with a highest level guests may enter.
+- **Moving threads:** room moderators move a message with its replies to another room, and
+  what stays behind says so.
 
 ### Burn after reading and message flagging
 
@@ -161,12 +166,18 @@ For large workspaces, search runs on an OpenSearch cluster, with the same access
 cluster cannot be reached, Relay searches with its built-in search and tells admins. See
 [Operate](operate.md#search).
 
-### Workflow reports: run history, time per stage and timeline exports
+### Workflow reports and timeline exports
 
 The history of workflow runs, the time spent per stage and overdue tasks, and each run's
 timeline as PDF or CSV.
 
-### Connected workspaces: rooms shared with other Relay servers
+### Connected workspaces
 
 Share a room with another organisation's Relay server; each side keeps its own accounts,
 permissions, retention and audit log. See [Connected workspaces](connected-workspaces.md).
+
+### Own style sheet, home page, themes and name
+
+Styles of your own on every page, a home page for your people, the workspace's name wherever
+Relay's would be read, a choice of the themes people may use, and a theme for each team. See
+[Operate](operate.md#own-brand).

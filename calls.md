@@ -35,14 +35,14 @@ ports directly.
 
 4. `docker compose --profile calls up -d`.
 
-LiveKit finds the machine's public address by itself. Start a call from outside your network
+LiveKit finds the machine's public IP address by itself. Start a call from outside your network
 and check **Administration → Calls** (see below). `LIVEKIT_TCP_PORT` and `LIVEKIT_UDP_PORT` in
 `.env` change the two media ports when 7881 and 7882 are taken.
 
 ## Calls with your own LiveKit
 
 On Kubernetes, or with a LiveKit server you already run (LiveKit's own Helm chart, or LiveKit
-Cloud), set `LIVEKIT_URL` to its `wss://` address and `LIVEKIT_API_KEY` and
+Cloud), set `LIVEKIT_URL` to its `wss://` URL and `LIVEKIT_API_KEY` and
 `LIVEKIT_API_SECRET` to a key pair from its configuration. Without them, calls are off.
 
 ## Recording
@@ -50,15 +50,15 @@ Cloud), set `LIVEKIT_URL` to its `wss://` address and `LIVEKIT_API_KEY` and
 **Recording** (Enterprise, the `call.record` permission) uses LiveKit Egress, which writes an MP4
 straight into Relay's bucket, so it needs the S3 storage driver. Run Egress next to LiveKit and
 give both the same Valkey (LiveKit's `redis` setting). When Egress reaches the bucket at another
-address than Relay does, set `LIVEKIT_RECORDING_S3_ENDPOINT`. Everyone in the call, including
+URL than Relay does, set `LIVEKIT_RECORDING_S3_ENDPOINT`. Everyone in the call, including
 people who join later, sees that it is being recorded. When it stops, the file is posted in the
 room, so it follows the room's access and retention.
 
 ## Captions and transcripts
 
 **Captions and transcripts** (Enterprise) need a speech-to-text service that speaks the
-OpenAI-compatible `/audio/transcriptions` API, set under **Settings → Assistant and
-translation** (address up to and including `/v1`, model, key). It can be one you host
+OpenAI-compatible `/audio/transcriptions` API, set under **Settings → AI assistant and
+translation** (URL up to and including `/v1`, model, key). It can be one you host
 yourself. Anyone in a call can turn captions on; everyone in it then sees "Captions on", and
 each person's browser sends a few seconds of their own microphone at a time to Relay, which
 passes it to that service. What was said is kept with the call: its record in the room has a
@@ -81,8 +81,8 @@ Browsers reach LiveKit directly, so its ports must be open from wherever people 
 | 7881 (TCP)                    | Media over TCP when UDP is blocked; slower, but works        |
 | 3478 (UDP) and 5349/443 (TLS) | LiveKit's built-in TURN server, for the strictest networks   |
 
-LiveKit must also announce an address people can reach: `rtc.use_external_ip: true` (the
-Compose file sets it) finds its public address itself, or set `rtc.node_ip` to the public IP when
+LiveKit must also announce an IP address people can reach: `rtc.use_external_ip: true` (the
+Compose file sets it) finds its public IP address itself, or set `rtc.node_ip` to the public IP when
 it sits behind NAT.
 
 Some office and hotel networks allow nothing but HTTPS on port 443. For those, switch on

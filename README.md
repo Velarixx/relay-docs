@@ -75,7 +75,7 @@ domain, continue with [Install](install.md).
 | [User guide](user-guide.md)                       | Everyday use, from your first message to calls and livechat      |
 | [Messages](user-guide.md#messages)                | Formatting, mentions, threads, files, scheduling and commands    |
 | [Encryption](user-guide.md#end-to-end-encryption) | What end-to-end encrypted rooms protect, and what they cannot do |
-| [Finding things](user-guide.md#finding-things)    | The quick switcher, search and keyboard shortcuts                |
+| [Finding things](user-guide.md#finding-things)    | The search field, search with filters and keyboard shortcuts     |
 | [Apps](apps.md)                                   | Relay Desktop, the mobile apps and notifications                 |
 
 ### Running Relay
@@ -83,7 +83,7 @@ domain, continue with [Install](install.md).
 | Page                                            | What you will find                                                             |
 | ----------------------------------------------- | ------------------------------------------------------------------------------ |
 | [Install](install.md)                           | Requirements, Docker Compose with automatic HTTPS, Helm, and every setting     |
-| [Operate](operate.md)                           | Health and monitoring, backups, new versions, the admin console and extensions |
+| [Operate](operate.md)                           | Health and monitoring, backups, new versions, Administration and extensions    |
 | [Identity](identity.md)                         | Single sign-on with OIDC, OAuth 2.0, SAML and LDAP, SCIM, two-factor sign-in   |
 | [Livechat](livechat.md)                         | The chat window on your website, channels, routing and bots                    |
 | [Calls and meetings](calls.md)                  | LiveKit with Docker Compose or your own, recording and captions                |
@@ -101,7 +101,7 @@ domain, continue with [Install](install.md).
 | ----------------------------------------------- | ---------------------------------------------------------------------- |
 | [Editions](editions.md)                         | Community and Enterprise compared, and every Enterprise feature        |
 | [Licensing](licensing.md)                       | Subscriptions, activation keys, offline keys and what a licence covers |
-| [AI assistant](ai-assistant.md)                 | Summaries, answers, reply suggestions, translation and agents          |
+| [AI assistant](ai-assistant.md)                 | Summaries, answers, reply suggestions, translation and AI agents       |
 | [Connected workspaces](connected-workspaces.md) | Rooms shared with another organisation's Relay                         |
 | [Device policy](device-policy.md)               | Which devices may sign in, how many, and confirming new ones           |
 | [Data-loss rules](data-loss-rules.md)           | Blocking or masking sensitive text in messages                         |
@@ -139,7 +139,7 @@ the page where an admin sees what each extension may do.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/admin-roles-dark.png" />
-  <img src="images/admin-roles.png" alt="The roles and permissions matrix in the admin console" width="860" />
+  <img src="images/admin-roles.png" alt="The permission matrix under Roles in Administration" width="860" />
 </picture>
 
 <br /><br />

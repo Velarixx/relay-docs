@@ -28,15 +28,15 @@ place to look is always the logs: `docker compose logs relay` (or `caddy`, `post
 
 ## People cannot sign in
 
-- **"Too many attempts".** Sign-in is limited per address and per account; wait a minute and try again,
+- **"Too many attempts".** Sign-in is limited per IP address and per account; wait a minute and try again,
   or raise the `RATE_LIMIT_*` settings ([Install](install.md#settings-from-the-environment)).
-- **A person lost their two-factor device.** An admin opens them under **Administration → People**
-  and chooses **Turn off two-factor**; they set it up again at the next sign-in when their role
+- **A person lost their two-factor device.** An admin opens them under **Administration → Users**
+  and chooses **Reset two-factor authentication**; they set it up again at the next sign-in when their role
   requires it. Recovery codes, if they
   kept them, also work.
 - **Single sign-on says there is no account, or that the email is in use.** See
   [how people are matched to accounts](identity.md#how-people-are-matched-to-accounts).
-- **"Relay cannot be used from this network".** Network rules (Enterprise) refuse that address.
+- **"Relay cannot be used from this network".** Network rules (Enterprise) refuse that IP address.
   An owner locked out by them starts Relay once with `NETWORK_RULES_RESET=true`, which clears all
   network rules, and removes the setting afterwards.
 - **Everyone must accept the terms of use first.** Terms of use (Enterprise) block everything else
@@ -44,8 +44,8 @@ place to look is always the logs: `docker compose logs relay` (or `caddy`, `post
 
 ## Mail does not arrive
 
-Use **Administration → Settings → Email → Send a test email to me**; it shows the mail server's
-answer. Check `SMTP_URL` (user, password, port 587 or 465) and that `MAIL_FROM` is an address
+Use **Administration → Email → Send test email**; it shows the mail server's
+answer. Check `SMTP_URL` (user, password, port 587 or 465) and that `MAIL_FROM` is an email address
 your mail server may send for. Check the spam folder, and your domain's SPF and DKIM records.
 
 ## Calls do not connect
@@ -53,7 +53,7 @@ your mail server may send for. Check the spam folder, and your domain's SPF and 
 Look at **Administration → Calls**: failed joins mean browsers could not reach LiveKit.
 
 - Ports 7881/tcp and 7882/udp must be open from where people are, and LiveKit must announce an
-  address they can reach ([Calls and meetings](calls.md#call-quality-firewalls-and-turn)).
+  IP address they can reach ([Calls and meetings](calls.md#call-quality-firewalls-and-turn)).
 - On strict office networks, switch on LiveKit's TURN server on port 443.
 - No call button at all: `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` are not set.
 
@@ -70,7 +70,7 @@ with another `SECRET_KEY` than the backup's. Start it again with the original ke
 
 ## Enterprise features are missing
 
-- **Administration → License** shows whether a licence is installed, until when, and for how many
+- **Administration → Licence** shows whether a licence is installed, until when, and for how many
   seats. An expired or removed licence turns the Enterprise features off; everything made with
   them stays and comes back with a valid licence.
 - A subscription checks in with the licence server; a server without internet access needs an

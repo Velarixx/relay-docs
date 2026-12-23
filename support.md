@@ -9,19 +9,19 @@ What help you can get, how versions are numbered and supported, and what Relay r
 | Edition    | Where to ask                                                                                                                                                                 |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Community  | These guides, and the [issues of the documentation repository](https://github.com/Velarixx/relay-docs/issues) for anything unclear or broken. There is no guaranteed answer. |
-| Enterprise | Email to the address on [relay.velarix.nl](https://relay.velarix.nl), while your subscription is active. We answer on working days (Central European Time).                  |
+| Enterprise | Email to the email address on [relay.velarix.nl](https://relay.velarix.nl), while your subscription is active. We answer on working days (Central European Time).            |
 
 To be helped quickly, send along:
 
 - the Relay version (**Administration → Overview**) and how it runs (Docker Compose or Kubernetes);
 - what you did, what you expected and what happened instead;
-- the matching lines from the logs, with names and addresses removed if you prefer.
+- the matching lines from the logs, with names and email or IP addresses removed if you prefer.
 
 Never send `SECRET_KEY`, passwords, tokens or backups.
 
 ## Security problems
 
-Report a security problem privately to the address on the site's
+Report a security problem privately to the email address on the site's
 [security page](https://relay.velarix.nl/security), not as a public issue. We confirm a report
 within three working days and say what we are doing about it within ten. Fixes go into the newest
 release and are named in the [release notes](release-notes.md).

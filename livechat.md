@@ -4,15 +4,15 @@
 
 Livechat brings customers into Relay: from a chat window on your website, by email, and with
 Enterprise from WhatsApp, text messages and Telegram. Agents answer them in Relay, in the same
-app their team chats in. How agents work is in the [user guide](user-guide.md#livechat-for-support-agents).
+app their team chats in. How agents work is in the [user guide](user-guide.md#customer-conversations-for-support-agents).
 
 ## The chat window on your website
 
-1. Under **Administration → Settings → Livechat**, switch livechat on and list the sites that may
+1. Under **Administration → Conversation settings**, switch livechat on and list the sites that may
    show the window under **Websites that may show the widget**, for example
    `https://www.example.com`. Other sites cannot frame it.
-2. Give some people the **livechat agent** role (Administration → People), and set up
-   departments under **Livechat → Departments and agents** if you route by team.
+2. Give some people the **Customer service** role (Administration → Users), and set up
+   departments under **Customer conversations → Set-up** if you route by team.
 3. Put this line on every page that should offer the chat, before `</body>`:
 
    ```html
@@ -31,17 +31,17 @@ messages (SMS) and a Telegram bot (Enterprise). Every channel feeds the same que
 same routing, departments and reports; agents answer in the conversation as usual, and their
 text, pictures and files go back out on the channel the customer used.
 
-Connect a channel under **Livechat → Departments and agents → Messaging channels**:
+Connect a channel under **Customer conversations → Set-up → Messaging channels**:
 
-- **WhatsApp** (the business API): the service address (`https://graph.facebook.com/v19.0`),
+- **WhatsApp** (the business API): the service URL (`https://graph.facebook.com/v19.0`),
   the phone number ID and business account ID, an access token, the app secret (Relay checks
   every delivery against it) and a verify token you choose. Then, in WhatsApp's settings, set
-  the webhook to the address Relay shows, with that verify token. WhatsApp allows free replies
+  the webhook to the URL Relay shows, with that verify token. WhatsApp allows free replies
   for 24 hours after the customer's last message; after that, agents see a notice and can send
   one of your approved templates instead, filling in its values.
-- **SMS** through a gateway that speaks the widely used Twilio-style API: its address, your
+- **SMS** through a gateway that speaks the widely used Twilio-style API: its URL, your
   account ID, the sending number and the auth token. Point the gateway's incoming-message
-  webhook at the address Relay shows; Relay checks its signature on every delivery.
+  webhook at the URL Relay shows; Relay checks its signature on every delivery.
 - **Telegram:** `https://api.telegram.org` and the bot's token. Relay sets the bot's webhook
   itself, with a secret it checks on every delivery.
 
@@ -55,8 +55,7 @@ the conversation says so. Choose a department per channel to route its conversat
 Departments that assign conversations automatically (round-robin or least busy) also:
 
 - give a **returning customer** the agent who helped them last, when that agent is available
-  and has room (**Settings → Livechat → Give returning customers the agent who helped them
-  last**);
+  and has room (**Administration → Conversation settings → Prefer the last agent**);
 - route by **skill**: give agents skills in the agents list, such as `billing` or a language
   as `lang:nl`, and a department the skills its conversations need. The widget passes the
   visitor's language as `lang:xx`. A skill only narrows the choice when at least one agent in
@@ -69,11 +68,18 @@ can leave a message instead of joining a long queue. **Closing after a silence:*
 minutes without a message close a conversation, and the message the customer then gets; waiting
 customers are never closed this way.
 
+## Light or dark
+
+The widget looks the way your page does: it follows the `color-scheme` your styles declare, also
+when your page switches while the visitor reads. If your page is dark without declaring it, say so
+on the script tag with `data-theme="dark"`; `light` and `system` (follow the visitor's device) work
+the same way. A visitor whose device asks for more contrast gets the high-contrast version.
+
 ## Recognised visitors
 
 When your website knows who a visitor is (they are signed in there), it can tell the widget, so
 they are not asked their name and email and their conversations join one contact. Set
-**Settings → Livechat → Identity secret** to a long random value that only your website and
+**Administration → Conversation settings → Identity secret** to a long random value that only your website and
 Relay know. Your website then puts a token on the widget's script tag:
 
 ```html
@@ -89,7 +95,7 @@ who they are as usual.
 
 ## Bots that answer first
 
-Under **Livechat → Departments and agents → Bot first** you choose who replies to new
+Under **Customer conversations → Set-up → Bot first** you choose who replies to new
 conversations before people do:
 
 - **The answers bot**, built in: it answers from the questions and replies you write there,
@@ -105,11 +111,11 @@ Once a conversation has been handed over, no bot answers it again.
 
 ## Contact fields and merging
 
-Under **Livechat → Departments and agents → Contact fields**, managers add fields every contact
+Under **Customer conversations → Set-up → Contact fields**, managers add fields every contact
 gets, such as a customer number or a plan: text, a number, a date or a choice from a list. Agents
 fill them in on the contact page, and they are checked against their kind. When one customer
 has two contacts (say, two email addresses), a manager opens one and merges the other into it:
-conversations, channel addresses and details move over, the kept contact's own details win, and
+conversations and details move over, the kept contact's own details win, and
 the other contact is removed. Merging is recorded in the audit log.
 
 ## Conversation events
@@ -125,6 +131,6 @@ events chosen, never to webhooks limited to a room.
 When a conversation closes, the customer is asked for a score from 1 to 5 and a comment: in the
 widget, or with a message on email and messaging channels, where a reply starting with a number
 is taken as the score (within a week). Scores appear on the conversation for agents and in
-**Livechat → Reports**, on average and per agent and department. Switch it off with
-**Settings → Livechat → Ask customers for a score**; **Language for messages to customers**
+**Customer conversations → Reports**, on average and per agent and department. Switch it off with
+**Administration → Conversation settings → Satisfaction score**; **Language for messages to customers**
 sets the language of the question on email and channels.

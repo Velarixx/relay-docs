@@ -6,17 +6,17 @@ Relay works in any current browser. It also comes as a desktop app and as mobile
 show your server's own web client, so there is nothing extra to install or upgrade on the
 server.
 
-| App                               | Where to get it                                                                |
-| --------------------------------- | ------------------------------------------------------------------------------ |
-| Browser                           | Open your Relay's address; it can also be installed as an app from the browser |
-| Relay Desktop for Windows         | The installer linked from [relay.velarix.nl](https://relay.velarix.nl)         |
-| Relay Desktop for macOS and Linux | Coming; use the browser meanwhile                                              |
-| Android, iPhone and iPad          | Coming to the app stores; use the browser meanwhile                            |
+| App                               | Where to get it                                                            |
+| --------------------------------- | -------------------------------------------------------------------------- |
+| Browser                           | Open your Relay's URL; it can also be installed as an app from the browser |
+| Relay Desktop for Windows         | The installer linked from [relay.velarix.nl](https://relay.velarix.nl)     |
+| Relay Desktop for macOS and Linux | Coming; use the browser meanwhile                                          |
+| Android, iPhone and iPad          | Coming to the app stores; use the browser meanwhile                        |
 
 ## Relay Desktop
 
 Relay Desktop is Relay in its own window, with system notifications and the unread count on the
-app icon. The first time it starts it asks for your Relay's address (`https://` only, except
+app icon. The first time it starts it asks for your server address (`https://` only, except
 `localhost`) and after that opens straight there; **Relay → Change server…** in the menu starts
 over. Only that server's pages may use the app's notifications and badge.
 
@@ -26,7 +26,7 @@ newer version over it.
 
 ## Mobile apps
 
-People install Relay for Android or for iPhone and iPad and enter your server's address. The app
+People install Relay for Android or for iPhone and iPad and enter your server address. The app
 needs to reach the server over HTTPS with a certificate their devices trust. Sharing from other
 apps (text, links, photos and files) posts into a room they pick, and the camera and photo
 library work for uploads and voice and video messages.
@@ -35,7 +35,7 @@ library work for uploads and voice and video messages.
 
 Notifications for a closed app travel from your server to the vendor's push gateway
 and from there to Apple's or Google's push service, because those services only take
-notifications from the app's publisher. Set the gateway's address to switch this on:
+notifications from the app's publisher. Set the gateway's URL to switch this on:
 
 ```
 PUSH_GATEWAY_URL=<the gateway address published with the apps>
@@ -44,7 +44,7 @@ PUSH_GATEWAY_URL=<the gateway address published with the apps>
 - Your server registers itself with the gateway the first time it has something to send, with
   a key it creates for itself. No account or licence is involved.
 - The gateway stores nothing of what it passes on. What Apple and Google see is up to you:
-  **Settings → Messages → What notifications for phones and browsers carry** chooses between the
+  **Administration → Messages and files → Notification content** chooses between the
   message text, only who wrote, and only that there is something new (no sender, room or
   text; the person sees the message once they open the app). Text from encrypted rooms is never sent, whatever this says.
 - A notification is sent for a mention, a direct message or an incoming call, and only to
@@ -55,12 +55,12 @@ PUSH_GATEWAY_URL=<the gateway address published with the apps>
   Only the notifications for closed mobile apps are missing; open apps, browsers, the desktop
   app and email are not affected.
 
-**Devices.** Each person sees the phones they are signed in on under **Settings → Security**
+**Devices.** Each person sees the phones they are signed in on under **Settings → Devices**
 and can sign one out. With the Enterprise device policy, **Administration → Device policy**
 lists every phone and tablet with its platform and app version, and can sign any of them out;
 it can also require the app lock, block screenshots and refuse rooted or jailbroken devices
 (see the [device policy](device-policy.md)).
 
 **Managed devices.** Device management software can set the server address for the app
-through managed app configuration: the key is `serverUrl` and the value your server's address.
+through managed app configuration: the key is `serverUrl` and the value your server address.
 The app then connects without asking.

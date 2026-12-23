@@ -113,7 +113,7 @@ services:
   # Voice and video, with `--profile calls`. Browsers reach it at LIVEKIT_DOMAIN through Caddy
   # for signalling, and directly on ports 7881 (TCP) and 7882 (UDP) for sound and picture.
   livekit:
-    image: livekit/livekit-server:v1.9.1
+    image: livekit/livekit-server:v1.14.1
     profiles: [calls]
     restart: unless-stopped
     environment:

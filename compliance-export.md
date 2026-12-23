@@ -83,5 +83,5 @@ destination says why. The SFTP password is stored encrypted and never shown agai
 Relay checks the SFTP server by its host key. Enter the fingerprint as `ssh-keygen -lf` prints
 it (`SHA256:…`), or leave it empty: the first connection then records the key, and the
 schedule shows it. Every later run must meet the same key; a server with another key is sent
-nothing, and the export fails with "host key mismatch". Changing the server's address forgets
+nothing, and the export fails with "host key mismatch". Changing the server forgets
 the recorded key.

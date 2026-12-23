@@ -37,25 +37,25 @@ the module is picked up the next time the extension's process starts: turn it of
 | `commands`    | Up to ten slash commands, each with a `name`, a `description` and a `usage` per language.                                                                            |
 | `hooks`       | `["message.created"]` to hear new messages (needs `messages.read`).                                                                                                  |
 | `settings`    | Fields an admin fills in on its card: `key`, `label`, `hint`, `kind` (`text`, `url` or `secret`) and `required`. Secrets are stored encrypted and never shown again. |
-| `account`     | Fields a person fills in under **Settings → Linked accounts** to link their account in the other system (needs `accounts`).                                          |
-| `webhooks`    | Web addresses that receive calls from another system (needs `webhooks`); see below.                                                                                  |
+| `account`     | Fields a person fills in under **Settings → Advanced → Linked accounts** to link their account in the other system (needs `accounts`).                               |
+| `webhooks`    | URLs that receive calls from another system (needs `webhooks`); see below.                                                                                           |
 | `schedule`    | Tasks run every so many minutes: `{ "name": "poll", "everyMinutes": 15 }` (needs `schedule`).                                                                        |
 | `previews`    | Links it previews: a `host`, or the host of a URL `setting`, and an optional `path` pattern (needs `previews`).                                                      |
 | `ui`          | `composerActions`: buttons by the message box that put a command in it. `messageActions`: items in each message's menu (need `commands`).                            |
 
 ### Permissions
 
-| Permission      | Lets the extension                                                                   |
-| --------------- | ------------------------------------------------------------------------------------ |
-| `commands`      | add its slash commands, answer clicks on its own cards, and add message actions      |
-| `messages.read` | hear new messages in rooms its bot was added to (never in encrypted rooms)           |
-| `messages.post` | post messages and cards where it was used or added                                   |
-| `storage`       | keep a small amount of its own data                                                  |
-| `http`          | fetch from its `hosts`, and from the hosts of URL settings an admin filled in        |
-| `webhooks`      | receive calls from another system at its own web addresses, checked against a secret |
-| `schedule`      | run its tasks on their schedule                                                      |
-| `accounts`      | let people link their account in the other system                                    |
-| `previews`      | give the previews for links it claims                                                |
+| Permission      | Lets the extension                                                              |
+| --------------- | ------------------------------------------------------------------------------- |
+| `commands`      | add its slash commands, answer clicks on its own cards, and add message actions |
+| `messages.read` | hear new messages in rooms its bot was added to (never in encrypted rooms)      |
+| `messages.post` | post messages and cards where it was used or added                              |
+| `storage`       | keep a small amount of its own data                                             |
+| `http`          | fetch from its `hosts`, and from the hosts of URL settings an admin filled in   |
+| `webhooks`      | receive calls from another system at its own URLs, checked against a secret     |
+| `schedule`      | run its tasks on their schedule                                                 |
+| `accounts`      | let users link their account in the other system                                |
+| `previews`      | give the previews for links it claims                                           |
 
 ## The module
 
@@ -67,7 +67,7 @@ what happened and `relay`, the extension's only way to act. Each call has three 
 | `onCommand`       | someone uses one of its commands            | `command`, `text`, `user`, `room`                   | `{ ephemeral, text, embeds }`                         |
 | `onAction`        | someone clicks a button on one of its cards | `action` (`id`, `value`), `user`, `room`, `message` | `{ ephemeral }` and/or `{ update: { text, embeds } }` |
 | `onMessage`       | a message is posted where its bot is        | `message` (`id`, `body`, `author`), `room`          | nothing                                               |
-| `onWebhook`       | another system calls one of its addresses   | `name`, `headers`, `body`, `json`                   | nothing                                               |
+| `onWebhook`       | another system calls one of its URLs        | `name`, `headers`, `body`, `json`                   | nothing                                               |
 | `onSchedule`      | one of its tasks is due                     | `name`                                              | nothing                                               |
 | `onPreview`       | a message links to something it claims      | `url`                                               | `{ title, description, siteName }` or null            |
 | `onMessageAction` | someone picks its item in a message's menu  | `actionId`, `message`, `user`, `room`               | `{ text }`, shown only to that person                 |
@@ -78,21 +78,21 @@ An `ephemeral: true` answer is seen only by the person who asked; otherwise its 
 
 What `relay` offers:
 
-| Call                                                         | Needs           | Does                                                                     |
-| ------------------------------------------------------------ | --------------- | ------------------------------------------------------------------------ |
-| `relay.messages.post({ roomId, text, embeds })`              | `messages.post` | posts as the extension's bot                                             |
-| `relay.storage.get(key)` / `set(key, value)` / `delete(key)` | `storage`       | its own data, any JSON value                                             |
-| `relay.storage.swap(key, expected, value)`                   | `storage`       | sets the value only if it is still `expected`; true if it did            |
-| `relay.http.get(url, headers)`                               | `http`          | `{ status, text, json() }`                                               |
-| `relay.http.request({ url, method, headers, body })`         | `http`          | the same, for other methods                                              |
-| `relay.settings.get()`                                       | —               | what the admin filled in, secrets included                               |
-| `relay.accounts.get(userId)`                                 | `accounts`      | what that person filled in, or null                                      |
-| `relay.rooms.follow(roomId)` / `unfollow(roomId)`            | `messages.post` | lets it post in a room later, from a webhook or a task                   |
-| `relay.direct.open(userId)`                                  | `messages.post` | a direct conversation with someone who just used it, for private answers |
+| Call                                                         | Needs           | Does                                                                |
+| ------------------------------------------------------------ | --------------- | ------------------------------------------------------------------- |
+| `relay.messages.post({ roomId, text, embeds })`              | `messages.post` | posts as the extension's bot                                        |
+| `relay.storage.get(key)` / `set(key, value)` / `delete(key)` | `storage`       | its own data, any JSON value                                        |
+| `relay.storage.swap(key, expected, value)`                   | `storage`       | sets the value only if it is still `expected`; true if it did       |
+| `relay.http.get(url, headers)`                               | `http`          | `{ status, text, json() }`                                          |
+| `relay.http.request({ url, method, headers, body })`         | `http`          | the same, for other methods                                         |
+| `relay.settings.get()`                                       | —               | what the admin filled in, secrets included                          |
+| `relay.accounts.get(userId)`                                 | `accounts`      | what that person filled in, or null                                 |
+| `relay.rooms.follow(roomId)` / `unfollow(roomId)`            | `messages.post` | lets it post in a room later, from a webhook or a task              |
+| `relay.direct.open(userId)`                                  | `messages.post` | a direct message with someone who just used it, for private answers |
 
-### Web addresses for other systems
+### URLs for other systems
 
-Each entry in `webhooks` gets an address, shown on the extension's card:
+Each entry in `webhooks` gets a URL, shown on the extension's card:
 `https://<your Relay>/api/v1/extensions/<id>/webhooks/<name>`. Its `verify` says how Relay
 checks a call is genuine before the extension sees it, using a setting as the secret:
 

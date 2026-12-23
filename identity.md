@@ -17,14 +17,14 @@ who is in which room.
 
 ## Adding a sign-in provider
 
-Under **Administration → Sign-in**, choose **Add a provider** and pick its kind. Every provider has:
+Under **Administration → Single sign-on**, choose **Add provider** and pick its kind. Every provider has:
 
 - **Identifier**: lower-case letters, digits and dashes, starting with a letter (2 to 32
-  characters). It is part of the provider's addresses and cannot be changed later.
+  characters). It is part of the provider's URLs and cannot be changed later.
 - **Button label**: what the sign-in page shows, such as "Sign in with Contoso".
 - **Show on the sign-in page**: off keeps the provider set up but hidden.
 
-The addresses to give your identity provider are shown on the same page:
+The URLs to give your identity provider are shown on the same page:
 
 | Kind               | Give the identity provider                                                               |
 | ------------------ | ---------------------------------------------------------------------------------------- |
@@ -62,8 +62,8 @@ answer, with the same claim settings as OIDC.
 | Username, email, name, groups attributes | `username`, `email`, `displayName`, `groups` | The attributes Relay reads.                               |
 
 Every assertion must be signed and answer a request Relay made; one used before is refused.
-Once saved, the provider's metadata address is shown under it in **Administration → Sign-in**;
-give that address, or the file it serves, to your identity provider.
+Once saved, the provider's metadata URL is shown under it in **Administration → Single sign-on**;
+give that URL, or the file it serves, to your identity provider.
 
 ### LDAP
 
@@ -91,13 +91,13 @@ At each sign-in through a provider:
 
 1. Someone who signed in through this provider before gets the same account.
 2. Otherwise, an existing account with the same email address is linked, when the provider
-   vouches for the address: always for SAML and LDAP, for OIDC only when the `email_verified`
+   vouches for the email address: always for SAML and LDAP, for OIDC only when the `email_verified`
    claim is true, never for OAuth 2.0.
 3. Otherwise a new account is made, with the role `member`, when **Create an account the first
    time someone signs in** is on (the default). New accounts join the default channels.
 
 Without a match and with account creation off, the person sees that they have no account. When
-the address belongs to an account that is not linked, they are told to sign in with their
+the email address belongs to an account that is not linked, they are told to sign in with their
 password first. Deactivated accounts cannot sign in this way either. A person's own two-factor
 sign-in still applies after the identity provider.
 
@@ -117,10 +117,10 @@ every sign-in and sync, and people cannot change it themselves.
 
 ## Two-factor sign-in and sessions
 
-- **Administration → Roles → Require two-factor sign-in for _role_**: people with that role
+- **Administration → Roles → Require two-factor authentication for _role_**: people with that role
   must set up an authenticator app or email codes before they can continue. Only an owner can
   change this for the owner role.
-- **Administration → Settings → Accounts**: sign people out after a number of idle minutes, or
+- **Administration → Registration and sessions**: sign people out after a number of idle minutes, or
   after a number of days whatever they do (both off by default).
 
 ## SCIM 2.0 provisioning (Enterprise)
@@ -129,7 +129,7 @@ Your identity provider (such as Microsoft Entra ID, Okta or JumpCloud) can manag
 accounts and groups through SCIM 2.0:
 
 1. Under **Administration → Provisioning**, name a token after the identity provider, choose
-   **Make a token**, and copy it (`scim_…`); it is shown once.
+   **Create token**, and copy it (`scim_…`); it is shown once.
 2. In the identity provider's provisioning settings, set the tenant URL to
    `https://<your Relay>/scim/v2` and the secret token to that token.
 
@@ -161,6 +161,6 @@ SAML or LDAP sign-in, become user groups in Relay, kept in step at each sign-in,
 change. They can be mentioned like any group (`@engineers`) but not edited or removed in Relay.
 
 A room or team can **follow directory groups**: its owner picks them under **Room settings →
-Members follow directory groups**. Everyone in those groups is then a member, and everyone else
+Groups**. Everyone in those groups is then a member, and everyone else
 is removed, except the room's owners. Members of such a room are changed only through the
 groups; adding or removing people by hand is refused with an explanation.

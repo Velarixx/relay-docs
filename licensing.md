@@ -21,7 +21,7 @@ Both editions are used under the [Relay Licence Agreement](licence-agreement.md)
    page, then pay.
 2. You receive an email with your **activation key** and a link to **manage your
    subscription**.
-3. In Relay, open **Administration → License**, paste the key under **Subscription** and
+3. In Relay, open **Administration → Licence**, paste the key under **Subscription** and
    choose **Activate**.
 
 Relay checks in with the licence server every six hours and receives a lease valid for 14
@@ -36,7 +36,7 @@ a time.
 
 ### Offline keys
 
-Open **Administration → License → Offline licence key**, paste the key and choose **Install
+Open **Administration → Licence → Offline licence key**, paste the key and choose **Install
 licence**. While an offline key is valid it takes precedence over a subscription.
 
 ### What a licence covers
