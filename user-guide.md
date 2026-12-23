@@ -351,8 +351,42 @@ app of its own.
 ## Calls
 
 Start a voice or video call in any room, or call someone directly. You can mute, turn your
-camera on or off, share your screen and choose your microphone and camera. To call one
-person, open their profile card and choose **Call**.
+camera on or off and share your screen. To call one person, open their profile card and choose
+**Call**.
+
+Before you go in you see your own camera and a bar that moves when your microphone hears you.
+Nobody sees or hears you yet. Choose your camera, microphone and speaker, play a test sound, and:
+
+- **Blur my background** hides the room behind you. If blur cannot start, your camera stays off
+  until you choose to go without.
+- **Noise suppression** is Standard, done by your browser. Strong also takes out typing and
+  traffic and asks more of your computer. Off sends everything, which suits music.
+
+If your browser blocks the camera or microphone you can join without, and Relay says how to allow
+it. **Skip this next time** takes you straight into calls on this device; bring the check back in
+**Settings → Devices**. If you are in another call, Relay always asks first, because you leave
+that one. Answering a call that rings always goes straight in. During a call the
+same choices are under **Devices**.
+
+An incoming call rings with a sound; choose another one, or none, under
+**Settings → Notifications**.
+
+If you are in the call on another device, choose **Join here too**, with microphone and sound off
+at first so nothing echoes, or **Move the call here**.
+
+The call shrinks to a small tile when you open another room or page, or when you choose **Make
+the call smaller**; you keep hearing everyone. Drag the tile to another corner, or use **Move to
+the next corner**. On a phone it is a bar above the page. **Back to the call** makes it large
+again. **Own window** moves the call to a window of its own; close that window and the tile is
+back. If the page reloads during a call, Relay offers to let you rejoin.
+
+A ring and a small sound wave show who is speaking. Icons beside a name show a microphone or
+camera that is off, and a second device of the same person.
+
+**Participants** lists who is in the call and who is host. If you are the host or a moderator of
+the room, the button beside a name mutes that person, stops their sharing, lowers their hand,
+makes them host or removes them, and **Mute everyone** does what it says; everyone can unmute
+themselves again.
 
 ## Workflows
 

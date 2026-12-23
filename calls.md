@@ -8,12 +8,50 @@ join and keeps the record of each call.
 
 ## What people get
 
-Whoever starts a call, and the room's moderators, can mute or remove people and end it for
-everyone; anyone can raise a hand or send a reaction. Meetings planned in a room get a card, a
+Whoever starts a call is its host. The host and the room's moderators can mute everyone or one
+person, stop someone's sharing, lower a hand, make someone else host, remove people and end the
+call for everyone. The host keeps the role after leaving; when nobody left in the call may do
+this, it goes to the member who joined first. A host who is removed from the call or its room loses
+the role: it goes to a moderator who is in the call, or else to the member who joined first. Anyone can raise a hand or send a reaction. Meetings planned in a room get a card, a
 reminder ten minutes before, and an iCalendar file; a meeting can have a guest link for people
-without an account, who wait until a member lets them in. Calls in encrypted rooms are encrypted
+without an account, who wait until a member lets them in. Guests get the same call as members:
+they can mute themselves, turn their camera on, share their screen, see shared screens and who is
+there, and raise a hand. Withdrawing the link takes its guests out of the call at once. Calls in encrypted rooms are encrypted
 end to end with keys made from the room's own key, so neither Relay nor LiveKit can decode them;
 they cannot have guests, recordings or captions.
+
+A call in a direct or group message rings for everyone in it, on every device they are signed in
+on: with a sound, in one tab only, and with a notification that stays when Relay is not on the
+screen. Each user chooses that sound, or none, under **Settings → Notifications**, apart from the
+sound of messages. A browser plays sound only once the page has been clicked or typed in. Whoever
+paused notifications, is set to busy or is in another call sees a quiet strip with **Join**.
+Declining is for oneself alone; the call ends when nobody is left who could answer. **Calls** in
+the room list shows what is going on, and each user's own calls and missed calls.
+
+Whoever is in a call is shown with "In a call" beside their status. It does not say which call or
+which room, and is not shown for someone who appears offline.
+
+## Background blur and noise suppression
+
+Both run in the browser of the person who uses them; no picture or sound goes to another service.
+The files, about 10 MB for blur, come from your own Relay server and load only when someone turns
+it on. Relay's content security policy therefore allows `wasm-unsafe-eval`: a proxy that sets a
+policy of its own has to allow it too. A user who chose blur is never sent unblurred: when it
+fails, the camera goes off.
+
+## Rules for calls
+
+**Administration → Call settings** says where users can call and how:
+
+- Calls can be off altogether, off in direct messages, and in rooms everywhere, only where a
+  moderator turns them on, or nowhere. The room's own switch is under **Room settings**.
+- A maximum number of participants, users and guests together, and a maximum length. Everyone in
+  a call is warned five minutes before it ends.
+- Who can share a screen: everyone, users but not guests, or only the host and moderators.
+- From how many participants people join with the microphone off, and whether meetings can have
+  guest links.
+
+Turning calls off does not cut anyone off: calls that are going on can finish.
 
 ## Calls with Docker Compose
 
