@@ -32,7 +32,9 @@ helm upgrade relay deploy/helm/relay -f my-values.yaml --set image.tag=<new vers
 
 With two or more replicas, Kubernetes replaces them one at a time and nobody is
 disconnected for long: open apps reconnect by themselves and fetch anything they missed. The
-release checks prove that a rolling restart loses no messages.
+release checks prove that a rolling restart loses no messages. A call can be cut off while two
+versions run side by side; the release notes say so when that is to be expected, and people can
+start it again at once.
 
 ## What carries over
 

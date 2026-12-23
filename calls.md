@@ -48,8 +48,10 @@ Cloud), set `LIVEKIT_URL` to its `wss://` URL and `LIVEKIT_API_KEY` and
 ## Recording
 
 **Recording** (Enterprise, the `call.record` permission) uses LiveKit Egress, which writes an MP4
-straight into Relay's bucket, so it needs the S3 storage driver. Run Egress next to LiveKit and
-give both the same Valkey (LiveKit's `redis` setting). When Egress reaches the bucket at another
+straight into Relay's bucket, so it needs the S3 storage driver. With Docker Compose, add its
+profile: `docker compose --profile calls --profile recording up -d`; the recorder takes about 2 GB
+of memory and two processor cores while it records. With a LiveKit server of your own, run Egress
+next to it and give both the same Valkey (LiveKit's `redis` setting). When Egress reaches the bucket at another
 URL than Relay does, set `LIVEKIT_RECORDING_S3_ENDPOINT`. Everyone in the call, including
 people who join later, sees that it is being recorded. When it stops, the file is posted in the
 room, so it follows the room's access and retention.

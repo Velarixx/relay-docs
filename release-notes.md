@@ -33,6 +33,8 @@ Changes on the way to the next release.
 - **Extensions without a network, also in the image.** The image ran on a version of Node.js that
   left the network open to extensions; it now runs on Node.js 26, which closes it, and Relay starts
   no extension on a version that cannot.
+- **Recording with Docker Compose.** `--profile recording` runs the recorder in the stack
+  ([Recording](calls.md#recording)).
 - **Recordings that always end.** Stopping a recording right after it started could be missed and
   leave it running; Relay now asks until it has ended. A recording that reaches a limit is kept.
 - **No call buttons without a media server.** A server that runs without LiveKit no longer
@@ -42,7 +44,9 @@ Changes on the way to the next release.
 
 **Action needed:** with Docker Compose, take the new `docker-compose.yml` and `.env.example`
 from the deploy files; your `.env` keeps working as it is. To use Own brand, ask for your licence
-to be issued again: one made before this version does not name it.
+to be issued again: one made before this version does not name it. On Kubernetes with two or more
+replicas, upgrade at a moment without calls: while the old and the new version run side by side, a
+call can be cut off. People can start it again at once.
 
 ## 0.2.0 (25 November 2026)
 

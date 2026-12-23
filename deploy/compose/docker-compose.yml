@@ -123,13 +123,41 @@ services:
           tcp_port: ${LIVEKIT_TCP_PORT:-7881}
           udp_port: ${LIVEKIT_UDP_PORT:-7882}
           use_external_ip: true
+          # The recorder below reaches it from inside this stack.
+          advertise_internal_ip: true
+        redis:
+          address: valkey:6379
         keys:
           ${LIVEKIT_API_KEY:-relay}: ${LIVEKIT_API_SECRET:-}
         logging:
           level: info
+    depends_on:
+      valkey:
+        condition: service_healthy
     ports:
       - '${LIVEKIT_TCP_PORT:-7881}:${LIVEKIT_TCP_PORT:-7881}'
       - '${LIVEKIT_UDP_PORT:-7882}:${LIVEKIT_UDP_PORT:-7882}/udp'
+
+  # Recording calls (Enterprise), with `--profile recording` beside `calls`. It writes into your
+  # S3 bucket, and one recording at a time takes about 2 GB of memory and 2 processor cores.
+  egress:
+    image: livekit/egress:v1.15.0
+    profiles: [recording]
+    restart: unless-stopped
+    environment:
+      EGRESS_CONFIG_BODY: |
+        ws_url: ws://livekit:7880
+        api_key: ${LIVEKIT_API_KEY:-relay}
+        api_secret: ${LIVEKIT_API_SECRET:-}
+        redis:
+          address: valkey:6379
+        logging:
+          level: info
+    # The browser that draws the recording keeps its own sandbox with this.
+    cap_add: [SYS_ADMIN]
+    depends_on:
+      valkey:
+        condition: service_healthy
 
   # Tools that run only when asked for (see "Backups" in the guides):
   #   docker compose run --rm backup             writes a new folder under ./backups
