@@ -40,6 +40,49 @@ env:
   # The vendor's push gateway, for notifications in the mobile apps while they are closed.
   PUSH_GATEWAY_URL: ''
 
+# Telephony through your telephone exchange (Enterprise): LiveKit SIP, beside a LiveKit server that
+# you run yourself. It uses the network of its node, because the sound comes in on a range of ports:
+# choose a node the exchange can reach, and open these ports to the exchange only.
+sip:
+  enabled: false
+  image:
+    repository: livekit/sip
+    tag: v1.30.0
+    pullPolicy: IfNotPresent
+  # The same LiveKit server as LIVEKIT_URL, e.g. ws://livekit:7880, with the key pair in `secrets`.
+  livekitUrl: ''
+  # The Redis or Valkey that LiveKit itself uses: the two only find each other there.
+  redis:
+    address: ''
+    username: ''
+    password: ''
+    tls: false
+  # The IP address the exchange reaches the node at. Empty asks a public server for it.
+  address: ''
+  port: 5060
+  rtpPorts: 10000-10099
+  # A Secret of type kubernetes.io/tls, for TLS from the exchange. Empty means no TLS here.
+  tls:
+    secretName: ''
+    port: 5061
+    # A Secret with, under ca.crt, what signed the certificate of the exchange, when no public
+    # authority did.
+    caSecretName: ''
+  # An existing Secret with the whole configuration under config.yaml, in place of all the above.
+  existingSecret: ''
+  # Calls that are going on get this long to finish when the pod stops, in seconds.
+  terminationGracePeriodSeconds: 1800
+  healthPort: 8079
+  resources:
+    requests:
+      cpu: 500m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+  # Which node, e.g. kubernetes.io/hostname: node-1
+  nodeSelector: {}
+  tolerations: []
+
 # Only for STORAGE_DRIVER=local with a single replica.
 persistence:
   enabled: false

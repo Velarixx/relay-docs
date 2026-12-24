@@ -59,6 +59,30 @@ Changes on the way to the next release.
   and those who join later too; who does not agree can listen and watch. You set how long a
   recording may last, its quality and the spoken language, and a recording gets a transcript also
   when captions were off ([Recording](calls.md#recording)).
+- **Calls in BigBlueButton or Jitsi Meet.** A workspace or a single room can hold its calls in a meeting
+  service you already run; ringing, joining and the history stay in Relay. An extension can add other
+  services ([Calls in another meeting service](calls.md#calls-in-another-meeting-service)).
+- **Phone calls in Relay.** Connect your own telephone exchange or SIP provider and give users an extension
+  number: phone calls to it ring in Relay on all their devices (Enterprise,
+  [Telephony](telephony.md)). Licences issued before this version do not include telephony yet; ask for
+  a new one.
+- **Calling out, hold and transfer.** Users call numbers from the new page **Telephone**, put a call on hold
+  with music, press keys in a menu, transfer to a colleague (asked first or not) or a number, and add a
+  number. Calling outside takes the permission **Call outside numbers**, and limits on countries, numbers,
+  calls and minutes guard the bill ([What calling may cost](telephony.md#what-calling-may-cost)).
+- **A phone book and phone links.** Everyone who phones shares a phone book, filled by hand or from a CSV
+  file, and callers in it have a name. Extension numbers can come from LDAP or SCIM
+  ([Telephony](telephony.md#extension-numbers-from-your-directory)). A phone link in a browser or another
+  program fills in the number in Relay, which calls it only after a press.
+- **Customer service by telephone.** A phone number for a department rings its available agents, the first to
+  answer gets the caller, and the call is kept in the conversation of that customer. Missed calls wait in the
+  queue to be called back
+  ([Telephony](telephony.md#customer-service-by-telephone)).
+- **Joining a meeting by phone.** Turn it on when you plan a meeting: the card and the invitations show a
+  number and a PIN. Hosts mute and remove callers, and nobody who calls is recorded without a yes
+  ([Telephony](telephony.md#meetings-by-telephone)).
+- **A telephone service for your exchange.** `--profile telephony` runs LiveKit SIP in the stack, and
+  the Helm chart can run it too ([Telephony](telephony.md)).
 - **Calls without internet.** Calls work on a network that is cut off from the internet, and browsers
   in a call no longer ask public STUN servers for their IP address
   ([Without internet](calls.md#without-internet)).

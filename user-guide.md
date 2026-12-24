@@ -363,6 +363,10 @@ gives a link that takes members of the room to the call, or starts one; it alway
 camera and sound first. Whoever was called and is not there yet stands under **Participants** as
 **Invited, not here yet**; a host can take that back with **Withdraw invitation**.
 
+In a call between two users in a direct message, **Hold** silences both sides and turns your camera and
+shared screen off; the other reads that you put them on hold. **Resume** goes on, with your camera on if it
+was. To pass the call on to a colleague, add them under **Participants** and leave.
+
 Everyone picks their own **Layout** at the top of the call: **Grid** shows all as big as each
 other, **Speaker** shows whoever speaks in the large, and **Pinned** keeps one picture there. Pin
 someone with the button on their picture. A screen that someone shares is pinned by itself, unless
@@ -440,6 +444,54 @@ the room, the button beside a name mutes that person, stops their sharing, lower
 makes them host or removes them, and **Mute everyone** does what it says; everyone can unmute
 themselves again.
 
+### Phone calls
+
+If your administrator gave you an extension number (Enterprise), phone calls to that number ring in Relay
+on every device you are signed in on, also when Relay is closed on your phone. Click **Answer** or
+**Decline**. During the call you can mute yourself, choose another microphone under **Devices**, and make
+the call smaller to go on working. **Continue here** on another device moves the call there.
+
+If you are in a call already, or have turned on do not disturb, a phone call shows as a bar without a sound.
+Answering it puts the phone call you are in on hold, and leaves a call of Relay itself. Phone calls you
+missed are under **Calls**, with the number.
+
+**To call someone**, open **Telephone** in the list on the left. Type a name or a number, or use the keys,
+and press Enter. Colleagues with an extension number are called within Relay, which costs nothing: that is a
+call of Relay, with **Hold** but without **Transfer** (see above for passing it on). For
+numbers outside your organization you need a permission from your administrator. **Phone** on someone's
+profile calls their extension number, and **Call again** under **Calls** a number from before.
+
+**The phone book** is the second tab there: numbers that everyone shares, with a company and a note. When
+one of them calls you, you see the name. Administrators add and change numbers, or import a CSV file with a
+name, a number, a company and a note on each line; Relay says which lines were wrong and why. Agents of
+livechat also see the names of their contacts.
+
+**Phone links** on a page or in another program can open in Relay: under **Settings → Devices**, click
+**Open phone links in Relay** and allow it in your browser. Relay Desktop and the installed web app are
+chosen for them in the default apps of your computer. A link only fills in the number; Relay calls it when you
+click **Call**.
+
+During a phone call:
+
+- **Hold** silences both sides, and the other hears music. **Resume** goes on. If you answer or make
+  another call the first one goes on hold by itself, and waits in a bar at the top. Close Relay with
+  someone on hold, and the call ends after half a minute.
+- **Keypad** sends keys, for a menu that is read out or a PIN. While it is open, the keys of your keyboard
+  work too.
+- **Transfer** hands the call to a colleague or a number. The caller hears music until they answer; if they
+  do not, the call comes back to you. With **Ask first** you talk to your colleague in a call of Relay,
+  where the caller hears nothing, and then click **Transfer to** in the bar at the top.
+- **Add number** calls one more number into the call. This is also how to speak to someone outside before
+  you leave them with the caller: everybody hears each other.
+
+### Calls in another service
+
+Your workspace or a room can hold its calls in another meeting service, such as BigBlueButton or Jitsi
+Meet. You start, answer and join them in the same way, and the service then opens in a window of its own.
+If your browser stops that window, click **Open** with the name of the service in the bar above the messages. Choose your camera and
+microphone in the window of the service. When you are done, click **Leave call** in Relay too, because
+Relay cannot see that you closed the window.
+
 ### Meetings
 
 **Schedule a meeting**, under **More** in a room, plans a call there: a title, when it starts, how
@@ -470,6 +522,12 @@ passed on.
 **Guest link** on the card makes one link for everyone you give it to, for when you do not know who
 will come. Those guests type their own name and wait in the same way. **Withdraw link** ends it, and
 takes them out of the call.
+
+**Joining by phone** (Enterprise), a tick box in the same dialog, is there if your administrator set up a phone
+number for meetings. The card and the invitations then show that number with a PIN. Callers can join from 10
+minutes before the start, without being let in, so give the PIN only to who should be there. In the call you
+see the last digits of their number. The host can mute, unmute and remove them, and while the call is recorded
+presses **They agreed** after asking them aloud.
 
 If you were invited to a meeting of a room you are not in, open the link in the mail and choose
 **Ask to join**. You can do so from any browser. Sign in first if you have an account, so the others
@@ -525,6 +583,12 @@ headset icon. It has three parts:
 - **Beside it**, the customer: who they are, what they asked before, tags, handing the
   conversation over to a colleague or department, putting it on hold, and closing it with a
   summary.
+
+Customers can phone too, if your administrator gave your department a phone number (Enterprise). A call rings
+for every agent who is available, and is for whoever answers first. The conversation opens under it: what you
+write there is a note that only agents see. While you are on the phone, put the customer on hold or transfer them
+in the call itself; you close the conversation after the call. A missed call stays in the queue
+with **Call back**. To phone a customer yourself, use **Call** in the conversation or under **Contacts**.
 
 The **Available** switch at the top of the list says whether new conversations may be handed to
 you; it is in view on every screen of the area. On a phone the list is the first screen, a

@@ -43,6 +43,7 @@ The site's comparison is made from the same list as this table.
 | [Workflow reports and timeline exports](#workflow-reports-and-timeline-exports)                  | no        | yes        |
 | [Connected workspaces](#connected-workspaces)                                                    | no        | yes        |
 | [Own style sheet, home page, themes and name](#own-style-sheet-home-page-themes-and-name)        | no        | yes        |
+| [Telephony over your own exchange](#telephony-over-your-own-exchange)                            | no        | yes        |
 
 <!-- /editions-table -->
 
@@ -182,3 +183,13 @@ permissions, retention and audit log. See [Connected workspaces](connected-works
 Styles of your own on every page, a home page for your people, the workspace's name wherever
 Relay's would be read, a choice of the themes people may use, and a theme for each team. See
 [Operate](operate.md#own-brand).
+
+### Telephony over your own exchange
+
+Connect Relay to your telephone exchange or SIP provider. Users get an extension number: a phone
+call to it rings in Relay on all their devices, and is answered there. They call numbers from Relay, put
+callers on hold, transfer them and add others, within the limits you set. A shared phone book gives callers
+a name, extension numbers can come from your directory, and phone links open in Relay. Customers reach the
+agents of a department by telephone, and meetings can be joined with a PIN. Missed phone calls are in
+their own list of calls, and administrators see every phone call of the workspace. See
+[Telephony](telephony.md).

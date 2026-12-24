@@ -19,14 +19,14 @@ Administration, extensions and search.
 
 ### Figures about calls
 
-| Name                                                              | What it counts                                     |
-| ----------------------------------------------------------------- | -------------------------------------------------- |
-| `relay_calls_active`, `relay_call_participants_active`            | Calls going on, and the members and guests in them |
-| `relay_calls_started_total`, `relay_calls_ended_total`            | Calls by kind, and how they ended                  |
-| `relay_call_duration_seconds`                                     | How long answered calls lasted                     |
-| `relay_call_joins_total`, `relay_call_failed_joins_total`         | Joins, and browsers that could not connect         |
-| `relay_call_packet_loss_percent`, `relay_call_round_trip_seconds` | What the browsers in calls measured                |
-| `relay_call_recordings_total`, `relay_call_transcripts_total`     | Recordings and transcripts that finished or failed |
+| Name                                                              | What it counts                                                    |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `relay_calls_active`, `relay_call_participants_active`            | Calls going on, and the members and guests in them                |
+| `relay_calls_started_total`, `relay_calls_ended_total`            | Calls by kind and the service that holds them, and how they ended |
+| `relay_call_duration_seconds`                                     | How long answered calls lasted                                    |
+| `relay_call_joins_total`, `relay_call_failed_joins_total`         | Joins, and browsers that could not connect                        |
+| `relay_call_packet_loss_percent`, `relay_call_round_trip_seconds` | What the browsers in calls measured                               |
+| `relay_call_recordings_total`, `relay_call_transcripts_total`     | Recordings and transcripts that finished or failed                |
 
 With more than one Relay server, take `max` of the two `_active` figures and not `sum`: every
 server reports the number for the whole workspace. Add the others up as usual. No figure names a
@@ -191,7 +191,7 @@ a new licence.
 ## Extensions
 
 **Administration → Extensions** lists the extensions installed: those that ship with Relay
-(GitHub, GitLab, Jira, web feeds, alerts, calendars, mail to room, polls and GIF search), those
+(GitHub, GitLab, Jira, web feeds, alerts, calendars, mail to room, BigBlueButton, Jitsi Meet, polls and GIF search), those
 installed from the catalogue, and any in the folder named by `EXTENSIONS_DIR`. Each card says
 exactly what the extension may do; turning it on grants that and nothing more. Settings an
 extension needs, such as the URL of your Jira or a shared secret, are filled in on its card;

@@ -70,14 +70,15 @@ give that URL, or the file it serves, to your identity provider.
 LDAP providers use the ordinary username and password form. Relay looks the person up with a
 service account, then checks their password by binding as them.
 
-| Field                                             | Default                                | Meaning                                                                                            |
-| ------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| URL                                               | (required)                             | `ldaps://dc.example.com` (TLS) or `ldap://` on a trusted network.                                  |
-| Bind DN and password                              | (anonymous)                            | The service account that searches the directory.                                                   |
-| Base DN                                           | (required)                             | Where people are searched for, with everything below it.                                           |
-| User filter                                       | `(\|(uid={login})(mail={login}))`      | `{login}` is what the person typed, escaped.                                                       |
-| Subject, username, email, name, groups attributes | `uid`, `uid`, `mail`, `cn`, `memberOf` | For Active Directory, typically `objectGUID`, `sAMAccountName`, `mail`, `displayName`, `memberOf`. |
-| Sync every (minutes)                              | 60                                     | 0 turns sync off; at most a week.                                                                  |
+| Field                                             | Default                                | Meaning                                                                                                             |
+| ------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| URL                                               | (required)                             | `ldaps://dc.example.com` (TLS) or `ldap://` on a trusted network.                                                   |
+| Bind DN and password                              | (anonymous)                            | The service account that searches the directory.                                                                    |
+| Base DN                                           | (required)                             | Where people are searched for, with everything below it.                                                            |
+| User filter                                       | `(\|(uid={login})(mail={login}))`      | `{login}` is what the person typed, escaped.                                                                        |
+| Subject, username, email, name, groups attributes | `uid`, `uid`, `mail`, `cn`, `memberOf` | For Active Directory, typically `objectGUID`, `sAMAccountName`, `mail`, `displayName`, `memberOf`.                  |
+| Attribute for the extension number                | (empty)                                | For telephony (Enterprise), such as `ipPhone`; see [Telephony](telephony.md#extension-numbers-from-your-directory). |
+| Sync every (minutes)                              | 60                                     | 0 turns sync off; at most a week.                                                                                   |
 
 **Directory sync** runs at that interval (and with **Sync now**). It creates accounts for new
 people in the base DN, updates names, email addresses, roles and profile fields, and
@@ -133,14 +134,15 @@ accounts and groups through SCIM 2.0:
 2. In the identity provider's provisioning settings, set the tenant URL to
    `https://<your Relay>/scim/v2` and the secret token to that token.
 
-| SCIM                                                                        | In Relay                                                            |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `userName`                                                                  | Username (required)                                                 |
-| `displayName`, or `name.formatted`, or `name.givenName` + `name.familyName` | Display name                                                        |
-| `emails`                                                                    | Email: the primary one, else the work one, else the first           |
-| `active`                                                                    | Active; `false` deactivates the account and signs it out everywhere |
-| `externalId`                                                                | Kept to match the person later                                      |
-| Groups (`displayName`, `members`)                                           | A directory group (see below)                                       |
+| SCIM                                                                        | In Relay                                                                                              |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `userName`                                                                  | Username (required)                                                                                   |
+| `displayName`, or `name.formatted`, or `name.givenName` + `name.familyName` | Display name                                                                                          |
+| `emails`                                                                    | Email: the primary one, else the work one, else the first                                             |
+| `active`                                                                    | Active; `false` deactivates the account and signs it out everywhere                                   |
+| `externalId`                                                                | Kept to match the person later                                                                        |
+| `phoneNumbers`                                                              | The extension number for [telephony](telephony.md#extension-numbers-from-your-directory) (Enterprise) |
+| Groups (`displayName`, `members`)                                           | A directory group (see below)                                                                         |
 
 - **DELETE** on a user deactivates the account rather than removing it, so their messages keep
   their author.

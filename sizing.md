@@ -57,7 +57,7 @@ member list asks for the status of the people shown only.
 ## Voice and video
 
 Calls use LiveKit, which is sized separately (see LiveKit's own guidance, and
-[Calls and meetings](calls.md#call-quality-firewalls-and-turn) for the network).
+[Calls and meetings](calls.md#call-quality-firewalls-and-turn) for the network). Phone calls take one UDP port each; see [Telephony](telephony.md#sizing).
 
 ## Measurements
 

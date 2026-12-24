@@ -41,6 +41,8 @@ Work through this list before people rely on Relay. Each line links to where it 
 
 - [ ] Calls: a test call from outside your network shows no failed joins under
       **Administration → Calls** ([Calls and meetings](calls.md)).
+- [ ] Telephony: its ports are open to the exchange only, and what happens with calls to an emergency
+      number is agreed with your provider ([Telephony](telephony.md#emergency-calls)).
 - [ ] Livechat: the window appears only on your own sites
       ([Livechat](livechat.md#the-chat-window-on-your-website)).
 - [ ] Mobile apps: the server's certificate is trusted by phones, and `PUSH_GATEWAY_URL` is set if

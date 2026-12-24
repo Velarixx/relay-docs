@@ -1,0 +1,156 @@
+{{- if .Values.sip.enabled }}
+{{- $sip := .Values.sip }}
+{{- $name := printf "%s-sip" (include "relay.fullname" . | trunc 59 | trimSuffix "-") }}
+{{- if not $sip.existingSecret }}
+{{- if not $sip.livekitUrl }}{{ fail "sip.livekitUrl is required for telephony (or set sip.existingSecret)" }}{{ end }}
+{{- if not $sip.redis.address }}{{ fail "sip.redis.address is required for telephony: the Redis that LiveKit uses" }}{{ end }}
+{{- if not (and .Values.secrets.LIVEKIT_API_KEY .Values.secrets.LIVEKIT_API_SECRET) }}{{ fail "secrets.LIVEKIT_API_KEY and secrets.LIVEKIT_API_SECRET are required for telephony (or set sip.existingSecret)" }}{{ end }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "relay.labels" . | nindent 4 }}
+type: Opaque
+stringData:
+  config.yaml: |
+    ws_url: {{ $sip.livekitUrl | quote }}
+    api_key: {{ .Values.secrets.LIVEKIT_API_KEY | quote }}
+    api_secret: {{ .Values.secrets.LIVEKIT_API_SECRET | quote }}
+    redis:
+      address: {{ $sip.redis.address | quote }}
+      {{- with $sip.redis.username }}
+      username: {{ . | quote }}
+      {{- end }}
+      {{- with $sip.redis.password }}
+      password: {{ . | quote }}
+      {{- end }}
+      {{- if $sip.redis.tls }}
+      use_tls: true
+      {{- end }}
+    sip_port: {{ $sip.port }}
+    rtp_port: {{ $sip.rtpPorts }}
+    {{- if $sip.address }}
+    nat_1_to_1_ip: {{ $sip.address | quote }}
+    {{- else }}
+    use_external_ip: true
+    {{- end }}
+    # Whoever calls without being the exchange gets no answer.
+    hide_inbound_port: true
+    # Exchanges stand on private addresses; later versions refuse those unless told.
+    allow_private_destinations: true
+    health_port: {{ $sip.healthPort }}
+    {{- if $sip.tls.secretName }}
+    tls:
+      port: {{ $sip.tls.port }}
+      certs:
+        - cert_file: /tls/tls.crt
+          key_file: /tls/tls.key
+    {{- end }}
+    # At info it writes the numbers of every call.
+    logging:
+      level: warn
+---
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "relay.labels" . | nindent 4 }}
+    app.kubernetes.io/component: sip
+spec:
+  # One: the exchange has one address to send calls to, and two cannot share the ports of a node.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Chart.Name }}-sip
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        # A name of its own, so that Relay's Service and disruption budget leave it alone.
+        app.kubernetes.io/name: {{ .Chart.Name }}-sip
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: sip
+      annotations:
+        checksum/config: {{ toJson (list $sip .Values.secrets.LIVEKIT_API_KEY .Values.secrets.LIVEKIT_API_SECRET) | sha256sum }}
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: {{ $sip.terminationGracePeriodSeconds }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: sip
+          image: "{{ $sip.image.repository }}:{{ $sip.image.tag }}"
+          imagePullPolicy: {{ $sip.image.pullPolicy }}
+          {{- if $sip.tls.caSecretName }}
+          env:
+            - name: SSL_CERT_DIR
+              value: /etc/ssl/certs:/exchange-ca
+          {{- end }}
+          {{- if not $sip.existingSecret }}
+          livenessProbe:
+            httpGet:
+              path: /
+              port: {{ $sip.healthPort }}
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          {{- end }}
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            {{- toYaml $sip.resources | nindent 12 }}
+          volumeMounts:
+            - name: config
+              mountPath: /sip
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            {{- if $sip.tls.secretName }}
+            - name: tls
+              mountPath: /tls
+              readOnly: true
+            {{- end }}
+            {{- if $sip.tls.caSecretName }}
+            - name: exchange-ca
+              mountPath: /exchange-ca
+              readOnly: true
+            {{- end }}
+      volumes:
+        - name: config
+          secret:
+            secretName: {{ default $name $sip.existingSecret }}
+        - name: tmp
+          emptyDir: {}
+        {{- if $sip.tls.secretName }}
+        - name: tls
+          secret:
+            secretName: {{ $sip.tls.secretName }}
+        {{- end }}
+        {{- if $sip.tls.caSecretName }}
+        - name: exchange-ca
+          secret:
+            secretName: {{ $sip.tls.caSecretName }}
+        {{- end }}
+      {{- with $sip.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $sip.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}

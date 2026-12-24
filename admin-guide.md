@@ -63,6 +63,7 @@ workspace. The limits, and what these guests can see, are in
 | [Identity](identity.md)                         | Single sign-on with OIDC, OAuth 2.0, SAML and LDAP; SCIM; two-factor    |
 | [Livechat](livechat.md)                         | The chat window on your website, channels, routing and bots             |
 | [Calls and meetings](calls.md)                  | LiveKit with Docker Compose or your own, recording, captions, firewalls |
+| [Telephony](telephony.md)                       | Connecting your telephone exchange: ports, firewall, TLS and sizing     |
 | [AI assistant](ai-assistant.md)                 | Summaries, answers, translation and AI agents with a model you choose   |
 | [Connected workspaces](connected-workspaces.md) | Rooms shared with another organisation's Relay                          |
 | [Apps](apps.md)                                 | Relay Desktop, the mobile apps and notifications while they are closed  |

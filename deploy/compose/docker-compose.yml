@@ -3,6 +3,8 @@
 #   docker compose up -d
 # With voice and video (LiveKit, see .env.example):
 #   docker compose --profile calls up -d
+# With telephony through your exchange as well (LiveKit SIP, see .env.example):
+#   docker compose --profile calls --profile telephony up -d
 # Any other Relay setting (for example S3 storage) goes in relay.env next to this file.
 name: relay
 
@@ -138,8 +140,9 @@ services:
           address: valkey:6379
         keys:
           ${LIVEKIT_API_KEY:-relay}: ${LIVEKIT_API_SECRET:-}
+        # At info it writes the phone numbers of calls.
         logging:
-          level: info
+          level: ${LIVEKIT_LOG_LEVEL:-warn}
     depends_on:
       valkey:
         condition: service_healthy
@@ -168,6 +171,58 @@ services:
     depends_on:
       valkey:
         condition: service_healthy
+
+  # Telephony (Enterprise), with `--profile telephony` beside `calls`: calls between Relay and your
+  # telephone exchange. Open its ports to the address of the exchange only.
+  sip:
+    image: livekit/sip:v1.30.0
+    profiles: [telephony]
+    restart: unless-stopped
+    # Calls that are going on get this long to finish when it stops.
+    stop_grace_period: 1m
+    environment:
+      # An exchange with a certificate that your organisation signed itself is known by that file.
+      SSL_CERT_DIR: /etc/ssl/certs:/exchange-ca
+      SIP_CONFIG_BODY: |
+        ws_url: ws://livekit:7880
+        api_key: ${LIVEKIT_API_KEY:-relay}
+        api_secret: ${LIVEKIT_API_SECRET:-}
+        redis:
+          address: valkey:6379
+        sip_port: ${SIP_PORT:-5060}
+        rtp_port: ${SIP_RTP_START:-10000}-${SIP_RTP_END:-10099}
+        # Where the exchange sends its answers and the sound. Without it, a public server is asked.
+        ${SIP_ADDRESS:+nat_1_to_1_ip: }${SIP_ADDRESS:-use_external_ip: true}
+        # Whoever calls without being the exchange gets no answer.
+        hide_inbound_port: true
+        # Exchanges stand on private addresses; later versions refuse those unless told.
+        allow_private_destinations: true
+        ${SIP_TLS_CERT:+tls:}
+        ${SIP_TLS_CERT:+  port: ${SIP_TLS_PORT:-5061}}
+        ${SIP_TLS_CERT:+  certs:}
+        ${SIP_TLS_CERT:+    - cert_file: /tls/tls.crt}
+        ${SIP_TLS_CERT:+      key_file: /tls/tls.key}
+        # At info it writes the phone numbers of every call.
+        logging:
+          level: ${SIP_LOG_LEVEL:-warn}
+    volumes:
+      - ${SIP_TLS_CERT:-/dev/null}:/tls/tls.crt:ro
+      - ${SIP_TLS_KEY:-/dev/null}:/tls/tls.key:ro
+      - ${SIP_TLS_CA:-/dev/null}:/exchange-ca/ca.pem:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    depends_on:
+      valkey:
+        condition: service_healthy
+    ports:
+      - '${SIP_BIND:-0.0.0.0}:${SIP_PORT:-5060}:${SIP_PORT:-5060}/udp'
+      - '${SIP_BIND:-0.0.0.0}:${SIP_PORT:-5060}:${SIP_PORT:-5060}/tcp'
+      - '${SIP_BIND:-0.0.0.0}:${SIP_TLS_PORT:-5061}:${SIP_TLS_PORT:-5061}/tcp'
+      - '${SIP_BIND:-0.0.0.0}:${SIP_RTP_START:-10000}-${SIP_RTP_END:-10099}:${SIP_RTP_START:-10000}-${SIP_RTP_END:-10099}/udp'
 
   # Tools that run only when asked for (see "Backups" in the guides):
   #   docker compose run --rm backup             writes a new folder under ./backups

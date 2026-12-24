@@ -103,6 +103,7 @@ domain, continue with [Install](install.md).
 | [Licensing](licensing.md)                       | Subscriptions, activation keys, offline keys and what a licence covers |
 | [AI assistant](ai-assistant.md)                 | Summaries, answers, reply suggestions, translation and AI agents       |
 | [Connected workspaces](connected-workspaces.md) | Rooms shared with another organisation's Relay                         |
+| [Telephony](telephony.md)                       | Connecting your telephone exchange: ports, firewall, TLS and sizing    |
 | [Device policy](device-policy.md)               | Which devices may sign in, how many, and confirming new ones           |
 | [Data-loss rules](data-loss-rules.md)           | Blocking or masking sensitive text in messages                         |
 | [Compliance export](compliance-export.md)       | Exporting messages and files for legal and audit requests              |

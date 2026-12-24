@@ -50,6 +50,11 @@ service is refused, and a message delivered twice is taken in once. Files agents
 fetched by the service from a link that works for one day. When an answer cannot be delivered,
 the conversation says so. Choose a department per channel to route its conversations there.
 
+## Phone calls (Enterprise)
+
+With a telephone exchange connected, a department can have a phone number. Calls to it ring its available
+agents and become conversations: see [Telephony](telephony.md#customer-service-by-telephone).
+
 ## Routing
 
 Departments that assign conversations automatically (round-robin or least busy) also:

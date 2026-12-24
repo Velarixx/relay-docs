@@ -104,6 +104,40 @@ fails, the camera goes off.
 
 Turning calls off does not cut anyone off: calls that are going on can finish.
 
+## Phone calls
+
+With a telephone exchange connected, phone calls ring in Relay as well (Enterprise): see
+[Telephony](telephony.md).
+
+## Calls in another meeting service
+
+A workspace that already has BigBlueButton or Jitsi Meet can hold its calls there. Relay then needs
+no media server of its own.
+
+1. Turn on the extension under **Administration → Extensions** and fill in the URL of your server. For
+   BigBlueButton, also fill in its shared secret. For Jitsi Meet, fill in the app ID and the secret if
+   your server checks tokens. Without tokens, anyone who has the URL of a Jitsi room can go into it,
+   and everyone has the same rights there.
+2. Choose it as **Meeting service** under **Administration → Call settings** for all rooms, or under
+   **Room settings** for one room. A room can also keep Relay's own calls while the others use the
+   service.
+
+Starting, ringing, joining, the message of the call and the history work as always. The service
+opens in a window of its own, with the name of whoever joins; a guest of a meeting goes in once
+they are let in. The host of the call and moderators of the room are moderators there, as far as the
+service knows that. Recording, captions, raising hands, muting others, layouts and the device check
+belong to Relay's own calls, so they are not shown; what the service has of its own is in its window.
+
+- **Leave call** in Relay does not close the window of the service, and closing that window does not
+  leave the call in Relay. Relay asks BigBlueButton every minute whether anyone is still there, and
+  ends the call when everybody left. Jitsi Meet has no such question: the call ends when everyone
+  left it in Relay, or after the maximum length, 12 hours if there is none.
+- Muting on joining and who can share a screen are not passed on: set them in the service. The maximum
+  number of participants holds for users who join in Relay, and not for guests.
+- Encrypted rooms always use Relay's own calls.
+- When the extension is turned off, calls in the rooms that use it cannot start, and Relay says why.
+  When the service refuses or cannot be reached, the reason is on the extension's card.
+
 ## Calls with Docker Compose
 
 The Compose file runs LiveKit too when started with the `calls` profile. Browsers reach it
@@ -200,7 +234,8 @@ answered, or after 30 seconds; it does not start when others are in the call and
 agreed. Whoever has not agreed by then cannot send sound, camera or screen, because the server
 takes that right away, and can still listen, watch and agree later. Whoever joins later is asked
 first. When the recording stops, everyone can speak again. Callers by telephone cannot answer the
-question, so they can only listen while a call is recorded.
+question: everyone goes on hearing them, but they are not in the recording until a host asks them aloud and
+presses **They agreed**.
 
 Under **Administration → Call settings** you set how long a recording may last (it then stops and
 is kept, and the room is told) and its quality: 720p, 1080p, or the sound only.
