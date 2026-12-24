@@ -42,6 +42,10 @@ Everything: accounts, rooms, messages and their edit history, reactions, files, 
 settings, integrations and the licence. Each release is checked by upgrading a workspace
 saved by version 0.1.0 and confirming all of that is still there.
 
+One thing can give way: when a new version brings a slash command with the name of one of your own,
+Relay's is the one that runs. Yours stays under **Administration → Integrations**, where you
+can add it again under another name. This happens with `/call` in the next version.
+
 ## If something goes wrong
 
 - If the new version does not become ready, its log says why (bad settings are listed by

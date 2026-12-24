@@ -150,14 +150,15 @@ while the collector is unreachable and delivered afterwards, under
 
 ### Call recording
 
-Permitted people record a call; everyone in it, including people who join later, sees that it
-is being recorded. The recording arrives in the room as a file. See
+Permitted people record a call. Everyone in it is asked first, also who joins later, and nobody is
+recorded without having agreed. The recording arrives in the room as a file, in the quality and up
+to the length you set. See
 [Calls and meetings](calls.md).
 
 ### Live captions, transcripts and call summaries
 
-Captions during a call and a transcript kept with it, through a speech-to-text server you
-choose; with the assistant on, a summary is posted to the room. See
+Captions during a call, and a transcript kept with it or made from its recording, through a
+speech-to-text server you choose; with the assistant on, a summary is posted to the room. See
 [Calls and meetings](calls.md).
 
 ### OpenSearch as the search provider

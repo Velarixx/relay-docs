@@ -37,6 +37,13 @@ Changes on the way to the next release.
   ([Recording](calls.md#recording)).
 - **Recordings that always end.** Stopping a recording right after it started could be missed and
   leave it running; Relay now asks until it has ended. A recording that reaches a limit is kept.
+- **Bring others into a call.** Add people to a call that is going on, also from outside the room;
+  start or join a call with `/call`, or with a link to a room's call. Administrators see which calls
+  are going on and who took part in past ones ([Calls and meetings](calls.md#what-people-get)).
+- **Nobody is recorded without agreeing.** A recording now asks everyone in the call first, guests
+  and those who join later too; who does not agree can listen and watch. You set how long a
+  recording may last, its quality and the spoken language, and a recording gets a transcript also
+  when captions were off ([Recording](calls.md#recording)).
 - **No call buttons without a media server.** A server that runs without LiveKit no longer
   shows the call and meeting buttons, which could only answer that calls are not set up.
 - **Dutch keeps the usual IT words.** The Dutch interface says thread, workspace, direct message,
@@ -46,7 +53,8 @@ Changes on the way to the next release.
 from the deploy files; your `.env` keeps working as it is. To use Own brand, ask for your licence
 to be issued again: one made before this version does not name it. On Kubernetes with two or more
 replicas, upgrade at a moment without calls: while the old and the new version run side by side, a
-call can be cut off. People can start it again at once.
+call can be cut off. People can start it again at once. If you have a slash command of your own
+called `/call`, give it another name: Relay now has one, and yours no longer runs.
 
 ## 0.2.0 (25 November 2026)
 

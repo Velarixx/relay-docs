@@ -28,6 +28,22 @@ paused notifications, is set to busy or is in another call sees a quiet strip wi
 Declining is for oneself alone; the call ends when nobody is left who could answer. **Calls** in
 the room list shows what is going on, and each user's own calls and missed calls.
 
+Anyone from the room can call others into a call that is going on. Someone who is not in the room
+can be called by whoever may add people to it, unless they are banned from the room or its rules keep them
+out. They get into that call only: they see and hear the call and who is in it, but not the room's
+name, messages, thread or files. They are never host, and cannot call others in themselves. They
+can leave and come back until the call ends, a host removes them or they are banned from the room.
+As long as someone who was called is not there, a host can withdraw the invitation under
+**Participants**. Calls in encrypted rooms are for
+members, because only members have the key. Members of a room can also copy a link to its call; it
+does nothing for anyone who is not in the room.
+
+Each call has one message in its room, from its start to after its end, and what is written during
+the call is the thread under that message. It follows the rules of the room: who can read it, how
+long it is kept, encryption. Guests of a meeting have no access to the room and so none to the
+thread. In a room shared with another Relay server a call has no thread, because calls stay within
+their own workspace.
+
 Whoever is in a call is shown with "In a call" beside their status. It does not say which call or
 which room, and is not shown for someone who appears offline.
 
@@ -90,9 +106,19 @@ straight into Relay's bucket, so it needs the S3 storage driver. With Docker Com
 profile: `docker compose --profile calls --profile recording up -d`; the recorder takes about 2 GB
 of memory and two processor cores while it records. With a LiveKit server of your own, run Egress
 next to it and give both the same Valkey (LiveKit's `redis` setting). When Egress reaches the bucket at another
-URL than Relay does, set `LIVEKIT_RECORDING_S3_ENDPOINT`. Everyone in the call, including
-people who join later, sees that it is being recorded. When it stops, the file is posted in the
-room, so it follows the room's access and retention.
+URL than Relay does, set `LIVEKIT_RECORDING_S3_ENDPOINT`. When a recording
+stops, the file is posted in the room, so it follows the room's access and retention.
+
+Nobody is recorded without having agreed. Whoever asks for a recording has everyone in the call
+asked, guests too: **Agree**, **Listen only** or **Leave call**. The recording starts once all have
+answered, or after 30 seconds; it does not start when others are in the call and nobody else
+agreed. Whoever has not agreed by then cannot send sound, camera or screen, because the server
+takes that right away, and can still listen, watch and agree later. Whoever joins later is asked
+first. When the recording stops, everyone can speak again. Callers by telephone cannot answer the
+question, so they can only listen while a call is recorded.
+
+Under **Administration → Call settings** you set how long a recording may last (it then stops and
+is kept, and the room is told) and its quality: 720p, 1080p, or the sound only.
 
 ## Captions and transcripts
 
@@ -105,9 +131,25 @@ passes it to that service. What was said is kept with the call: its record in th
 **Transcript** button for whoever may read the room. With the assistant switched on, a summary
 of the call is posted in the room when it ends.
 
+The service hears better when it knows the language. Set it under **Administration → Call
+settings**, or leave it to the service; whoever turns captions on can choose another language for
+that call with the button beside **Captions**.
+
+A recording gets a transcript too, also when captions were off, or on for a part of it only. Relay
+reads the sound from the finished recording in short pieces and sends those to the same service; the
+transcript appears with the record of the call by itself. That text is marked **Recording**: it does
+not show who spoke. When the service is away, Relay tries again for about an hour, keeps what it has
+and then says in the room what is missing. Encrypted calls are never recorded or transcribed.
+
 ## Call quality, firewalls and TURN
 
-**Administration → Calls** lists recent calls with how many people took part, how many tried
+**Administration → Calls** shows which calls are going on, and past calls with who took part,
+guests included, when they were and how long they lasted. You can search by room or name and filter
+by day. A direct call is shown by its people only, and nothing of what was said is there. Calls stay
+in the list for as long as their room exists. The page is for whoever can see the workspace's
+statistics.
+
+Below that it lists recent calls with how many people took part, how many tried
 and failed to connect, and the packet loss, bitrate and round-trip time their browsers measured
 (each browser reports every fifteen seconds). Failed joins and high packet loss are nearly
 always the network between people and LiveKit, not Relay.

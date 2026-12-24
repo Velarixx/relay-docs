@@ -221,7 +221,7 @@ whole; on a phone the top of a room is the way back, the name and **More**.
 - **Slash commands**: type `/` as the first thing in a message and the commands you can use
   in that room are listed, each with what it does. The arrow keys and **Enter** choose one;
   keep typing to narrow the list. Built in are `/invite`, `/leave`, `/mute`, `/topic`,
-  `/status`, `/away` (said once more, it takes it back) and `/shortcuts`, which lists the
+  `/status`, `/away` (said once more, it takes it back), `/call` and `/shortcuts`, which lists the
   keyboard shortcuts. Commands your admin installed are in the same list.
 
 ### End-to-end encryption
@@ -274,9 +274,9 @@ their sound and picture are encrypted end to end as well.
 ## Notifications
 
 - The bell at the top opens **Activity**: everything you were notified of, newest first, with
-  tabs for **All**, **Mentions**, **Thread replies** and **Reminders**. What you have not
-  read yet carries a dot; opening one takes you to the message, and **Mark all as read**
-  clears the rest. The number on the bell is how much is unread.
+  tabs for **All**, **Mentions**, **Thread replies** and **Reminders**. Calls you missed are in
+  it too. What you have not read yet carries a dot; opening one takes you to the message, and
+  **Mark all as read** clears the rest. The number on the bell is how much is unread.
 - **Saved** in the list on the left shows the messages you saved in every room, the last
   saved first. Open one to go to it in its room, or take it off the list there.
 - **Settings → Notifications** is where you say what you hear of: every message, only mentions or
@@ -352,7 +352,46 @@ app of its own.
 
 Start a voice or video call in any room, or call someone directly. You can mute, turn your
 camera on or off and share your screen. To call one person, open their profile card and choose
-**Call**.
+**Call**. Typing `/call` in the message box starts the room's call too, or joins the one going on;
+`/call video` does so with your camera on.
+
+To bring someone in during a call, open **Participants** and choose **Add people**. They are called
+on all their devices. You can also call someone who is not in the room, if you may add people to it:
+they join this call only, and see nothing of the room, its messages or its files. In an encrypted
+room only members can be called. **Copy link to this call**, there and under **More** in the room,
+gives a link that takes members of the room to the call, or starts one; it always lets you check your
+camera and sound first. Whoever was called and is not there yet stands under **Participants** as
+**Invited, not here yet**; a host can take that back with **Withdraw invitation**.
+
+Everyone picks their own **Layout** at the top of the call: **Grid** shows all as big as each
+other, **Speaker** shows whoever speaks in the large, and **Pinned** keeps one picture there. Pin
+someone with the button on their picture. A screen that someone shares is pinned by itself, unless
+you pinned something else; unpin it and it stays small. Nobody else sees what you choose. With more
+people than fit you scroll to the rest, and whoever speaks moves into view.
+
+Sharing a screen can bring its sound along. Turn it on where your browser asks what to share; not
+every browser offers it for a window or a whole screen, and Relay tells you when you share the
+picture alone. You do not hear your own sound twice.
+
+These keys work during a call, on every page of Relay and in the call's own window. On a Mac, press
+Option for Alt; there they do not work while you type, because Option types characters of its own.
+
+| Keys             | What they do                                  |
+| ---------------- | --------------------------------------------- |
+| Alt+M            | Mute or unmute                                |
+| Alt+V            | Turn your camera on or off                    |
+| Alt+S            | Share your screen, or stop                    |
+| Alt+H            | Raise or lower your hand                      |
+| Alt+L, twice     | Leave the call                                |
+| Alt+T, held down | Be heard, when you turned on **Hold to talk** |
+
+Under **Devices** in the call, and in **Settings → Devices**, you choose for this device:
+
+- **Hold to talk.** You are muted, also when you join, until you hold Space in the call, Alt+T
+  anywhere in Relay, or the button. Let go, or go to another window, and you are muted again.
+- **Remind me when I talk while muted.** On from the start. To notice it, your microphone stays open
+  on your own device while you are muted; nothing is sent. Turn it off and muting closes the
+  microphone, unless you hold to talk, which needs it open.
 
 Before you go in you see your own camera and a bar that moves when your microphone hears you.
 Nobody sees or hears you yet. Choose your camera, microphone and speaker, play a test sound, and:
@@ -379,6 +418,19 @@ the call smaller**; you keep hearing everyone. Drag the tile to another corner, 
 the next corner**. On a phone it is a bar above the page. **Back to the call** makes it large
 again. **Own window** moves the call to a window of its own; close that window and the tile is
 back. If the page reloads during a call, Relay offers to let you rejoin.
+
+**Thread** opens the thread of the call beside it, for links, files and notes; the number on it is
+what you have not seen yet. The room shows one line for the call, with **Join** while it is going
+on and afterwards how long it took. The thread stays under that line, so you can read on and reply
+later. In **Own window** the thread opens in the room instead. Guests from outside do not see it.
+
+A call can be recorded, where your workspace has that. Everyone in it is asked first, and you are
+only recorded if you choose **Agree**. With **Listen only** you still hear and see the others, but
+your microphone, camera and screen are off until the recording stops or you agree after all.
+**Recording** at the top of the call shows that it is on. If you ask for the recording yourself, you
+see what everyone answered and can still cancel. The recording appears in the room afterwards.
+
+A call you missed is also under **Activity** until you open it or look at **Calls**.
 
 A ring and a small sound wave show who is speaking. Icons beside a name show a microphone or
 camera that is off, and a second device of the same person.
