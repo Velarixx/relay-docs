@@ -61,7 +61,8 @@ sip:
   address: ''
   port: 5060
   rtpPorts: 10000-10099
-  # A Secret of type kubernetes.io/tls, for TLS from the exchange. Empty means no TLS here.
+  # A Secret of type kubernetes.io/tls, for TLS. The exchange uses it to call Relay, and to say that
+  # the other side hung up. Empty means no TLS here.
   tls:
     secretName: ''
     port: 5061

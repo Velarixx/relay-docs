@@ -18,7 +18,8 @@ server.
 Relay Desktop is Relay in its own window, with system notifications and the unread count on the
 app icon. The first time it starts it asks for your server address (`https://` only, except
 `localhost`) and after that opens straight there; **Relay → Change server…** in the menu starts
-over. Only that server's pages may use the app's notifications and badge.
+over. When the server does not answer, the app says so, keeps trying, and lets people choose another
+server. Only that server's pages may use the app's notifications and badge.
 
 The Windows installer is not code-signed yet, so Windows asks once before running it: choose
 **More info**, then **Run anyway**. It installs for the current user and updates by installing a

@@ -55,6 +55,10 @@ Changes on the way to the next release.
   **Invite others to meetings by email** from a role under **Roles**, or turn guest links off for
   everyone ([Calls and meetings](calls.md#what-people-get)).
 - **A guest is let in for one date.** Whoever was let into a meeting asks again for its next date.
+- **Relay Desktop says when a server is away.** It used to remember a server address with a mistake in
+  it and then show an error page at every start. It now checks the address before keeping it, keeps
+  trying a server that does not answer, and offers to change it, in all five languages
+  ([Relay Desktop](apps.md#relay-desktop)).
 - **Test your connection.** Under **Settings → Devices** everyone can check whether calls work from
   where they are: each route to the media server, the microphone and the camera, with what to tell
   you when one fails and a log to download ([Test a connection](calls.md#test-a-connection)).

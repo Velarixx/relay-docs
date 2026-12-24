@@ -77,7 +77,7 @@ from your exchange and gives them no answer, but a closed port is better.
 | `SIP_PORT`, `SIP_TLS_PORT`     | Other ports than 5060 and 5061, when those are taken                                 |
 | `SIP_RTP_START`, `SIP_RTP_END` | The ports for sound. Keep the range to what you need: Docker opens every one of them |
 | `SIP_BIND`                     | Listens on one IP address of this machine only                                       |
-| `SIP_TLS_CERT`, `SIP_TLS_KEY`  | The certificate and key for TLS from the exchange; see below                         |
+| `SIP_TLS_CERT`, `SIP_TLS_KEY`  | The certificate and key of LiveKit SIP, needed for TLS; see below                    |
 | `SIP_TLS_CA`                   | What signed the certificate of the exchange, when that is not a public authority     |
 
 ## With Kubernetes
@@ -224,7 +224,8 @@ If you change the number for meetings, tell those who are invited: Relay does no
 
 Without TLS, whoever is between Relay and the exchange can see who calls whom and listen in. That is
 acceptable on a network of your own, not over the internet. Choose **TLS** with **Required** encryption
-of the sound if the exchange can do both.
+of the sound if the exchange can do both. Set up both directions below, also if you only call out: an
+exchange may make a connection of its own to say that the other side hung up.
 
 **From Relay to the exchange**, LiveKit SIP checks the certificate of the exchange, so it has to be valid
 for the name that you filled in. Many exchanges have a certificate that they made themselves. Copy that
@@ -234,8 +235,10 @@ certificate, or the authority that signed it, to a file (PEM) on this machine an
 
 **From the exchange to Relay**, LiveKit SIP needs a certificate itself, for the name that the exchange
 calls: name the files in `SIP_TLS_CERT` (with the whole chain) and `SIP_TLS_KEY`. The key file must
-belong to root on this machine. Without them, nothing answers on 5061. Restart after renewing
-the certificate:
+belong to root on this machine. During a call LiveKit SIP gives the exchange its IP address
+(`SIP_ADDRESS`), so an exchange that checks the certificate may want that IP address in it too. Without
+a certificate nothing answers on 5061: no calls come in over TLS, and calls that Relay made can seem to go
+on after the other side hung up. Restart after renewing the certificate:
 
 ```sh
 docker compose --profile calls --profile telephony up -d --force-recreate sip
@@ -267,6 +270,7 @@ not follow the number of days that Relay keeps calls, so keep them short and giv
 | What you see                                       | Where to look                                                                                                                                  |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | The telephone service does not answer              | Is the profile `telephony` running, and does LiveKit SIP use the same Valkey as LiveKit? `docker compose logs sip`                             |
+| A call goes on after the other side hung up        | With TLS: the exchange cannot reach port 5061, or LiveKit SIP has no certificate (`SIP_TLS_CERT`)                                              |
 | The exchange does not answer                       | The port, UDP or TLS, a firewall, or a certificate that is not trusted (`SIP_TLS_CA`)                                                          |
 | `sip` stops with `could not resolve external IP`   | There is no way to the internet: set `SIP_ADDRESS`                                                                                             |
 | Calls ring, but there is no sound, or only one way | `SIP_ADDRESS` is not the IP address the exchange reaches this machine at, or the UDP ports are closed on one of the two sides                  |
