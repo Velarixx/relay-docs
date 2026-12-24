@@ -40,17 +40,36 @@ Changes on the way to the next release.
 - **Bring others into a call.** Add people to a call that is going on, also from outside the room;
   start or join a call with `/call`, or with a link to a room's call. Administrators see which calls
   are going on and who took part in past ones ([Calls and meetings](calls.md#what-people-get)).
+- **Meetings that repeat.** A meeting can repeat every day, from Monday to Friday, every week or
+  every month. Change or cancel one date or all of them; **Meetings** in a room's More menu lists
+  what is coming ([Meetings](user-guide.md#meetings)).
+- **Invitations by email.** Members you invite get a mail with a calendar file when a meeting is planned,
+  changed or cancelled. Colleagues from outside the room and any other email address can be invited
+  too: each gets a link of their own and waits until someone lets them in. So Relay now sends mail
+  to addresses outside your organisation. Users may do this from the start, and guests may not: take
+  **Invite others to meetings by email** from a role under **Roles**, or turn guest links off for
+  everyone ([Calls and meetings](calls.md#what-people-get)).
+- **A guest is let in for one date.** Whoever was let into a meeting asks again for its next date.
+- **Test your connection.** Under **Settings → Devices** everyone can check whether calls work from
+  where they are: each route to the media server, the microphone and the camera, with what to tell
+  you when one fails and a log to download ([Test a connection](calls.md#test-a-connection)).
+- **Call figures.** `/metrics` and the Grafana dashboard show calls going on, how they end and
+  their quality ([Figures about calls](operate.md#figures-about-calls)).
 - **Nobody is recorded without agreeing.** A recording now asks everyone in the call first, guests
   and those who join later too; who does not agree can listen and watch. You set how long a
   recording may last, its quality and the spoken language, and a recording gets a transcript also
   when captions were off ([Recording](calls.md#recording)).
+- **Calls without internet.** Calls work on a network that is cut off from the internet, and browsers
+  in a call no longer ask public STUN servers for their IP address
+  ([Without internet](calls.md#without-internet)).
 - **No call buttons without a media server.** A server that runs without LiveKit no longer
   shows the call and meeting buttons, which could only answer that calls are not set up.
 - **Dutch keeps the usual IT words.** The Dutch interface says thread, workspace, direct message,
   call and audit log, as Dutch teams do, and names the Enterprise features as the site does.
 
 **Action needed:** with Docker Compose, take the new `docker-compose.yml` and `.env.example`
-from the deploy files; your `.env` keeps working as it is. To use Own brand, ask for your licence
+from the deploy files; your `.env` keeps working as it is. With calls in the stack, open port 3478
+(UDP) as well. To use Own brand, ask for your licence
 to be issued again: one made before this version does not name it. On Kubernetes with two or more
 replicas, upgrade at a moment without calls: while the old and the new version run side by side, a
 call can be cut off. People can start it again at once. If you have a slash command of your own

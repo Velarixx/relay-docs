@@ -49,11 +49,12 @@ analytics or avatar services, and their content security policy forbids it.
 
 ### Connections that need you to ask for them
 
-| Connection          | Goes to                                                     | What it carries                                                                                     | When                                                                    |
-| ------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Licence check-in    | relay.velarix.nl (or `LICENSE_SERVER_URL`), every six hours | The activation key, an installation id, the version and the number of members and guests            | Only while a subscription key is installed; offline keys never check in |
-| Extension catalogue | relay.velarix.nl (or `EXTENSION_CATALOGUE_URL`)             | A plain request                                                                                     | Only when an admin opens the catalogue or installs from it              |
-| Mobile push         | `PUSH_GATEWAY_URL`, which passes on to Apple and Google     | The device, the sender, room and excerpt as that same setting allows; never text of encrypted rooms | Only when `PUSH_GATEWAY_URL` is set                                     |
+| Connection                              | Goes to                                                        | What it carries                                                                                     | When                                                                          |
+| --------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Licence check-in                        | relay.velarix.nl (or `LICENSE_SERVER_URL`), every six hours    | The activation key, an installation id, the version and the number of members and guests            | Only while a subscription key is installed; offline keys never check in       |
+| Extension catalogue                     | relay.velarix.nl (or `EXTENSION_CATALOGUE_URL`)                | A plain request                                                                                     | Only when an admin opens the catalogue or installs from it                    |
+| Mobile push                             | `PUSH_GATEWAY_URL`, which passes on to Apple and Google        | The device, the sender, room and excerpt as that same setting allows; never text of encrypted rooms | Only when `PUSH_GATEWAY_URL` is set                                           |
+| Finding the public IP address for calls | Public STUN servers (Google, Twilio), each time LiveKit starts | A request that shows this machine's public IP address                                               | Only when LiveKit runs with the Compose file and `LIVEKIT_NODE_IP` is not set |
 
 ### Keeping requests away from your own network
 
@@ -70,7 +71,8 @@ link previews never reach private IP addresses.
 Relay works fully on a network without internet access:
 
 1. Copy the images into your own registry: `relay`, `postgres`, `valkey`, `caddy`, and
-   `livekit` for calls. With Helm, set the image repositories in your values.
+   `livekit` for calls. With Helm, set the image repositories in your values. Calls need
+   `LIVEKIT_NODE_IP` ([Without internet](calls.md#without-internet)).
 2. Give Caddy a certificate of your own instead of one from Let's Encrypt, or put Relay behind
    your own reverse proxy ([Install](install.md#behind-a-reverse-proxy-you-already-run)).
 3. Install an Enterprise licence as an **offline key** ([Licensing](licensing.md#offline-keys)).

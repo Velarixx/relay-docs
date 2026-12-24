@@ -111,7 +111,8 @@ services:
       retries: 20
 
   # Voice and video, with `--profile calls`. Browsers reach it at LIVEKIT_DOMAIN through Caddy
-  # for signalling, and directly on ports 7881 (TCP) and 7882 (UDP) for sound and picture.
+  # for signalling, and directly on ports 7881 (TCP), 7882 (UDP) and 3478 (UDP) for sound and
+  # picture.
   livekit:
     image: livekit/livekit-server:v1.14.1
     profiles: [calls]
@@ -122,9 +123,17 @@ services:
         rtc:
           tcp_port: ${LIVEKIT_TCP_PORT:-7881}
           udp_port: ${LIVEKIT_UDP_PORT:-7882}
-          use_external_ip: true
+          # LiveKit asks a public server for this machine's address and does not start without an
+          # answer. On a network without internet, LIVEKIT_NODE_IP says it instead.
+          ${LIVEKIT_NODE_IP:+node_ip: }${LIVEKIT_NODE_IP:-use_external_ip: true}
           # The recorder below reaches it from inside this stack.
           advertise_internal_ip: true
+        # LiveKit's own relay. Without it, LiveKit sends every browser to public STUN servers.
+        turn:
+          enabled: true
+          udp_port: ${LIVEKIT_TURN_PORT:-3478}
+          # It refuses private addresses, and on a private network LiveKit's own is one.
+          allow_restricted_peer_cidrs: [${LIVEKIT_NODE_IP:+${LIVEKIT_NODE_IP}/32}]
         redis:
           address: valkey:6379
         keys:
@@ -137,6 +146,7 @@ services:
     ports:
       - '${LIVEKIT_TCP_PORT:-7881}:${LIVEKIT_TCP_PORT:-7881}'
       - '${LIVEKIT_UDP_PORT:-7882}:${LIVEKIT_UDP_PORT:-7882}/udp'
+      - '${LIVEKIT_TURN_PORT:-3478}:${LIVEKIT_TURN_PORT:-3478}/udp'
 
   # Recording calls (Enterprise), with `--profile recording` beside `calls`. It writes into your
   # S3 bucket, and one recording at a time takes about 2 GB of memory and 2 processor cores.

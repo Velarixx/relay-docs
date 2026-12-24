@@ -54,6 +54,8 @@ Look at **Administration → Calls**: failed joins mean browsers could not reach
 
 - Ports 7881/tcp and 7882/udp must be open from where people are, and LiveKit must announce an
   IP address they can reach ([Calls and meetings](calls.md#call-quality-firewalls-and-turn)).
+- LiveKit keeps restarting and its log says `could not resolve external IP`: this machine cannot
+  reach the internet, so set `LIVEKIT_NODE_IP` ([Without internet](calls.md#without-internet)).
 - On strict office networks, switch on LiveKit's TURN server on port 443.
 - No call button at all: `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` are not set.
 

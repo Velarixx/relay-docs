@@ -40,6 +40,12 @@ What each page does is in [Operate](operate.md#administration). Who may do what 
 under **Roles**: permissions in groups down the side, the roles across, and a filter that
 finds a permission by a word.
 
+Two switches decide who comes into meetings from outside. **Invite others to meetings by email**
+under **Roles** says who may send people who are not in the room a link of their own, and **Allow
+guest links for meetings** under **Call settings** turns such links on or off for the whole
+workspace. The limits, and what these guests can see, are in
+[Calls and meetings](calls.md#what-people-get).
+
 <div align="center">
 
 <picture>

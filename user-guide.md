@@ -440,6 +440,43 @@ the room, the button beside a name mutes that person, stops their sharing, lower
 makes them host or removes them, and **Mute everyone** does what it says; everyone can unmute
 themselves again.
 
+### Meetings
+
+**Schedule a meeting**, under **More** in a room, plans a call there: a title, when it starts, how
+long it takes and whether it repeats. The room gets a card with **Join** and **Add to calendar**,
+and a reminder ten minutes before. **Meetings**, under **More** too, lists what is still to come.
+In encrypted rooms and direct messages you can start a call, but not plan a meeting.
+
+Whoever planned a meeting and the moderators of the room see more on the card. **Change** and
+**Cancel meeting** ask, for a meeting that repeats, whether you mean one date or all of them.
+
+**Invite by email** is part of planning, and **Invite** on the card does it later. The mail has the
+date on the reader's own clock, a link to join and a calendar file, and another one follows when
+something changes. Before you send, Relay says how many emails go out. You can invite:
+
+- **Everyone here**, or some members of the room.
+- **Others, who are not in this room.** Pick colleagues by name, and type the email addresses of
+  anyone else, with commas in between: `Dana Smith <dana@example.com>` gives a name along. They
+  need no account. Each gets a link of their own, and waits until someone in the room lets them in.
+  They join the call, and see nothing of the room.
+
+**Invite** also shows who was invited. The cross behind a name withdraws the invitation: that
+person gets an email, and a link of their own stops working at once, also for someone who is in the call.
+
+Whoever asks to join appears at the top of the room and in the call, with **Let in** and **Turn
+away**. Under the name you see who the invitation was for: if that is someone else, the link was
+passed on.
+
+**Guest link** on the card makes one link for everyone you give it to, for when you do not know who
+will come. Those guests type their own name and wait in the same way. **Withdraw link** ends it, and
+takes them out of the call.
+
+If you were invited to a meeting of a room you are not in, open the link in the mail and choose
+**Ask to join**. You can do so from any browser. Sign in first if you have an account, so the others
+see that it is you. You are let in for one date, from half an hour before the start; for the next
+one, use the same link again. If you were let in early and closed the page, open the link again when
+it is time and ask once more.
+
 ## Workflows
 
 A workflow is a checklist a team works through together in a room: stages of tasks, each with

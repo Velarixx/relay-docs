@@ -47,11 +47,11 @@ Relay uses semantic versioning: `major.minor.patch`.
 | Database            | PostgreSQL 18                                                                                                    |
 | Store               | Valkey 8 or 9                                                                                                    |
 | File storage        | A local volume (one instance), or S3-compatible storage (Amazon S3, MinIO, SeaweedFS, Cloudflare R2, and others) |
-| Calls               | LiveKit server 1.9                                                                                               |
+| Calls               | LiveKit server 1.14                                                                                              |
 | Search (Enterprise) | Built in (PostgreSQL), or OpenSearch 2.18 or newer 2.x                                                           |
 | Running it          | Docker Compose 2.24 or newer; Kubernetes with Helm 3                                                             |
 | Browsers            | The current and previous version of Chrome, Edge, Firefox and Safari                                             |
 | Apps                | Windows 10 and 11 (Relay Desktop); see [Apps](apps.md) for the others                                            |
 
-Every release is tested with PostgreSQL 18, Valkey 9, LiveKit 1.9, OpenSearch 2.18 and Chromium,
+Every release is tested with PostgreSQL 18, Valkey 9, LiveKit 1.14, OpenSearch 2.18 and Chromium,
 and the deploy files in `deploy` pin the versions it was released with.

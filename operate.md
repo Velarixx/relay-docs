@@ -12,9 +12,28 @@ Administration, extensions and search.
 - `/metrics` serves Prometheus metrics: request durations, live connections, messages sent
   and background job runs, plus Node.js process figures. `deploy/grafana/relay-dashboard.json`
   is a ready-made Grafana dashboard for them. Set `METRICS_TOKEN` to keep it private.
+  [Figures about calls](#figures-about-calls) are among them.
 - **Administration → Overview** shows people, rooms, messages and storage use.
 - Logs are JSON on standard output, one line per request or event, with cookies and tokens
   removed. `LOG_LEVEL=debug` shows more while you look into a problem.
+
+### Figures about calls
+
+| Name                                                              | What it counts                                     |
+| ----------------------------------------------------------------- | -------------------------------------------------- |
+| `relay_calls_active`, `relay_call_participants_active`            | Calls going on, and the members and guests in them |
+| `relay_calls_started_total`, `relay_calls_ended_total`            | Calls by kind, and how they ended                  |
+| `relay_call_duration_seconds`                                     | How long answered calls lasted                     |
+| `relay_call_joins_total`, `relay_call_failed_joins_total`         | Joins, and browsers that could not connect         |
+| `relay_call_packet_loss_percent`, `relay_call_round_trip_seconds` | What the browsers in calls measured                |
+| `relay_call_recordings_total`, `relay_call_transcripts_total`     | Recordings and transcripts that finished or failed |
+
+With more than one Relay server, take `max` of the two `_active` figures and not `sum`: every
+server reports the number for the whole workspace. Add the others up as usual. No figure names a
+room or a user.
+
+LiveKit has figures of its own, such as traffic and load. Set `prometheus_port: 6789` in LiveKit's
+configuration and let Prometheus read that port as well. Keep it inside your network.
 
 ## Backups
 

@@ -46,6 +46,19 @@ One thing can give way: when a new version brings a slash command with the name 
 Relay's is the one that runs. Yours stays under **Administration → Integrations**, where you
 can add it again under another name. This happens with `/call` in the next version.
 
+## Calls in the next version
+
+LiveKit's own relay is on in the new Compose file, so that browsers in a call no longer ask public
+STUN servers for their IP address. When you run LiveKit with `--profile calls`:
+
+- Open port 3478 (UDP) in the firewall, beside 7881 and 7882. Calls also work without it.
+- When another program has that port, choose another with `LIVEKIT_TURN_PORT` in `.env`.
+- On a network without internet, set `LIVEKIT_NODE_IP` in `.env`
+  ([Without internet](calls.md#without-internet)).
+
+A LiveKit of your own keeps its own configuration; switch the relay on there as well
+([Call quality, firewalls and TURN](calls.md#call-quality-firewalls-and-turn)).
+
 ## If something goes wrong
 
 - If the new version does not become ready, its log says why (bad settings are listed by

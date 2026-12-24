@@ -8,15 +8,15 @@ server. Pick the way that fits: one machine with Docker Compose, or your Kuberne
 
 ## What you need
 
-| For                 | One machine (Docker Compose)                        | Kubernetes (Helm)                                    |
-| ------------------- | --------------------------------------------------- | ---------------------------------------------------- |
-| Software            | Docker Engine with Compose 2.24 or newer            | a current Kubernetes and Helm 3                      |
-| Database and store  | included                                            | your own Postgres 18 and Valkey 8 (or Redis 7)       |
-| Files               | a Docker volume, or S3-compatible storage           | S3-compatible storage (any number of replicas)       |
-| Network             | a DNS name, ports 80 and 443 open                   | an ingress controller and a TLS certificate          |
-| Machine (up to 500) | 2 cores, 4 GB memory, disk for your files           | see [Sizing](sizing.md)                              |
-| Calls (optional)    | a second DNS name, ports 7881/tcp and 7882/udp open | a LiveKit server; see [Calls and meetings](calls.md) |
-| Mail                | an SMTP server for invitations and password resets  | the same                                             |
+| For                 | One machine (Docker Compose)                                  | Kubernetes (Helm)                                    |
+| ------------------- | ------------------------------------------------------------- | ---------------------------------------------------- |
+| Software            | Docker Engine with Compose 2.24 or newer                      | a current Kubernetes and Helm 3                      |
+| Database and store  | included                                                      | your own Postgres 18 and Valkey 8 (or Redis 7)       |
+| Files               | a Docker volume, or S3-compatible storage                     | S3-compatible storage (any number of replicas)       |
+| Network             | a DNS name, ports 80 and 443 open                             | an ingress controller and a TLS certificate          |
+| Machine (up to 500) | 2 cores, 4 GB memory, disk for your files                     | see [Sizing](sizing.md)                              |
+| Calls (optional)    | a second DNS name, ports 7881/tcp, 7882/udp and 3478/udp open | a LiveKit server; see [Calls and meetings](calls.md) |
+| Mail                | an SMTP server for invitations and password resets            | the same                                             |
 
 ## One machine with Docker Compose
 

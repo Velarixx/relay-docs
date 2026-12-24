@@ -14,11 +14,46 @@ call for everyone. The host keeps the role after leaving; when nobody left in th
 this, it goes to the member who joined first. A host who is removed from the call or its room loses
 the role: it goes to a moderator who is in the call, or else to the member who joined first. Anyone can raise a hand or send a reaction. Meetings planned in a room get a card, a
 reminder ten minutes before, and an iCalendar file; a meeting can have a guest link for people
-without an account, who wait until a member lets them in. Guests get the same call as members:
+without an account, who wait until a member lets them in. A meeting can repeat every day, from
+Monday to Friday, every week or every month, with or without a last day. Whoever planned it and the
+room's moderators can change or cancel one date or all of them. A guest is let in for one date:
+from half an hour before it until two hours after its end, and asks again for the next. Guests get the same call as members:
 they can mute themselves, turn their camera on, share their screen, see shared screens and who is
 there, and raise a hand. Withdrawing the link takes its guests out of the call at once. Calls in encrypted rooms are encrypted
 end to end with keys made from the room's own key, so neither Relay nor LiveKit can decode them;
 they cannot have guests, recordings or captions.
+
+Members can be invited to a meeting by email, all of them or some, at most 500 for one meeting.
+The mail has the date and time on the reader's own clock, a link to join and a calendar file, in the
+reader's language. Everyone who was invited gets another mail when the meeting or one of its dates
+changes or is cancelled, and their calendar follows. Only members with a confirmed email address who
+have email notifications on get these mails, and nobody does after leaving the room. When the mail
+server is away, Relay tries again for an hour or two. Planning, inviting and changing meetings can
+send at most 2,000 emails for one user in an hour, in at most 40 times; cancelling a whole meeting is
+always possible. Whoever may not post in the room, such as someone who was muted or banned, cannot
+change a meeting there or invite to it either, only cancel it. The app does
+not plan meetings in encrypted rooms. One that is planned there through the API has its card,
+reminders and mails like any other, but the mail and the calendar file leave out the title and the
+name of the room.
+
+People who are not in the room can be invited too: colleagues, picked by name, and anyone else by
+email address. Each gets a link of their own in the mail and in the calendar file, and the same link
+goes along with every later change. It opens a page outside the room, where they ask to join under
+the name in the invitation, or type one if it has none. They wait there until a member lets them in, for one
+date at a time. A colleague who is signed in is recognised, and is still not a member of the room;
+the mail never names the room. Members see who the invitation was made for beside whoever uses it, so
+a link that was passed on shows. Taking someone off the list ends their link at once, also when they
+are waiting or in the call, and tells them by email. For this:
+
+- Inviting others takes the permission **Invite others to meetings by email**, under **Roles**,
+  beside being allowed to change the meeting. Users have it at first.
+- It works only where meetings can have guest links, and never in an encrypted room. Turning guest
+  links off stops the links of everyone who was invited this way as well; whoever is in a call then
+  can finish it.
+- At most 50 from outside the room for one meeting, and 100 a day for each user who invites. Someone
+  can change meetings with others in them 20 times an hour.
+- The audit log keeps who invited whom, and who took someone off the list.
+- Relay does not say whether an email address belongs to an account.
 
 A call in a direct or group message rings for everyone in it, on every device they are signed in
 on: with a sound, in one tab only, and with a notification that stays when Relay is not on the
@@ -65,18 +100,18 @@ fails, the camera goes off.
   a call is warned five minutes before it ends.
 - Who can share a screen: everyone, users but not guests, or only the host and moderators.
 - From how many participants people join with the microphone off, and whether meetings can have
-  guest links.
+  guest links. Without them nobody from outside the room can be invited to a meeting either.
 
 Turning calls off does not cut anyone off: calls that are going on can finish.
 
 ## Calls with Docker Compose
 
 The Compose file runs LiveKit too when started with the `calls` profile. Browsers reach it
-under a name of its own, which Caddy gives a certificate, and send sound and picture to two
+under a name of its own, which Caddy gives a certificate, and send sound and picture to three
 ports directly.
 
 1. Point a second DNS name at the machine, for example `rtc.example.com`.
-2. Open port 7881 (TCP) and port 7882 (UDP) in the machine's firewall.
+2. Open port 7881 (TCP) and ports 7882 and 3478 (UDP) in the machine's firewall.
 3. In `.env`:
 
    ```sh
@@ -90,8 +125,58 @@ ports directly.
 4. `docker compose --profile calls up -d`.
 
 LiveKit finds the machine's public IP address by itself. Start a call from outside your network
-and check **Administration → Calls** (see below). `LIVEKIT_TCP_PORT` and `LIVEKIT_UDP_PORT` in
-`.env` change the two media ports when 7881 and 7882 are taken.
+and check **Administration → Calls** (see below). `LIVEKIT_TCP_PORT`, `LIVEKIT_UDP_PORT` and
+`LIVEKIT_TURN_PORT` in `.env` change the ports when 7881, 7882 or 3478 is taken.
+
+Finding that IP address takes one question to a public STUN server each time LiveKit starts, and
+LiveKit does not start without an answer. Set the IP address yourself and nothing is asked: see
+[Without internet](#without-internet), which works on a machine with internet too.
+
+## Without internet
+
+Calls work on a network that has no way to the internet. Set up the Compose file as above, with
+three differences:
+
+1. In `.env`, say at which IP address (IPv4) people's computers reach this machine. It has to stay
+   the same, so give the machine a fixed one:
+
+   ```sh
+   LIVEKIT_NODE_IP=192.168.1.10
+   ```
+
+   Without it LiveKit does not start here, and `docker compose logs livekit` says
+   `could not resolve external IP`.
+
+2. Let your own DNS point `RELAY_DOMAIN` and `LIVEKIT_DOMAIN` at that IP address.
+3. Browsers give a camera and microphone to HTTPS pages only, and no public certificate authority
+   can check a machine it cannot reach. Put Relay and LiveKit behind your own proxy with your own
+   certificates, or use names that end in `.internal`, such as `chat.internal` and
+   `rtc.internal`: Caddy then signs both with an authority of its own. Install that authority on
+   every device, or browsers warn about it:
+
+   ```sh
+   docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt relay-root.crt
+   ```
+
+Browsers then send sound and picture to this machine only. LiveKit's own relay is on in the
+Compose file, and that is also what keeps browsers from asking a public STUN server for their
+IP address, on networks with internet as much as without. Before each release a call is made between
+two browsers with this Compose file on a network that is cut off, over the direct way and through
+the relay. What else to switch off is in
+[Security and data flows](security.md#running-without-internet-access).
+
+With a LiveKit of your own, set the same in its configuration:
+
+```yaml
+rtc:
+  use_external_ip: false
+  node_ip: 192.168.1.10
+turn:
+  enabled: true
+  udp_port: 3478
+  # The relay passes nothing on to private IP addresses unless they are listed: name LiveKit's own.
+  allow_restricted_peer_cidrs: [192.168.1.10/32]
+```
 
 ## Calls with your own LiveKit
 
@@ -156,19 +241,25 @@ always the network between people and LiveKit, not Relay.
 
 Browsers reach LiveKit directly, so its ports must be open from wherever people are:
 
-| Port                          | What it carries                                              |
-| ----------------------------- | ------------------------------------------------------------ |
-| 443 (TCP)                     | LiveKit's signalling, as `wss://` through your reverse proxy |
-| 7882 (UDP), or a UDP range    | The media itself; the best path when it is open              |
-| 7881 (TCP)                    | Media over TCP when UDP is blocked; slower, but works        |
-| 3478 (UDP) and 5349/443 (TLS) | LiveKit's built-in TURN server, for the strictest networks   |
+| Port                       | What it carries                                                |
+| -------------------------- | -------------------------------------------------------------- |
+| 443 (TCP)                  | LiveKit's signalling, as `wss://` through your reverse proxy   |
+| 7882 (UDP), or a UDP range | The media itself; the best path when it is open                |
+| 7881 (TCP)                 | Media over TCP when UDP is blocked; slower, but works          |
+| 3478 (UDP)                 | LiveKit's own relay (TURN), which the Compose file switches on |
+| 5349 or 443 (TLS)          | The same relay over TLS, for the strictest networks            |
 
 LiveKit must also announce an IP address people can reach: `rtc.use_external_ip: true` (the
 Compose file sets it) finds its public IP address itself, or set `rtc.node_ip` to the public IP when
-it sits behind NAT.
+it sits behind NAT (`LIVEKIT_NODE_IP` in the Compose file).
 
-Some office and hotel networks allow nothing but HTTPS on port 443. For those, switch on
-LiveKit's TURN server with TLS on its own domain, in LiveKit's configuration:
+Switch the relay on for a LiveKit of your own too: one without a relay over UDP or `stun_servers`
+of your own sends every browser in a call to public STUN servers. Calls also connect with port 3478
+closed. Only someone let into a call can use the relay. It passes nothing on to private
+IP addresses, but does to public ones, as every TURN server does.
+
+Some office and hotel networks allow nothing but HTTPS on port 443. For those, let
+LiveKit's TURN server answer with TLS as well, on its own domain, in LiveKit's configuration:
 
 ```yaml
 turn:
@@ -183,5 +274,15 @@ turn:
 LiveKit then offers TURN to browsers by itself; Relay needs no setting for it. After changing
 the network, start a test call from outside your network and check **Administration → Calls**:
 failed joins should be zero and packet loss a few percent at most.
+
+### Test a connection
+
+When calls fail for someone, ask them to open **Settings → Devices → Test your connection** in the
+network where it goes wrong. Relay also offers the test when a call cannot connect. It tries the
+media server, each route in the table above, the microphone and the camera, and says what to tell
+you about whatever does not work. Nobody is called, and the test does not count as a call.
+
+**Download log** gives them a text file to send to you. It has no passwords or tokens in it, and the
+last part of their own IP address is masked.
 
 LiveKit is sized separately from Relay; see LiveKit's own guidance.
