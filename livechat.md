@@ -19,6 +19,9 @@ app their team chats in. How agents work is in the [user guide](user-guide.md#cu
    <script src="https://chat.example.com/widget/loader.js" async></script>
    ```
 
+Colleagues can talk about a customer in the conversation itself: with an internal note, or in a
+thread. The customer sees neither, on any channel.
+
 The window asks visitors their name and email first, offers a form for a message when no agent
 is available, and can send the customer a transcript. Its texts and greeting are set on the same
 settings page. When your website already knows who the visitor is, see

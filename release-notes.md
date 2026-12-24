@@ -22,6 +22,11 @@ Changes on the way to the next release.
   longer take messages in or send agents' replies out without a valid licence, and the audit
   stream, scheduled compliance exports and connected-workspace delivery wait until there is one
   again. Nothing is lost: waiting events and messages go out once a licence is back.
+- **Threads in a customer conversation stay between colleagues.** What agents wrote in a thread was
+  also sent to customers who wrote by email, WhatsApp, SMS or Telegram. It no longer is. In earlier
+  versions, use an internal note instead.
+- **No message from a customer is lost over `@all` or `@here`.** Relay refused a message with these
+  words, and an email with them was tried again every minute, each time with a new conversation.
 - **Calls from the Compose file.** `docker compose --profile calls up -d` runs LiveKit in the
   stack, under a name of its own with a certificate from Caddy
   ([Calls and meetings](calls.md#calls-with-docker-compose)).
