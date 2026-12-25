@@ -17,6 +17,29 @@ Administration, extensions and search.
 - Logs are JSON on standard output, one line per request or event, with cookies and tokens
   removed. `LOG_LEVEL=debug` shows more while you look into a problem.
 
+### Customer conversations in the background
+
+Everything about customers that does not happen at once runs as a background job. `relay_job_runs_total` counts each by
+its name in `job`, and by `outcome`:
+
+| Job                                           | What it does                                                                         | When                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------- |
+| `livechat-email`, `livechat-email-read`       | Reads the inboxes                                                                    | every minute                      |
+| `livechat-channel-in`, `livechat-channel-out` | Takes in messages, and sends answers                                                 | at once                           |
+| `livechat-channel-sweep`                      | Tries again what did not go through                                                  | every minute                      |
+| `livechat-autoclose`                          | Puts on hold, closes, gives back and passes on what was silent, left or not answered | every minute                      |
+| `livechat-sync-agents`                        | Takes customers from who no longer is an agent                                       | every minute                      |
+| `livechat-target`, `livechat-alert`           | Warns of targets, and tells agents of customers                                      | every minute, and at once         |
+| `livechat-campaigns`                          | Sends campaigns, within their hours and speed                                        | every minute                      |
+| `livechat-code-mail`, `livechat-transcript`   | Mails codes and transcripts                                                          | at once                           |
+| `livechat-erase`                              | Deletes customers with many chats, and what customers deleted themselves             | at once, and again while it fails |
+| `livechat-tidy`                               | Removes old codes, visitors who never wrote, and figures older than you keep them    | every night at 3:20 UTC           |
+
+There are no figures about customers in `/metrics`: who waits and how fast they are helped is under **Monitoring** and
+**Reports** ([Livechat: reports](livechat-reports.md)). What may be read or sent at most, such as the size of a mail or
+the number of messages a minute, is fixed and stands in the livechat guides. `RATE_LIMIT_CHATS_PER_IP` is the one you set
+with the environment.
+
 ### Figures about calls
 
 | Name                                                              | What it counts                                                    |
@@ -102,8 +125,8 @@ pages that have it remain, with the setting named under them.
   change roles. Deactivated people are signed out everywhere at once.
 - **Roles** — the permission matrix: permissions in groups down the side, roles across, and a
   filter above it that finds a permission by a word. The roles Relay comes with (owner, admin,
-  member, guest, bot, customer service and customer service manager) can be adjusted, and roles
-  of your own added. Moderators are
+  member, guest, bot, customer service, customer service supervisor and customer service manager)
+  can be adjusted, and roles of your own added. Moderators are
   set per room, by the room's owner. Two permissions are worth knowing: **groups.manage** lets
   people create user groups such as @design, and **message.urgent** lets them send urgent
   messages, which remind people until acknowledged (both given to admins at first).
@@ -140,10 +163,10 @@ pages that have it remain, with the setting named under them.
   that is already in order.
 - **Single sign-on** — sign-in through your identity provider; see [Identity](identity.md).
   Two-factor sign-in is required per role, under **Roles**.
-- **Conversation settings** — the chat widget on your website, routing, business hours and
-  email for customer conversations; see [Livechat](livechat.md). Day to day, the people who
-  answer customers work in the **Customer conversations** area, where managers find
-  **Monitoring**, **Reports** and **Set-up**.
+- **Conversation settings** — the chat widget on your website, how customers get to an agent, what works by the clock,
+  offline messages, the score and calls to customers; see [Livechat](livechat.md). Email inboxes and messaging channels
+  are not here but under **Customer conversations → Set-up → Channels**, in the area where the people who answer
+  customers work day to day.
 - **AI assistant** — the models that answer, and how much is used; see
   [AI assistant](ai-assistant.md).
 - **Integrations** — bots, incoming and outgoing webhooks, and slash commands; see the

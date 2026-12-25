@@ -573,16 +573,50 @@ headset icon. It has three parts:
 
 </div>
 
-- **At the side**, who is waiting (a queue for each department) and the
-  conversations you are handling, with the number of unread messages. Under them are the pages
-  of the area: **Contacts** for everyone, and **Monitoring**, **Reports** and **Set-up** for
-  managers.
+- **At the side**, who is waiting (a queue for each department), the conversations you are handling with the number
+  of unread messages, and under **With colleagues** those you help with. Below them are the pages of the area:
+  **Contacts** and **Canned responses** for everyone, and depending on your role **Monitoring**, **Conversations**,
+  **Campaigns**, **Reports** and **Set-up**.
 - **In the middle**, the conversation. **Take** moves a waiting customer to your own
-  conversations and opens it. Answer with canned responses, and tick **Internal note** for a
-  line the customer never sees.
-- **Beside it**, the customer: who they are, what they asked before, tags, handing the
-  conversation over to a colleague or department, putting it on hold, and closing it with a
-  summary.
+  conversations and opens it.
+- **Beside it**, the customer: who they are, what they asked before, which pages of your website they went to, and
+  everything you can do with the conversation.
+
+Wherever you are in Relay, a bar at the top says when a customer waits, when a conversation is given to you and when an
+answer is nearly due, with **Take** or **Open**. **Silence** stops the sound. Choose that sound under **Settings →
+Notifications**.
+
+What you do most, from the first word to the last:
+
+- **Answer.** Write as in any room. Type `!` for a canned response; what is known of the customer is filled in, and what
+  is not known you fill in first. **Ask with buttons** sends a question with two to ten answers to press.
+- **Say something to colleagues only.** Tick **Internal note**, or answer in a thread. The customer sees neither, on any
+  channel.
+- **Ask a colleague along.** **Invite a colleague** lets somebody read and answer with you. The conversation stays yours,
+  and they are out of it once it closes.
+- **Pass it on.** **Hand over** gives it to a colleague or a department; **Back to the queue** to whoever takes it next.
+  Add a note for them.
+- **Put it on hold** while you find something out. It opens again by itself when the customer or you write; an internal
+  note leaves it on hold.
+- **Write in another language** (Enterprise). With **Translate this conversation** the customer reads each answer in
+  their language, and you read what they got under your own words. When the translation fails nothing is sent: choose
+  **Try again** or **Send as written**.
+- **Call the customer.** **Call** or **Video call** at the top rings in the chat, for as long as they are on your
+  website. When you hand the conversation over, the call ends.
+- **Check who it is.** **Not verified** means that anybody can have typed that name and email address. **Ask for a code**
+  mails them a code to type in the chat.
+- **Keep somebody out.** **Block** ends their conversations and keeps new ones from starting. Only colleagues read why.
+- **Send the transcript** by email, or print it, under **Transcript**. The customer gets no internal notes.
+- **Close it**, with a tag and a note for colleagues where your department asks for them.
+
+An answer by email or on a messaging channel can fail to arrive. The conversation then says **Not delivered** and why,
+with **Send again** when that can help. On some channels you can answer only for a while after the customer last wrote:
+the message box says until when.
+
+**You can also write first.** Open somebody under **Contacts** and choose **Start a conversation**. As the **Owner** of a
+contact you get their new conversations first, as long as you are available.
+
+If you were away, Relay may have given your conversations to somebody else; it says how many, and why, when you are back.
 
 Customers can phone too, if your administrator gave your department a phone number (Enterprise). A call rings
 for every agent who is available, and is for whoever answers first. The conversation opens under it: what you

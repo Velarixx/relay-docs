@@ -59,6 +59,54 @@ Look at **Administration → Calls**: failed joins mean browsers could not reach
 - On strict office networks, switch on LiveKit's TURN server on port 443.
 - No call button at all: `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` are not set.
 
+## An answer to a customer did not arrive
+
+- **It says "Not delivered".** The line gives the reason, and **Send again** when that can help. Relay
+  already tried again for about a quarter of an hour when the service or mail server was away
+  ([When an answer does not arrive](livechat-channels.md#when-an-answer-does-not-arrive)).
+- **It says that it is not certain.** The connection broke off halfway. Ask the customer, or send it again and
+  accept that they may get it twice.
+- **Every answer on one channel fails.** Look at **Customer conversations → Set-up → Channels**: the list says what the
+  service answered. An access token that ran out is the usual cause; enter a new one with **Edit**.
+- **The service refuses files only.** WhatsApp, SMS and the others fetch files from your Relay. `PUBLIC_URL` has to be a
+  URL they can reach from the internet.
+- **The channel cannot call a server of your own.** Add its host name under **Internal hosts integrations may call**.
+- **No mail leaves at all.** See [Mail does not arrive](#mail-does-not-arrive). An inbox without an SMTP URL sends through
+  that same mail server.
+
+## A mailbox for customers refuses
+
+Relay signs in before it saves an inbox, and says which part failed:
+
+- **The username or password is not accepted.** Write an `@` in the username as `%40`, and other special characters
+  in their encoded form too. Some providers want a password made for one app. A mailbox that needs OAuth cannot be read:
+  forward it to one with IMAP.
+- **The host cannot be reached.** The IMAP URL usually starts with `imaps://` and ends with port 993. A mail server inside
+  your own network must be allowed under **Internal hosts integrations may call**.
+- **Relay reads the mailbox already.** It belongs to another inbox, or to the answers to notification email under
+  **Administration → Email**. Each needs a mailbox of its own.
+- **The certificate is not trusted.** The name in the URL has to be the name on the certificate.
+- **It works, but one mail does not come in.** The list of channels names it by its subject. It may be larger than 35 MB,
+  come through a mailing list or be an automatic answer ([What is not taken in](livechat-channels.md#what-is-not-taken-in)).
+- **Mail is read somewhere else.** Relay takes in unread mail only. When another program opens the mailbox first, that
+  mail is no longer new.
+
+## A customer waits and nobody hears it
+
+- **Is anybody available?** Only agents who are **Available**, are in that department and have room are told. Look under
+  **Customer conversations → Set-up → Agents**. An agent whose presence is Busy, who paused notifications or who is in
+  their quiet hours hears nothing.
+- **Do they have the role?** Without **Customer service** somebody is no agent.
+- **Does the browser play sound?** Most browsers play none until you pressed something on the page. The sound is chosen
+  under **Settings → Notifications**, and can repeat there.
+- **Nobody gets customers by themselves.** The department is set to **Agents pick from the queue**. Choose another
+  way under **Customer conversations → Set-up → Departments**.
+- **Customers get a form instead of the chat.** You are closed, or too many customers wait: look at the business hours,
+  their time zone, and **Maximum queue length**.
+- **The widget is not there.** The website must be in the list under **Websites that may show the widget**, with
+  `https://` and exactly as in the browser, and its own content security policy must allow your Relay.
+- **A visitor cannot be called.** Calls need a media server, and the visitor has to be on your website at that moment.
+
 ## Notifications do not reach the mobile apps
 
 `PUSH_GATEWAY_URL` must be set for notifications while the app is closed ([Apps](apps.md)).

@@ -24,22 +24,24 @@ analytics or avatar services, and their content security policy forbids it.
 
 ### Connections an admin sets up
 
-| Connection                                      | Goes to                                                                     | What it carries                                                                                     | Where to switch it off                               |
-| ----------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Calls in another service                        | An extension such as BigBlueButton or Jitsi Meet, once turned on and chosen | The name of the workspace, and the name and user id of everyone who joins; never the name of a room | Turning the extension off                            |
-| Phone calls                                     | The exchange in **Administration → Telephony**, through LiveKit SIP         | The numbers and the sound of phone calls                                                            | Leaving telephony off                                |
-| Single sign-on (OIDC, OAuth 2.0)                | The provider's URLs                                                         | Sign-in codes and the client secret                                                                 | **Administration → Single sign-on**                  |
-| LDAP                                            | The directory's URL                                                         | The bind account, people's passwords at sign-in; a sync every 5 minutes                             | **Administration → Single sign-on**                  |
-| Outgoing webhooks, slash commands, card buttons | The URL set per integration                                                 | The event, signed; never direct messages or livechat                                                | **Administration → Integrations**                    |
-| Workflow webhook steps                          | The URL in the workflow                                                     | The run, the step and who completed it                                                              | Edit the workflow                                    |
-| Extensions                                      | The hosts each extension declares                                           | What the extension sends                                                                            | **Administration → Extensions** (all off by default) |
-| Livechat channels (Enterprise)                  | The WhatsApp, SMS or Telegram API you enter                                 | Visitors' messages and agents' replies                                                              | Remove the channel                                   |
-| Livechat email                                  | Your IMAP mailbox, every minute                                             | The mailbox login                                                                                   | **Administration → Conversation settings**           |
-| AI assistant and translation                    | The model or translation server you enter                                   | The text people ask about (never of encrypted rooms)                                                | **Administration → AI assistant** (off by default)   |
-| Live captions                                   | The speech-to-text server you enter                                         | Seconds of call audio at a time                                                                     | Leave its URL empty                                  |
-| Connected workspaces (Enterprise)               | The other workspace                                                         | The shared rooms, signed                                                                            | **Administration → Connected workspaces**            |
-| Audit stream (Enterprise)                       | Your syslog or HTTPS collector, every minute                                | Audit events, including IP addresses                                                                | **Administration → Audit log**                       |
-| Scheduled exports (Enterprise)                  | Your SFTP server, checked by its host key                                   | Message exports                                                                                     | **Administration → Exports**                         |
+| Connection                                      | Goes to                                                                     | What it carries                                                                                                                                                                            | Where to switch it off                                    |
+| ----------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Calls in another service                        | An extension such as BigBlueButton or Jitsi Meet, once turned on and chosen | The name of the workspace, and the name and user id of everyone who joins; never the name of a room                                                                                        | Turning the extension off                                 |
+| Phone calls                                     | The exchange in **Administration → Telephony**, through LiveKit SIP         | The numbers and the sound of phone calls                                                                                                                                                   | Leaving telephony off                                     |
+| Single sign-on (OIDC, OAuth 2.0)                | The provider's URLs                                                         | Sign-in codes and the client secret                                                                                                                                                        | **Administration → Single sign-on**                       |
+| LDAP                                            | The directory's URL                                                         | The bind account, people's passwords at sign-in; a sync every 5 minutes                                                                                                                    | **Administration → Single sign-on**                       |
+| Outgoing webhooks, slash commands, card buttons | The URL set per integration                                                 | The event, signed; never direct messages. Customer conversations only when you choose their events: then also the name, email address and phone number of the customer and what they wrote | **Administration → Integrations**                         |
+| Workflow webhook steps                          | The URL in the workflow                                                     | The run, the step and who completed it                                                                                                                                                     | Edit the workflow                                         |
+| Extensions                                      | The hosts each extension declares                                           | What the extension sends                                                                                                                                                                   | **Administration → Extensions** (all off by default)      |
+| Livechat channels (Enterprise)                  | The WhatsApp, Messenger, Instagram, SMS or Telegram API you enter           | What agents answer, campaigns, and links with which the service fetches their files for a day                                                                                              | Turn off or remove the channel                            |
+| Livechat greetings                              | The URL of a greeting that asks another service                             | The page, the language and, when your website vouched for them, the customer's id; signed                                                                                                  | **Customer conversations → Set-up → Proactive greetings** |
+| Livechat email                                  | The IMAP mailbox of each inbox, every minute; its own SMTP server if set    | The login of each, and what agents answer                                                                                                                                                  | **Customer conversations → Set-up → Channels**            |
+| Livechat routing service                        | The URL under **Set-up → Ask an outside service**                           | Name, email address and first message of a customer who waits, and which agents are available; signed                                                                                      | Empty the URL                                             |
+| AI assistant and translation                    | The model or translation server you enter                                   | The text people ask about (never of encrypted rooms)                                                                                                                                       | **Administration → AI assistant** (off by default)        |
+| Live captions                                   | The speech-to-text server you enter                                         | Seconds of call audio at a time                                                                                                                                                            | Leave its URL empty                                       |
+| Connected workspaces (Enterprise)               | The other workspace                                                         | The shared rooms, signed                                                                                                                                                                   | **Administration → Connected workspaces**                 |
+| Audit stream (Enterprise)                       | Your syslog or HTTPS collector, every minute                                | Audit events, including IP addresses                                                                                                                                                       | **Administration → Audit log**                            |
+| Scheduled exports (Enterprise)                  | Your SFTP server, checked by its host key                                   | Message exports                                                                                                                                                                            | **Administration → Exports**                              |
 
 ### Connections that are on by default
 
@@ -62,12 +64,14 @@ analytics or avatar services, and their content security policy forbids it.
 ### Keeping requests away from your own network
 
 Link previews, webhooks, slash commands, card buttons, workflow steps, extensions, connected
-workspaces and browser notifications refuse IP addresses on private and local networks
+workspaces, browser notifications, livechat channels and inboxes, and the services that livechat asks about a greeting or
+about who gets a customer refuse IP addresses on private and local networks
 (`10.0.0.0/8`, `127.0.0.0/8`, `192.168.0.0/16`, link-local, cloud metadata and their IPv6
 equivalents). Relay checks the IP address it actually connects to, after DNS and after every
 redirect, so a public name pointing inside does not get through. To let integrations reach
 your own servers, list their names under **Administration → General → Internal hosts integrations may call**;
-link previews never reach private IP addresses.
+link previews never reach private IP addresses. A livechat channel or inbox from before this rule was there keeps
+reaching the server it had, until you enter another.
 
 ## Running without internet access
 
@@ -132,6 +136,35 @@ the server stores only ciphertext; it refuses plain text. Search, link previews,
 assistant, captions, extensions and connected workspaces never see those messages, and files
 cannot be shared in them. The server still knows the room's name, its members and when
 messages were sent.
+
+### Customer conversations
+
+Customers are strangers from the internet, so what the chat widget may do is kept small.
+
+- **What a visitor can do.** The widget holds a token of its own, which Relay stores only as a hash. It opens that
+  visitor's own chats and nothing else: no list of people, no room, no other customer. They read answers, never an
+  internal note, a thread or who is away. In a call they get a pass for that one call.
+- **Where the token is.** In the storage of the widget in that browser, apart from your website's. A link that opens the
+  chat in a window of its own works once, for five minutes. A link to a file works for about an hour.
+- **Who somebody says they are** proves nothing. A typed name or email address changes nothing on a contact that is
+  there and opens none of its chats. Proof is a code by email, a token that your website signed with the
+  **Identity secret**, or a channel that knows its users.
+- **Limits.** New chats, messages, files, codes and wrong codes are limited per visitor, email address or IP address.
+  A name or email address that is not known gets the same answer as one that is.
+- **What customers send** can carry no HTML, script or style. Pictures in mail that stand on another server are not
+  fetched. Files follow the rules for uploads.
+- **Links in mail.** The link to unsubscribe is signed, says nothing about anybody, and does nothing until the button is
+  pressed. A file that is too large for a mail goes as a link that works for seven days.
+- **Services that call Relay** sign what they deliver, or carry a secret that Relay chose. Anything else is refused, and
+  a message that comes twice is taken in once.
+- **Consent.** Relay keeps when a customer agreed to be contacted and to which words. Records are added and never
+  changed. Of somebody who unsubscribed and was deleted, a fingerprint stays, so that no campaign reaches them again.
+- **Deleting.** A customer can delete their own data, and a manager a contact with everything there is of them, unless a
+  legal hold keeps it. What has left Relay in mail, webhooks or another service is not called back
+  ([what goes and what stays](livechat-customers.md#deleting-conversations-and-customers)).
+- **Figures about agents.** How long each agent was available and how fast they answered is kept until you choose after how
+  many months it is deleted. Only roles with **See customer service reports** see it, and every export is in the audit log
+  ([what is kept of agents](livechat-reports.md#what-is-kept-of-agents)).
 
 ### Logs
 

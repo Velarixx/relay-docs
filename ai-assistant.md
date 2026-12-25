@@ -9,7 +9,8 @@ them, two settings under **Administration → Messages and files** switch them o
   page, and
   reply suggestions for livechat agents. It only ever uses what the person asking may read:
   never deleted messages, encrypted rooms, or internal livechat notes.
-- **Translation:** "Translate" in a message's menu, into the reader's language.
+- **Translation:** "Translate" in a message's menu, into the reader's language. In customer conversations also
+  [agents' answers](livechat-channels.md#answers-in-the-customers-language-enterprise), into the customer's.
 
 ## Who does the work
 

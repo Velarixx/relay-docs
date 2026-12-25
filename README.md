@@ -72,7 +72,7 @@ domain, continue with [Install](install.md).
 
 | Page                                              | What you will find                                               |
 | ------------------------------------------------- | ---------------------------------------------------------------- |
-| [User guide](user-guide.md)                       | Everyday use, from your first message to calls and livechat      |
+| [User guide](user-guide.md)                       | Everyday use, from your first message to calls and customers     |
 | [Messages](user-guide.md#messages)                | Formatting, mentions, threads, files, scheduling and commands    |
 | [Encryption](user-guide.md#end-to-end-encryption) | What end-to-end encrypted rooms protect, and what they cannot do |
 | [Finding things](user-guide.md#finding-things)    | The search field, search with filters and keyboard shortcuts     |
@@ -85,7 +85,11 @@ domain, continue with [Install](install.md).
 | [Install](install.md)                           | Requirements, Docker Compose with automatic HTTPS, Helm, and every setting     |
 | [Operate](operate.md)                           | Health and monitoring, backups, new versions, Administration and extensions    |
 | [Identity](identity.md)                         | Single sign-on with OIDC, OAuth 2.0, SAML and LDAP, SCIM, two-factor sign-in   |
-| [Livechat](livechat.md)                         | The chat window on your website, channels, routing and bots                    |
+| [Livechat](livechat.md)                         | The chat window on your website, and the order in which to set everything up   |
+| [Livechat: routing](livechat-routing.md)        | Agents, departments, business hours, the queue, targets, bots and units        |
+| [Livechat: channels](livechat-channels.md)      | Email inboxes, WhatsApp, SMS and others, and what customers are sent           |
+| [Livechat: contacts](livechat-customers.md)     | Contacts, importing, deleting, consent and campaigns                           |
+| [Livechat: reports](livechat-reports.md)        | The live board, the list of customer conversations, reports and scores         |
 | [Calls and meetings](calls.md)                  | LiveKit with Docker Compose or your own, recording and captions                |
 | [Security and data flows](security.md)          | Every outside connection and how to switch it off, running without internet    |
 | [Sizing](sizing.md)                             | Layouts by number of people, measured capacity and storage                     |

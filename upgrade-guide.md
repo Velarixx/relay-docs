@@ -59,6 +59,21 @@ STUN servers for their IP address. When you run LiveKit with `--profile calls`:
 A LiveKit of your own keeps its own configuration; switch the relay on there as well
 ([Call quality, firewalls and TURN](calls.md#call-quality-firewalls-and-turn)).
 
+## Customer conversations in the next version
+
+Nothing has to be done for the chat, the support mailbox and the channels you have: they go on, and your support mailbox
+is now an inbox under **Customer conversations → Set-up → Channels**. After the upgrade, look at these:
+
+1. **Check now** on that inbox, to see that it still reads your mail.
+2. The roles of your own, when agents have one: some new rights went only to the roles that Relay brings.
+3. **Calls to customers**, under **Administration → Conversation settings**: it is on. Turn it off when agents should not
+   call visitors.
+4. **Customers can delete their data**, under **Set-up → Customers and their data**: it is on as well.
+5. What your privacy statement says about pages visited and figures about agents.
+
+A lot of chats and contacts makes the migration take longer, because their figures are counted once from what is there.
+Everything that is new and what changed is in the [release notes](release-notes.md#customer-conversations).
+
 ## If something goes wrong
 
 - If the new version does not become ready, its log says why (bad settings are listed by

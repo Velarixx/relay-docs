@@ -92,9 +92,33 @@ taken from single sign-on or the directory. People without them cannot join or b
 
 ### Advanced livechat
 
-Priorities with response-time targets, an estimate of the wait for visitors in the queue,
-supervisors watching customer conversations live, PDF transcripts, and WhatsApp, SMS and Telegram as
-channels next to the website and email. See [Livechat](livechat.md).
+For the people who answer:
+
+- priorities, also to put the queue in order, with targets for the first answer, each next answer and the resolution
+- an estimate of the wait for visitors in the queue
+- canned responses for one department or for yourself
+- departments that ask for a tag or a note before closing
+
+For whoever runs customer service:
+
+- the board under **Monitoring**, on which to watch customer conversations live
+- units, with supervisors who see only their own
+- in the reports: channels, tags, priorities and hours, next answers, targets, customers who gave up, business hours,
+  when agents were available, and an export
+- filtering the list of customer conversations by priority, and exporting it
+
+For the customers:
+
+- WhatsApp, Messenger, Instagram, SMS and Telegram as channels
+- consent, and campaigns to those who gave it
+- transcripts as a PDF
+
+Everything else about customer conversations is in both editions: the chat on your website with greetings, pages,
+buttons and a style sheet of its own; departments, routing, business hours and what works by the clock; an outside
+service that chooses who gets a customer; email inboxes and channels from extensions; contacts with import and export;
+codes, blocking and deleting; writing to a customer first; calling a visitor; transcripts by email and in print; the list
+of all customer conversations; and reports per agent and department. When a licence ends, units stay as they are, campaigns
+pause, and unsubscribing goes on working. See [Livechat](livechat.md).
 
 ### Device policy
 
@@ -116,7 +140,8 @@ model you choose. See [AI assistant](ai-assistant.md).
 
 Translate messages into the reader's language, through your language model or a
 LibreTranslate-compatible server. Incoming messages can be translated by themselves, for a room or
-for one person, with the original one click away. See [AI assistant](ai-assistant.md).
+for one person, with the original one click away. What agents answer can be translated into the language of the
+customer before it is sent. See [AI assistant](ai-assistant.md).
 
 ### SCIM provisioning and directory groups
 

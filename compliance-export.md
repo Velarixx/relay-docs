@@ -33,18 +33,19 @@ With `scope: users`, a room holds only the chosen people's messages in it.
 
 ## Messages
 
-| Field                                | Meaning                                                             |
-| ------------------------------------ | ------------------------------------------------------------------- |
-| `id`, `seq`                          | The message and its position in the room.                           |
-| `authorId`                           | The writer (`null` for system messages).                            |
-| `kind`                               | `user` or `system`; `systemType` names system events.               |
-| `body`                               | The text (Markdown source). Empty for encrypted messages.           |
-| `ciphertext`                         | Encrypted rooms only: the text as stored, which Relay cannot read.  |
-| `internal`                           | Livechat: a note between agents that the customer never saw.        |
-| `threadRootId`                       | Set on thread replies.                                              |
-| `createdAt`, `editedAt`, `deletedAt` | When it was written, last edited, deleted.                          |
-| `revisions`                          | Earlier versions, oldest first: `body`, `ciphertext`, `replacedAt`. |
-| `attachments`                        | Files: `id`, `name`, `mime`, `size` in bytes and `sha256` checksum. |
+| Field                                | Meaning                                                                                        |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `id`, `seq`                          | The message and its position in the room.                                                      |
+| `authorId`                           | The writer (`null` for system messages).                                                       |
+| `kind`                               | `user` or `system`; `systemType` names system events.                                          |
+| `body`                               | The text (Markdown source). Empty for encrypted messages.                                      |
+| `sentToCustomer`                     | Livechat: what the customer got instead of `body`, when it was translated: `language`, `body`. |
+| `ciphertext`                         | Encrypted rooms only: the text as stored, which Relay cannot read.                             |
+| `internal`                           | Livechat: a note between agents that the customer never saw.                                   |
+| `threadRootId`                       | Set on thread replies.                                                                         |
+| `createdAt`, `editedAt`, `deletedAt` | When it was written, last edited, deleted.                                                     |
+| `revisions`                          | Earlier versions, oldest first: `body`, `ciphertext`, `replacedAt`.                            |
+| `attachments`                        | Files: `id`, `name`, `mime`, `size` in bytes and `sha256` checksum.                            |
 
 A message deleted while under legal hold is exported with the text it had when deleted.
 Attached files are listed by checksum; their contents are not part of the JSON file.

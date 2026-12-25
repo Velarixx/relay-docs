@@ -205,6 +205,120 @@ if (!verify(secret, header, body) || verify(secret, header, body.replace('hi', '
 }
 ```
 
+An outgoing webhook is told of `message.sent`, `room.created` and `user.joined`, and of what happens in
+[customer conversations](#customer-conversation-events).
+
+## Customer conversations
+
+Whoever the token belongs to needs the same rights as in the app. These are the requests other systems use most; what
+each takes and answers is in the reference.
+
+| Request                                                     | What it does                                             | Permission                           |
+| ----------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------ |
+| `GET /api/v1/livechat/queue`                                | Who is waiting                                           | Answer customer conversations        |
+| `POST /api/v1/livechat/conversations/{roomId}/take`         | Takes a waiting customer                                 | Answer customer conversations        |
+| `POST /api/v1/rooms/{roomId}/messages`                      | Answers; with `"internal": true` only colleagues see it  | none, for who is in the conversation |
+| `POST /api/v1/livechat/conversations/{roomId}/close`        | Closes a conversation, with `tags` and a `summary`       | none, for who has the conversation   |
+| `GET /api/v1/livechat/all-conversations`                    | Finds conversations, also closed ones                    | See every customer conversation      |
+| `GET /api/v1/livechat/contacts`                             | Finds contacts, with `q` as the words to look for        | any in customer service              |
+| `POST /api/v1/livechat/contacts`                            | Adds a contact                                           | Answer customer conversations        |
+| `POST /api/v1/livechat/contacts/{id}/conversations`         | Writes to a contact first                                | Start customer conversations         |
+| `POST /api/v1/livechat/contacts/{id}/consents` (Enterprise) | Records that somebody agreed to be contacted, or stopped | Answer customer conversations        |
+| `POST /api/v1/livechat/campaigns` (Enterprise)              | Makes a campaign with a `name`, as a draft               | Make and send campaigns              |
+
+This adds a contact and asks on which channels you can write to them first:
+
+```js
+const service = async (method, path, body) => {
+  const res = await fetch(`${base}${path}`, {
+    method,
+    headers: {
+      authorization: `Bearer ${process.env.RELAY_ADMIN_TOKEN}`,
+      'content-type': 'application/json',
+    },
+    body: body && JSON.stringify(body),
+  });
+  const answer = await res.json();
+  if (!res.ok) throw new Error(`${res.status} ${answer.error?.code}`);
+  return answer;
+};
+
+const contact = await service('POST', '/api/v1/livechat/contacts', {
+  name: 'Mia Jansen',
+  email: `${unique('mia')}@shop.example`,
+});
+const { ways } = await service('GET', `/api/v1/livechat/contacts/${contact.id}/ways`);
+for (const way of ways) console.log(way.name, way.channelId, way.can, way.reason ?? '');
+console.log(`${contact.name} can be reached on ${ways.length} channels`);
+```
+
+`can` is `write`, `template` or `no`. Then send the first message to
+`POST /api/v1/livechat/contacts/{id}/conversations`; a `subject` is for email only:
+
+```json
+{ "channelId": "019c…", "subject": "Your order", "body": "Good news: it left our warehouse today." }
+```
+
+The answer is the conversation, with its `roomId`. Write the next messages to that room, and read what the customer
+answers there or hear it through a webhook.
+
+Before a campaign may write to somebody, record what they agreed to with
+`POST /api/v1/livechat/contacts/{id}/consents`. `kind` is `email`, `sms`, `whatsapp` or `extension`:
+
+```json
+{
+  "kind": "email",
+  "granted": true,
+  "at": "2027-01-15T10:00:00Z",
+  "statement": "Yes, mail me about offers.",
+  "evidence": "Order form 1042"
+}
+```
+
+The error codes you may have to deal with:
+
+| Status and code                         | What it means                                                                |
+| --------------------------------------- | ---------------------------------------------------------------------------- |
+| 403 `license_required`                  | This needs Enterprise                                                        |
+| 403 `not_your_conversation`             | Somebody else has it, or nobody does: take it first                          |
+| 403 `contact_blocked`                   | A blocked contact cannot be written to                                       |
+| 409 `already_taken`                     | Somebody else took the customer                                              |
+| 409 `channel_off`                       | The channel is off or removed                                                |
+| 400 or 409 `conversation_closed`        | It is over; a customer who comes back starts a new one                       |
+| 400 `tags_required`, `summary_required` | The department asks for a tag or a closing note first                        |
+| 409 `translation_failed`                | The answer could not be translated, and was not sent                         |
+| 409 `no_mail_server`                    | A transcript or a campaign by email needs a mail server                      |
+| 409 `campaign_state`                    | A campaign cannot do that now; `status` in `details` says how it stands      |
+| 429 `rate_limited`                      | Too many at once: try again after `retryAfterSeconds`, which is in `details` |
+
+A campaign that was made this way is filled in with `PATCH /api/v1/livechat/campaigns/{id}`. The web app shows who gets
+it, and sends it with **Start**. Your own service can also
+[choose who gets a customer](livechat-routing.md#asking-an-outside-service),
+[decide on a greeting](livechat.md#asking-another-service) or
+[bring in customers of its own](livechat-channels.md#your-own-system).
+
+### Customer conversation events
+
+Choose these events for an outgoing webhook. Customer conversations go only to webhooks for the whole workspace, never to
+those of one room.
+
+| Event                    | When                                          | What comes with it                                                     |
+| ------------------------ | --------------------------------------------- | ---------------------------------------------------------------------- |
+| `livechat.opened`        | a conversation begins                         |                                                                        |
+| `livechat.taken`         | an agent gets it from the queue               |                                                                        |
+| `livechat.transferred`   | an agent hands it to somebody or a department | `previous`: the `agentId` and `departmentId` it had                    |
+| `livechat.requeued`      | it waits again                                | `reason`: `returned`, `offline`, `unanswered`, `bot` or `agent_left`   |
+| `livechat.held`          | it goes on hold                               |                                                                        |
+| `livechat.resumed`       | it goes on again                              |                                                                        |
+| `livechat.target_missed` | a target is missed (Enterprise)               | `clock`: `first`, `next` or `resolution`; and `dueAt`, when it was due |
+| `livechat.closed`        | it is closed                                  |                                                                        |
+| `livechat.rated`         | the customer gives a score                    |                                                                        |
+| `livechat.message`       | the customer writes                           | `message`: its `id`, `body` and `createdAt`                            |
+
+Each event is sent once, and carries the conversation as it stands then: its status, channel, department, agent,
+contact (name, email, phone) and score, your own fields, the priority, how the identity of the customer was
+verified (`verified`), and once it is closed what became of it (`outcome`).
+
 ## Answer a slash command or a button
 
 A custom command (`/weather paris`) or a click on a card's button is a `POST` to your endpoint:

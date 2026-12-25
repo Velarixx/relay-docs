@@ -61,7 +61,11 @@ workspace. The limits, and what these guests can see, are in
 | ----------------------------------------------- | ----------------------------------------------------------------------- |
 | [Install](install.md)                           | Requirements, Docker Compose, Kubernetes with Helm, every setting       |
 | [Identity](identity.md)                         | Single sign-on with OIDC, OAuth 2.0, SAML and LDAP; SCIM; two-factor    |
-| [Livechat](livechat.md)                         | The chat window on your website, channels, routing and bots             |
+| [Livechat](livechat.md)                         | The chat window on your website, and where to begin                     |
+| [Livechat: routing](livechat-routing.md)        | Agents, departments, business hours, the queue, targets and units       |
+| [Livechat: channels](livechat-channels.md)      | Email inboxes, messaging services and what customers are sent           |
+| [Livechat: contacts](livechat-customers.md)     | Contacts, deleting data, consent and campaigns                          |
+| [Livechat: reports](livechat-reports.md)        | The live board, the list, reports and scores                            |
 | [Calls and meetings](calls.md)                  | LiveKit with Docker Compose or your own, recording, captions, firewalls |
 | [Telephony](telephony.md)                       | Connecting your telephone exchange: ports, firewall, TLS and sizing     |
 | [AI assistant](ai-assistant.md)                 | Summaries, answers, translation and AI agents with a model you choose   |
