@@ -84,7 +84,7 @@ domain, continue with [Install](install.md).
 | ----------------------------------------------- | ------------------------------------------------------------------------------ |
 | [Install](install.md)                           | Requirements, Docker Compose with automatic HTTPS, Helm, and every setting     |
 | [Operate](operate.md)                           | Health and monitoring, backups, new versions, Administration and extensions    |
-| [Identity](identity.md)                         | Single sign-on with OIDC, OAuth 2.0, SAML and LDAP, SCIM, two-factor sign-in   |
+| [Identity](identity.md)                         | Single sign-on, LDAP and SCIM; passwords, passkeys and two-factor sign-in      |
 | [Livechat](livechat.md)                         | The chat window on your website, and the order in which to set everything up   |
 | [Livechat: routing](livechat-routing.md)        | Agents, departments, business hours, the queue, targets, bots and units        |
 | [Livechat: channels](livechat-channels.md)      | Email inboxes, WhatsApp, SMS and others, and what customers are sent           |

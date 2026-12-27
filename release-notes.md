@@ -6,12 +6,42 @@ What changed in each version of Relay, newest first. Read the version you are mo
 any in between, before you [upgrade](upgrade-guide.md). Anything you must do is under
 **Action needed**.
 
-## Next version
-
-Changes on the way to the next release.
+## 0.3.0
 
 **Action needed**
 
+- **Security, for everybody on 0.2.0: upgrade today, then check your audit log.** In that version a stranger could sign
+  in to an account that has no password in Relay: people who come through a sign-in provider, a directory, SCIM or an
+  import, and bots. Version 0.1.0 has no such accounts. Accounts with a password were safe from this, and two-factor
+  sign-in was still asked where somebody had it on. The upgrade closes this once **every** server runs the new version;
+  until then, keep Relay off the internet where you can. It does not sign out anybody who came in before:
+  [see whether somebody did](upgrade-guide.md#check-for-strangers-after-the-upgrade).
+- **Security, where others than owners manage users:** they could take over an owner's account. That is closed too
+  ([Safer accounts](#safer-accounts)). See under **Administration → Users** whether the owners are who you expect.
+- **Upgrade at a quiet moment, and finish every server.** While the database changes, a message can be refused; it can
+  be sent again. With more than one server, use passkeys, access policies, file rules, closed teams, password rules, locks, CAS and
+  the new SAML settings only when all of them run the new version
+  ([Upgrade guide](upgrade-guide.md#signing-in-and-access-since-030)).
+- **Everybody is asked once who they are**, at their first important change after the upgrade. A script that signs in
+  with a password and changes Administration for longer than 15 minutes is refused with `confirm_required`: give it a
+  personal access token.
+- **Behind a proxy of your own, before you upgrade:** it must pass the host name on (`Host`, or `X-Forwarded-Host` from
+  an address in `TRUST_PROXY`), or people must use the address in `PUBLIC_URL`. Live connections from any other address
+  are now refused; the log then says "a live connection from another site was refused". The Caddy of the Compose file
+  does this already.
+- **Rooms that require attributes** now have an access policy that asks the same. Who was in such a room without meeting
+  it stays until you decide. Give these policies a name of your own: members do not see the one the update made up.
+  Every role that could manage all rooms can now also manage access policies: take **Manage access policies** away where
+  it does not fit.
+- **SCIM beside more than one sign-in provider:** turn on **This provider vouches for email addresses** for your own
+  OpenID Connect provider. Otherwise people who come through it for the first time from now on can lose that connection
+  when SCIM finds them. Who has an account already normally keeps theirs
+  ([Accounts nobody confirmed](identity.md#accounts-nobody-confirmed)).
+- **Roles of your own that manage users or roles:** they can no longer give rights that they do not have, nor change people
+  with more rights. An owner can.
+- **Bots and scripts that write to people or add them to rooms by id:** give their role **Find users and browse
+  channels**, or let them share a room with those people. Otherwise Relay answers `user_not_found`.
+- **Open guest invitations:** look through them. They keep their rooms, except direct messages and customer conversations.
 - **Docker Compose:** take the new `docker-compose.yml` and `.env.example` from the deploy files; your `.env` keeps
   working as it is. With calls in the stack, open port 3478 (UDP) as well.
 - **Own brand:** ask for your licence to be issued again: one made before this version does not name it.
@@ -28,7 +58,93 @@ Changes on the way to the next release.
 - **Privacy statement:** your agents now see which pages of your website a customer goes to during a chat, and reports keep
   figures about agents until you choose after how many months they are deleted. Say so where you have to
   ([What is kept of agents](livechat-reports.md#what-is-kept-of-agents)).
-- **Your own scripts:** see [Customer conversations for your own systems](#customer-conversations-for-your-own-systems).
+- **Your own scripts:** see [Signing in and access for your own systems](#signing-in-and-access-for-your-own-systems)
+  and [Customer conversations for your own systems](#customer-conversations-for-your-own-systems).
+
+### Signing in
+
+- **Passkeys.** Sign in with a fingerprint, face or PIN, or with a security key, in place of the password or as the
+  second step. With a passkey you can also go on without a password ([Passkeys](user-guide.md#passkeys)). They were
+  tried with a stand-in for the phone and the key, and not with the devices themselves.
+- **Relay confirms that it is you** before an important change in Administration or to your own account. You are then
+  not asked again for 15 minutes, and what you filled in stays. Administrators choose how long
+  ([Confirm that it is you](user-guide.md#confirm-that-it-is-you)).
+- **Sign in the app with a code** that you make in a browser, for passkeys and providers that do not work in the desktop
+  and mobile apps ([Sign in the app with a code](user-guide.md#sign-in-the-app-with-a-code)).
+- **See how you sign in**, and connect or disconnect a provider yourself, under **Settings → Security**.
+- **Rules for passwords:** kinds of character, earlier passwords that are refused, and a number of days after which a
+  password ends. The rules stand under the field while you type. All of them are off until you turn them on
+  ([Passwords and locks](identity.md#passwords-and-locks)).
+- **A lock after wrong passwords.** Off until you turn it on. Browsers the person signed in with before are counted
+  apart, so that a stranger does not lock somebody out of their own computer.
+- **Set a password for somebody** under **Administration → Users**. They choose their own at the next sign-in.
+- **Turn passwords off** for everybody but guests, or for everybody but one emergency account
+  ([Sign in without passwords](identity.md#sign-in-without-passwords)).
+- **Move people to another way of signing in.** Nothing changes for them until they sign in the new way, and you see how
+  many have moved
+  ([Move people](identity.md#move-people-to-another-way-of-signing-in)).
+
+### Sign-in providers and directories
+
+What you have set up keeps working as it did. What there is new is off until you turn it on, except two protections: the
+stop of a directory sync, and what happens to accounts nobody confirmed. The ready settings, CAS and what is new for
+SAML were tried with stand-ins, and not with the services themselves.
+
+- **Ready settings for twelve providers**, such as Microsoft Entra ID, Google Workspace, Okta and Keycloak: choose one
+  and fill in what only you know ([Ready settings](identity.md#ready-settings)).
+- **Try it first.** **Try it** shows what a provider sends and which account it opens, and **Try these settings** whom a
+  directory finds and what a sync would do. Nothing is changed by it.
+- **SAML from metadata.** Relay reads a provider's metadata and can go on following it, so that a new certificate there
+  locks nobody out. It can sign its requests, accept only encrypted answers, and sign people out on both sides
+  ([SAML 2.0](identity.md#saml-20)).
+- **CAS** 2 and 3 ([CAS](identity.md#cas)).
+- **Only these email domains** limits who may come in through a provider, and **This provider vouches for email
+  addresses** lets an OpenID Connect or CAS provider connect people to the account they have.
+- **Pictures** can come from the provider or the directory.
+- **A directory sync stops** and waits for you when it would deactivate more than 20 users and more than half of those
+  connected ([When many are missing](identity.md#when-many-are-missing)). This holds at once, also for the directories
+  you have.
+- **An account nobody confirmed becomes its owner's.** When a provider, the directory or SCIM says whose email address
+  it is, the old password, second step, sessions and tokens stop, and the person gets an email.
+- **Deleting or hiding a provider** says how many people would have no other way to sign in.
+
+### Who finds and reads what
+
+- **Closed teams.** Only the members of a closed team find its rooms and can read them. You see who leaves which rooms
+  before you close it. People can be invited into a team by email or with a link, and **Manage team** shows its people,
+  invitations and rooms ([Closed teams](admin-guide.md#closed-teams)).
+- **Somebody can find only their own teams.** Choose it under **Administration → Users**, after seeing which rooms they
+  leave.
+- **Access policies** (Enterprise) replace the page where a room required attributes. Who may be in a room depends on
+  groups, the kind of account and profile fields, for rooms, whole teams or every room of a classification level. You
+  see who leaves and who is added before it counts ([Access policies](admin-guide.md#access-policies)).
+- **An access policy can ask from where** somebody opens a room: a network, a confirmed device or an app. It can cover
+  only the files of a room, and you can try it out first to see whom it would refuse
+  ([From where](admin-guide.md#from-where)).
+- **File rules** say which kinds of files nobody may send or open, except the roles you name. **Send files** and **Open and
+  download files** are now permissions of a role; everybody keeps them until you take them away
+  ([File rules](admin-guide.md#file-rules)).
+- **A program that calls itself a picture is refused** from now on. Otherwise nothing changes for files.
+- **A role that is the only one somebody has** can no longer be deleted. Give those people another role first.
+- **Discussions follow the policy of their room.** Before, a discussion could be read by people whom its room kept out.
+- **Four ready roles** for a part of Administration, one of which only looks: **Read-only administrator**, **User
+  administrator**, **Room administrator** and **Integration administrator** ([Roles](admin-guide.md#roles)).
+- **Profile fields** can be locked, so that only you or the sign-in fills them, and their choices can have an order.
+- **Rooms without an owner** are listed under **Administration → Rooms**, where you give them one.
+- **Who is online** is shown to guests, and to others who may not find users, only of people they share a room with.
+  They can no longer write to others, add or block them by their id.
+
+### Signing in and access for your own systems
+
+- A script that signs in as a browser does is refused an important change with `confirm_required` when it proved too
+  long ago who it is ([Confirming who you are](api-guide.md#confirming-who-you-are)). Personal access tokens are never
+  asked.
+- `permissions` in `GET /api/v1/me` and `GET /api/v1/admin/roles` leaves out the permissions that are new; they are in
+  `newPermissions` beside it. Send both when you change a role.
+- Changing a room's level or team can be refused with `people_would_leave`, and a profile field with `field_has_values`,
+  `people_would_lose_access` or `choice_in_use`, until you say that you know ([Errors](api-guide.md#errors)).
+- Signing in through a directory that cannot be reached answers 503 with `directory_away`, where it was 401.
+- A provider that an access policy names cannot be deleted: `provider_in_policy`.
 
 ### Customer conversations
 
@@ -105,6 +221,28 @@ What works differently from before:
   `livechat.target_missed`. Each event also has your own fields, the priority, how the customer was verified, and the
   outcome ([Customer conversation events](api-guide.md#customer-conversation-events)).
 - In extensions, an error about what you passed on begins with `invalid_input: `.
+
+### Safer accounts
+
+- **An account without a password cannot be signed in to with one.** In 0.2.0 it could
+  ([Check for strangers](upgrade-guide.md#check-for-strangers-after-the-upgrade)).
+- **Owners are changed by owners only.** Whoever manages users can no longer change, reset, sign out, export or switch off
+  an owner or a person with more rights, nor give a role with rights they do not have. That holds for roles, invitations,
+  imports, SCIM and the groups of a sign-in provider as well.
+- **Imported people can sign in.** They, and people an administrator adds, choose a password through the welcome mail or
+  **Forgot password**. Who signs in through a provider or a directory gets a mail that says where.
+- **Guessing is harder.** Wrong two-factor codes count per person, also when somebody starts to sign in again. Only
+  failed sign-ins count towards the limit per account. Wrong passwords that are typed to change a password or two-factor
+  authentication, or to delete an account, count as well.
+- **Sign-in providers.** Owners are not linked by email address any more; links that exist stay. Changing the address of a
+  provider asks for its secret again. A group can be mapped to a role that exists, and not to guest or bot: people who got
+  the guest role that way keep it until you take it away. A failed sign-in ends on a page that says why, the page you were
+  going to is kept through the second step, and OpenID providers without a userinfo address work.
+- **Files follow their message.** A file of a message that was deleted or waits for a reviewer cannot be opened by anybody,
+  also not by a link or in a connected workspace, and such a message cannot be forwarded. After a restore, the file reaches
+  the connected workspace when both have this version. **Download all** works for supervisors who read a customer
+  conversation without being in it.
+- **Logs** no longer hold sign-in codes, tokens or secrets that were part of an address.
 
 ### Everything else
 
@@ -202,6 +340,9 @@ What works differently from before:
   ([Without internet](calls.md#without-internet)).
 - **No call buttons without a media server.** A server that runs without LiveKit no longer
   shows the call and meeting buttons, which could only answer that calls are not set up.
+- **Small repairs.** Forwarding to somebody who cannot be written to no longer leaves an empty direct message behind.
+  Somebody who has to accept the terms of use and set up two-factor authentication can do both. Letting somebody in who
+  may not come into the room says why.
 - **Dutch keeps the usual IT words.** The Dutch interface says thread, workspace, direct message,
   call and audit log, as Dutch teams do, and names the Enterprise features as the site does.
 

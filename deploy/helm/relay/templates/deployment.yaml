@@ -55,6 +55,13 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop: [ALL]
+          # An update of the database runs before the server answers, and may take minutes.
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 360
           livenessProbe:
             httpGet:
               path: /healthz

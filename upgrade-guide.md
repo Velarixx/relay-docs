@@ -30,23 +30,105 @@ version starts answering; during that time `/readyz` reports not ready, and Cadd
 helm upgrade relay deploy/helm/relay -f my-values.yaml --set image.tag=<new version>
 ```
 
-With two or more replicas, Kubernetes replaces them one at a time and nobody is
-disconnected for long: open apps reconnect by themselves and fetch anything they missed. The
-release checks prove that a rolling restart loses no messages. A call can be cut off while two
-versions run side by side; the release notes say so when that is to be expected, and people can
-start it again at once.
+With two or more replicas, Kubernetes replaces them one at a time and nobody is disconnected for long: open apps
+reconnect by themselves and fetch anything they missed. The release checks prove that a rolling restart loses no
+messages. A call can be cut off while two versions run side by side; the release notes say so when that is to be
+expected, and people can start it again at once. Which parts of Relay to leave alone until every replica is new is under
+[While two versions run](#while-two-versions-run).
 
 ## What carries over
 
-Everything: accounts, rooms, messages and their edit history, reactions, files, custom emoji,
-settings, integrations and the licence. Each release is checked by upgrading a workspace
-saved by version 0.1.0 and confirming all of that is still there.
+Everything: accounts, rooms, messages and their edit history, reactions, files, custom emoji, settings, integrations and
+the licence. Attributes that a room required become an [access policy](admin-guide.md#access-policies) with the same
+effect. Each release is checked by upgrading a workspace saved by version 0.1.0 and confirming all of that is still
+there.
 
 One thing can give way: when a new version brings a slash command with the name of one of your own,
 Relay's is the one that runs. Yours stays under **Administration → Integrations**, where you
-can add it again under another name. This happens with `/call` in the next version.
+can add it again under another name. This happens with `/call` since 0.3.0.
 
-## Calls in the next version
+## Signing in and access since 0.3.0
+
+**Upgrade at a quiet moment.** The database changes while people may still be working on a server of the version before.
+In those seconds a request can fail, and now and then a message is refused. Whoever sent it sees that, and can send it
+again.
+
+**Before the upgrade, with a proxy of your own** in front of Relay: see that it passes on the host name that people
+use. In nginx that is `proxy_set_header Host $http_host;`. Without it, people who do not use the URL in `PUBLIC_URL`
+get no live connection, and new messages do not appear by themselves. The Caddy of the Compose file does this already.
+
+**After the upgrade**, first [check for strangers](#check-for-strangers-after-the-upgrade). Then:
+
+- **Load Relay again** in windows that were open. Without that they can ask to sign out, sign in and repeat a change.
+- **Everybody who is signed in is asked once who they are**, at their first important change. A script that signs in
+  with a password and works in Administration for longer than 15 minutes is refused with `confirm_required`. Give it a
+  [personal access token](api-guide.md#authentication), let it [confirm](api-guide.md#confirming-who-you-are), or change
+  **Minutes until asked who you are again** under **Administration → Registration and sessions**.
+- **Look at the access policies.** Each set of attributes that rooms required is now one policy under **Administration →
+  Access policies**, with a name such as "Requires finance". Members do not see that name, only that there is a policy;
+  give it one of your own when they may know. Its page names the people who stayed in a room without meeting it. **Hold
+  the policy for them too** takes them out, and so does a change of what the policy asks.
+- **Look at the roles.** A role that could manage all rooms can now manage access policies. The admin role, and a role
+  of your own that opens every page of Administration, can look at every page, also at data-loss rules and scheduled
+  exports.
+- **Look through accounts that a provider made**, if you had a provider that lets anybody in beside your own. Relay
+  counts the email addresses of those accounts as confirmed.
+- **SCIM beside more than one sign-in provider:** turn on **This provider vouches for email addresses** for your own
+  OpenID Connect provider. It is for people who come through that provider for the first time from now on, and who can
+  lose the connection when SCIM finds them. Nearly everybody who has an account already keeps theirs
+  ([Accounts nobody confirmed](identity.md#accounts-nobody-confirmed)).
+- **Active Directory and other directories with IDs in bytes:** the first sync writes these IDs in another form. That
+  sync can run twice or stop halfway; the next one finishes it.
+- **Bots and scripts** that write to people by id need the permission **Find users and browse channels**, or a room they
+  share with them.
+
+Mail for a new password goes out a moment after the request, and is tried again when the mail server is away. Monitoring
+that signs in through a directory gets 503 (`directory_away`) when that directory is away, and no longer 401.
+
+### Check for strangers after the upgrade
+
+This is for who comes from version 0.2.0. There a stranger could sign in to an account that has no password in Relay.
+The new version refuses that, but does not end sessions and access tokens from before. Check this once every server runs
+it:
+
+1. Under **Administration → Audit log**, search for `auth.login` and choose **Export CSV**. The file holds the latest
+   10,000 entries; choose dates to get older ones.
+2. Look at the column `details`. `via` means a sign-in through a provider or a directory, and `twoFactor` one with a
+   second step. An empty one (`{}`) is a sign-in with a password in Relay.
+3. An empty one is wrong for a bot, and for somebody who never had a password in Relay. The columns `at` and `ip` say
+   when it was and from where. People who were imported or added by an administrator may have chosen a password since:
+   ask them.
+4. For such an account, choose **Sign out everywhere** in its menu under **Administration → Users**. That ends its
+   access tokens as well, so a bot needs a new one.
+5. Search the audit log for the name of that account, to see what was done with it. Look at its roles, and at who the
+   owners are. Reading messages is not in the audit log, so count what the account could read as read.
+
+### While two versions run
+
+With more than one server, old and new ones answer side by side for a while. An old server does not know what is new.
+Until the last one is replaced, strangers can still get into accounts without a password through it, so do not leave it
+running. And until then:
+
+- **Do not use what is new:** passkeys, going on without a password, access policies that ask for more than the
+  attributes they had, file rules, locked profile fields, password rules and locks, CAS, and the new settings of SAML and other
+  providers. An old server does not hold anybody to them, and with a CAS provider its sign-in page can lose the buttons
+  of all providers.
+- **Do not save a sign-in provider.** An old server drops the settings it does not know.
+- **Do not change what a room requires.** Until their next check, once an hour, the new servers let in people whom the
+  change keeps out.
+- **Whoever gets a group of a provider through an old server** reads the rooms that ask for it only after signing in
+  again.
+- **Try again** when a sign-in through SAML fails once, a list or a role cannot be opened, or a change is not found.
+- **Customer channels** such as WhatsApp can be refused by an old server; the service then sends the message again. This
+  was not tried.
+- **A theme** chosen at an old server has to be chosen again. A device that is signed out disappears from an old server
+  within half a minute.
+
+Relay refuses to turn passwords off, to close a team, or to let somebody find only their own teams, while an old server runs, and for a minute
+and a half after one broke off. **Never start an older server again once a team is closed:** it shows the rooms and
+people of that team to everybody. Go back with the backup ([If something goes wrong](#if-something-goes-wrong)).
+
+## Calls since 0.3.0
 
 LiveKit's own relay is on in the new Compose file, so that browsers in a call no longer ask public
 STUN servers for their IP address. When you run LiveKit with `--profile calls`:
@@ -59,7 +141,7 @@ STUN servers for their IP address. When you run LiveKit with `--profile calls`:
 A LiveKit of your own keeps its own configuration; switch the relay on there as well
 ([Call quality, firewalls and TURN](calls.md#call-quality-firewalls-and-turn)).
 
-## Customer conversations in the next version
+## Customer conversations since 0.3.0
 
 Nothing has to be done for the chat, the support mailbox and the channels you have: they go on, and your support mailbox
 is now an inbox under **Customer conversations → Set-up → Channels**. After the upgrade, look at these:

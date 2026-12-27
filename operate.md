@@ -121,24 +121,31 @@ Reports, Licence), and **Back to chat** at the top of the list leaves it. The bo
 list filters it: type part of a page's name or of a setting, such as "password", and the
 pages that have it remain, with the setting named under them.
 
-- **Users** — invite, create, deactivate and reactivate accounts; reset two-factor sign-in;
-  change roles. Deactivated people are signed out everywhere at once.
-- **Roles** — the permission matrix: permissions in groups down the side, roles across, and a
-  filter above it that finds a permission by a word. The roles Relay comes with (owner, admin,
-  member, guest, bot, customer service, customer service supervisor and customer service manager)
-  can be adjusted, and roles of your own added. Moderators are
-  set per room, by the room's owner. Two permissions are worth knowing: **groups.manage** lets
-  people create user groups such as @design, and **message.urgent** lets them send urgent
-  messages, which remind people until acknowledged (both given to admins at first).
-- **Rooms** — every room in the workspace, including private ones, to manage or remove. With
-  **Public reading** switched on under Registration and sessions, **Open to public reading** in a
-  channel's menu lets people without an account read it at `/public`, older messages included. They
-  see names, messages, files and reactions, and never email addresses or other rooms. Usernames in
-  messages, topics and file descriptions are shown as names; only one that is part of a URL
-  or of code in a message stays as it was written.
-  Private, encrypted, archived, shared and restricted rooms cannot be opened, and a channel that
-  becomes one, or joins a team, closes at once. It stays closed when that ends, and switching
-  **Public reading** off closes every channel: open again on purpose what should be read.
+- **Users** — invite, create, deactivate and reactivate accounts; reset two-factor sign-in and
+  passkeys; set a password or end a lock ([Passwords and locks](identity.md#passwords-and-locks));
+  change roles; and choose whether somebody finds everyone or
+  [only their own teams](admin-guide.md#closed-teams). Deactivated people are signed out everywhere
+  at once.
+- **Roles** — the permission matrix: permissions in groups down the side, roles across, and a filter
+  above it that finds a permission by a word. The roles Relay comes with (owner, admin,
+  [four for a part of Administration](admin-guide.md#roles), member, guest, bot, customer service,
+  customer service supervisor and customer service manager) can be adjusted, and roles of your own
+  added. Moderators are set per room, by the room's owner. Two permissions are worth knowing:
+  **groups.manage** lets people create user groups such as @design, and **message.urgent** lets them
+  send urgent messages, which remind people until acknowledged (both given to admins at first).
+- **Rooms** — every room in the workspace, including private ones, to manage or remove. **Without an
+  owner** shows the rooms that nobody owns; **Choose an owner** gives one of them to a member who is
+  in it. **Manage team** opens the page of a team. With **Public reading** switched on under
+  Registration and sessions, **Open to public reading** in a channel's menu lets people without an
+  account read it at `/public`, older messages included. They see names, messages, files and
+  reactions, and never email addresses or other rooms. Usernames in messages, topics and file
+  descriptions are shown as names; only one that is part of a URL or of code in a message stays as
+  it was written. Private, encrypted, archived, shared and restricted rooms cannot be opened, and a
+  channel that becomes one, or joins a team, closes at once. It stays closed when that ends, and
+  switching **Public reading** off closes every channel: open again on purpose what should be read.
+- **Access policies** (Enterprise) — who may be in which rooms, by group, kind of account and
+  profile fields; see [Access policies](admin-guide.md#access-policies). Rooms that required
+  attributes in an earlier version have a policy here.
 - **Invitations** — invitation links with an expiry and a use limit.
 - **General** — workspace name, announcement banner, the default theme and accent colour, logo,
   favicon, a picture and text for the sign-in page, and links to your own terms, privacy
@@ -156,13 +163,17 @@ pages that have it remain, with the setting named under them.
   Only an answer from the email address on the account counts, within 30 days and with the
   proof that the notification carried; it is posted if its author may still write in the room.
   Use a mailbox for this alone, and not the one for customer conversations.
-- **Registration and sessions** — registration mode (open, invite-only, closed), the email
-  domains people may sign up from, whether an administrator approves each new account, email
-  verification, password policy and how long a sign-in lasts. Accounts that wait stand above the
-  list under **Users**. **Suggested statuses** are offered to everyone who sets a status. With Enterprise, **Starting sections** gives new members a room list
-  that is already in order.
+- **Registration and sessions** — registration mode (open, invite-only, closed), the email domains
+  people may sign up from, whether an administrator approves each new account, email verification,
+  [rules for passwords and locks](identity.md#passwords-and-locks), whether
+  [a passkey](identity.md#passkeys) is enough to sign in, how long a sign-in lasts, and how soon
+  people [confirm again](identity.md#before-important-changes) who they are. Accounts that wait
+  stand above the list under **Users**. **Suggested statuses** are offered to everyone who sets a
+  status. With Enterprise, **Starting sections** gives new members a room list that is already in
+  order.
 - **Single sign-on** — sign-in through your identity provider; see [Identity](identity.md).
-  Two-factor sign-in is required per role, under **Roles**.
+  **Try it** shows what a provider sends before anybody uses it. Two-factor sign-in is required per
+  role, under **Roles**.
 - **Conversation settings** — the chat widget on your website, how customers get to an agent, what works by the clock,
   offline messages, the score and calls to customers; see [Livechat](livechat.md). Email inboxes and messaging channels
   are not here but under **Customer conversations → Set-up → Channels**, in the area where the people who answer
@@ -172,14 +183,16 @@ pages that have it remain, with the setting named under them.
 - **Integrations** — bots, incoming and outgoing webhooks, and slash commands; see the
   [API guide](api-guide.md).
 - **Profile fields** — fields every profile can show (text, a choice from a list, or a link),
-  optionally searchable in the list of people and optionally filled at each sign-in from a claim,
-  SAML attribute or LDAP attribute.
+  optionally searchable in the list of people, filled at each sign-in from a claim, SAML attribute
+  or LDAP attribute, or locked so that only you fill them; see
+  [Profile fields](admin-guide.md#profile-fields).
 - **Import** — people from CSV, a Mattermost or Slack export, or the Relay import format; each
   can be tried first without changing anything (see [Importing data](import-format.md)).
 - **Audit log** — every admin and security event, searchable and exportable as CSV.
 - Enterprise pages: see [Editions](editions.md). Without a licence they stay in the list,
   marked **Enterprise**; opening one says what it is for and that a licence is entered on the
-  **Licence** page, and shows nothing else.
+  **Licence** page, and shows nothing else. **Access policies** opens, so that you can turn off what
+  is on.
 
 A page of settings has no Save button until you change something: then a bar appears at the
 bottom with **Save changes** and **Discard**, and leaving the page with changes not yet saved

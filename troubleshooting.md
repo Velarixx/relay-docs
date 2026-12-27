@@ -30,12 +30,32 @@ place to look is always the logs: `docker compose logs relay` (or `caddy`, `post
 
 - **"Too many attempts".** Sign-in is limited per IP address and per account; wait a minute and try again,
   or raise the `RATE_LIMIT_*` settings ([Install](install.md#settings-from-the-environment)).
-- **A person lost their two-factor device.** An admin opens them under **Administration → Users**
-  and chooses **Reset two-factor authentication**; they set it up again at the next sign-in when their role
-  requires it. Recovery codes, if they
-  kept them, also work.
-- **Single sign-on says there is no account, or that the email is in use.** See
+- **"Too many wrong attempts".** The account is locked. The person chooses a new password with
+  **Forgot password?**, or you choose **Unlock** under **Administration → Users**
+  ([Passwords and locks](identity.md#passwords-and-locks)).
+- **A person lost their phone, passkey or two-factor device.** After their password they type a
+  recovery code, once each, in place of the second step. Somebody without a password chooses one
+  with **Forgot password?** first. Without a recovery code, an admin opens them under
+  **Administration → Users** and chooses **Reset two-factor authentication**, which removes their
+  passkeys too. Somebody who had only a passkey then needs **Set a password…**.
+- **No passkey can be added, or none works any more.** Passkeys need `https://` and a name in
+  `PUBLIC_URL`, and people must use that same name. After `PUBLIC_URL` changes, everybody makes new
+  ones.
+- **A passkey or provider does not work in the app.** Sign in there with
+  [a code from a browser](user-guide.md#sign-in-the-app-with-a-code).
+- **The directory does not answer.** People with a password of the directory cannot sign in until it
+  does; others can. These attempts do not count as wrong ones.
+- **Relay does not take the way somebody confirms.** **Sign out and sign in again** always works.
+- **Single sign-on says there is no account, or that the email is in use.** Press **Try it** beside
+  the provider under **Administration → Single sign-on** to see what it sends, and see
   [how people are matched to accounts](identity.md#how-people-are-matched-to-accounts).
+- **A directory sync deactivates nobody and waits.** See
+  [when many are missing](identity.md#when-many-are-missing).
+- **Somebody lost a room, or cannot get into one.** A policy may keep them out: **Check a user** on
+  its page under **Administration → Access policies** says what is missing. In a
+  [closed team](admin-guide.md#closed-teams), they have to be in the team.
+- **"A Relay server of an older version is still running".** Upgrade every server first. One that
+  broke off counts for another minute and a half.
 - **"Relay cannot be used from this network".** Network rules (Enterprise) refuse that IP address.
   An owner locked out by them starts Relay once with `NETWORK_RULES_RESET=true`, which clears all
   network rules, and removes the setting afterwards.

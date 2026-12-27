@@ -32,6 +32,14 @@ needs to reach the server over HTTPS with a certificate their devices trust. Sha
 apps (text, links, photos and files) posts into a room they pick, and the camera and photo
 library work for uploads and voice and video messages.
 
+## Passkeys and providers that do not work in the apps
+
+A passkey belongs to the browser and does not work in Relay Desktop or the mobile apps, and some
+sign-in providers refuse to open there. People then make
+[a code in a browser](user-guide.md#sign-in-the-app-with-a-code) and type it in the app. That
+sign-in ends when the provider signs the browser out, and the audit log shows each code as
+`auth.app_code_made`.
+
 ## Notifications while the app is closed
 
 Notifications for a closed app travel from your server to the vendor's push gateway

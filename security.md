@@ -24,24 +24,25 @@ analytics or avatar services, and their content security policy forbids it.
 
 ### Connections an admin sets up
 
-| Connection                                      | Goes to                                                                     | What it carries                                                                                                                                                                            | Where to switch it off                                    |
-| ----------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Calls in another service                        | An extension such as BigBlueButton or Jitsi Meet, once turned on and chosen | The name of the workspace, and the name and user id of everyone who joins; never the name of a room                                                                                        | Turning the extension off                                 |
-| Phone calls                                     | The exchange in **Administration → Telephony**, through LiveKit SIP         | The numbers and the sound of phone calls                                                                                                                                                   | Leaving telephony off                                     |
-| Single sign-on (OIDC, OAuth 2.0)                | The provider's URLs                                                         | Sign-in codes and the client secret                                                                                                                                                        | **Administration → Single sign-on**                       |
-| LDAP                                            | The directory's URL                                                         | The bind account, people's passwords at sign-in; a sync every 5 minutes                                                                                                                    | **Administration → Single sign-on**                       |
-| Outgoing webhooks, slash commands, card buttons | The URL set per integration                                                 | The event, signed; never direct messages. Customer conversations only when you choose their events: then also the name, email address and phone number of the customer and what they wrote | **Administration → Integrations**                         |
-| Workflow webhook steps                          | The URL in the workflow                                                     | The run, the step and who completed it                                                                                                                                                     | Edit the workflow                                         |
-| Extensions                                      | The hosts each extension declares                                           | What the extension sends                                                                                                                                                                   | **Administration → Extensions** (all off by default)      |
-| Livechat channels (Enterprise)                  | The WhatsApp, Messenger, Instagram, SMS or Telegram API you enter           | What agents answer, campaigns, and links with which the service fetches their files for a day                                                                                              | Turn off or remove the channel                            |
-| Livechat greetings                              | The URL of a greeting that asks another service                             | The page, the language and, when your website vouched for them, the customer's id; signed                                                                                                  | **Customer conversations → Set-up → Proactive greetings** |
-| Livechat email                                  | The IMAP mailbox of each inbox, every minute; its own SMTP server if set    | The login of each, and what agents answer                                                                                                                                                  | **Customer conversations → Set-up → Channels**            |
-| Livechat routing service                        | The URL under **Set-up → Ask an outside service**                           | Name, email address and first message of a customer who waits, and which agents are available; signed                                                                                      | Empty the URL                                             |
-| AI assistant and translation                    | The model or translation server you enter                                   | The text people ask about (never of encrypted rooms)                                                                                                                                       | **Administration → AI assistant** (off by default)        |
-| Live captions                                   | The speech-to-text server you enter                                         | Seconds of call audio at a time                                                                                                                                                            | Leave its URL empty                                       |
-| Connected workspaces (Enterprise)               | The other workspace                                                         | The shared rooms, signed                                                                                                                                                                   | **Administration → Connected workspaces**                 |
-| Audit stream (Enterprise)                       | Your syslog or HTTPS collector, every minute                                | Audit events, including IP addresses                                                                                                                                                       | **Administration → Audit log**                            |
-| Scheduled exports (Enterprise)                  | Your SFTP server, checked by its host key                                   | Message exports                                                                                                                                                                            | **Administration → Exports**                              |
+| Connection                                      | Goes to                                                                               | What it carries                                                                                                                                                                            | Where to switch it off                                    |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Calls in another service                        | An extension such as BigBlueButton or Jitsi Meet, once turned on and chosen           | The name of the workspace, and the name and user id of everyone who joins; never the name of a room                                                                                        | Turning the extension off                                 |
+| Phone calls                                     | The exchange in **Administration → Telephony**, through LiveKit SIP                   | The numbers and the sound of phone calls                                                                                                                                                   | Leaving telephony off                                     |
+| Single sign-on (OIDC, OAuth 2.0, CAS)           | The provider's URLs                                                                   | Sign-in codes and tickets, the client secret, and requests for people's pictures when you filled in a picture claim                                                                        | **Administration → Single sign-on**                       |
+| SAML metadata                                   | The metadata URL of a provider, when you read it and every day while Relay follows it | A plain request                                                                                                                                                                            | **Administration → Single sign-on**                       |
+| LDAP                                            | The directory's URL                                                                   | The bind account, people's passwords at sign-in; a sync every hour, or as often as you set                                                                                                 | **Administration → Single sign-on**                       |
+| Outgoing webhooks, slash commands, card buttons | The URL set per integration                                                           | The event, signed; never direct messages. Customer conversations only when you choose their events: then also the name, email address and phone number of the customer and what they wrote | **Administration → Integrations**                         |
+| Workflow webhook steps                          | The URL in the workflow                                                               | The run, the step and who completed it                                                                                                                                                     | Edit the workflow                                         |
+| Extensions                                      | The hosts each extension declares                                                     | What the extension sends                                                                                                                                                                   | **Administration → Extensions** (all off by default)      |
+| Livechat channels (Enterprise)                  | The WhatsApp, Messenger, Instagram, SMS or Telegram API you enter                     | What agents answer, campaigns, and links with which the service fetches their files for a day                                                                                              | Turn off or remove the channel                            |
+| Livechat greetings                              | The URL of a greeting that asks another service                                       | The page, the language and, when your website vouched for them, the customer's id; signed                                                                                                  | **Customer conversations → Set-up → Proactive greetings** |
+| Livechat email                                  | The IMAP mailbox of each inbox, every minute; its own SMTP server if set              | The login of each, and what agents answer                                                                                                                                                  | **Customer conversations → Set-up → Channels**            |
+| Livechat routing service                        | The URL under **Set-up → Ask an outside service**                                     | Name, email address and first message of a customer who waits, and which agents are available; signed                                                                                      | Empty the URL                                             |
+| AI assistant and translation                    | The model or translation server you enter                                             | The text people ask about (never of encrypted rooms)                                                                                                                                       | **Administration → AI assistant** (off by default)        |
+| Live captions                                   | The speech-to-text server you enter                                                   | Seconds of call audio at a time                                                                                                                                                            | Leave its URL empty                                       |
+| Connected workspaces (Enterprise)               | The other workspace                                                                   | The shared rooms, signed                                                                                                                                                                   | **Administration → Connected workspaces**                 |
+| Audit stream (Enterprise)                       | Your syslog or HTTPS collector, every minute                                          | Audit events, including IP addresses                                                                                                                                                       | **Administration → Audit log**                            |
+| Scheduled exports (Enterprise)                  | Your SFTP server, checked by its host key                                             | Message exports                                                                                                                                                                            | **Administration → Exports**                              |
 
 ### Connections that are on by default
 
@@ -93,13 +94,43 @@ Mail, sign-in, storage, calls and search then use only your own servers.
 
 ### Passwords and sign-in
 
-- Passwords are stored as Argon2id hashes. They are 10 to 256 characters (the minimum is a
-  setting), and common, sequential and personal passwords are refused.
+- Passwords are stored as Argon2id hashes. They are 10 to 256 characters (the minimum is a setting),
+  and common, sequential and personal passwords are refused. Stricter rules, and a lock after wrong
+  attempts, are [yours to turn on](identity.md#passwords-and-locks).
 - Sign-in attempts are limited per IP address and per account; see the `RATE_LIMIT_*` settings in
   [Install](install.md#settings-from-the-environment). Relay takes the client IP address from a
   proxy only on a private network (`TRUST_PROXY`), so the limits cannot be dodged by sending a
   made-up IP address.
+- A passkey that checks the person, by a fingerprint, face or PIN, counts as two factors. Relay
+  keeps its public key and nothing that somebody could sign in with.
+- Relay asks again who somebody is
+  [before an important change](identity.md#before-important-changes), so that an open screen or a
+  stolen session is not enough for it. A sign-in in the app with a code from a browser is asked at
+  its first important change, whatever you set.
+- An account whose email address was never confirmed is
+  [cleared](identity.md#accounts-nobody-confirmed) when its real owner comes.
 - Two-factor sign-in, single sign-on and session limits are in [Identity](identity.md).
+
+- [Passwords can be turned off](identity.md#sign-in-without-passwords) for everybody but guests or one
+  emergency account. Each sign-in with that account is mailed to every owner.
+
+### Who sees what
+
+- Somebody without the permission **Find users and browse channels**, such as a guest, finds only
+  people they share a room with, and sees only of them whether they are online.
+- [Closed teams](admin-guide.md#closed-teams) and, with Enterprise,
+  [access policies](admin-guide.md#access-policies) are checked in the server at every request and
+  every event, and not only when somebody joins.
+- Whoever may only look at Administration sees the URLs of services up to the host name.
+- The audit log has every important change with who made it and from where. Of an access policy it
+  keeps what it asked, how many people left and came, and each person who is always let in.
+
+- An access policy can ask for a network, a confirmed device or an app. This too is checked at every
+  request, and an open connection from the wrong place gets nothing of the room. For networks,
+  `TRUST_PROXY` must name exactly your proxy. What an app says about itself can be made up.
+- [File rules](admin-guide.md#file-rules) hold for everything that gives a file or its contents: the
+  app, the API, search, summaries, AI agents, public links and connected workspaces. What is inside an
+  archive is not looked at.
 
 ### Sessions and requests
 
@@ -115,10 +146,10 @@ Mail, sign-in, storage, calls and search then use only your own servers.
 
 ### Secrets in the database
 
-Mail and directory passwords, sign-in provider secrets, two-factor seeds, webhook secrets,
-channel tokens, the licence key and other secrets are encrypted with AES-256-GCM, under a key
-derived from `SECRET_KEY`. Keep `SECRET_KEY` apart from your backups: a stolen backup without
-it does not reveal them, and a restore without it cannot read them.
+Mail and directory passwords, sign-in provider secrets, the key of Relay's SAML certificate,
+two-factor seeds, webhook secrets, channel tokens, the licence key and other secrets are encrypted
+with AES-256-GCM, under a key derived from `SECRET_KEY`. Keep `SECRET_KEY` apart from your backups:
+a stolen backup without it does not reveal them, and a restore without it cannot read them.
 
 ### Files
 

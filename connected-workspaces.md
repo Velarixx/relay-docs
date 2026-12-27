@@ -16,6 +16,12 @@ sent, and people from the other side carry their workspace's name next to theirs
 deletions and reactions cross as well; people can only change their own messages, on either side. Files
 posted in the room are copied to the other server, within that server's own size limit.
 
+The rules of the room hold for people of the other side as for any member who is not a moderator:
+who may post, reply or react, and whether it is read-only or broadcast. Once the room is archived
+they can post, edit, delete and react no more. While a room is shared it cannot move into a closed
+team, get a higher classification level or have an access policy, because nothing can be asked
+of the people on the other side.
+
 The server that shared the room keeps its order: what people on the other side write goes to it
 first and appears for everyone once it has a place, so both sides always show the same messages
 in the same order. If that server cannot be reached, people on the other side are told to try

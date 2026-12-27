@@ -29,6 +29,9 @@ secrets:
 # Plain settings passed as environment variables.
 env:
   LOG_LEVEL: info
+  # Nobody gets in since passwords were turned off? Set this to 'true' for one start, and everyone may
+  # sign in with a password again. Set it back afterwards.
+  PASSWORD_SIGN_IN_RESET: 'false'
   MAIL_FROM: ''
   STORAGE_DRIVER: s3
   S3_ENDPOINT: ''

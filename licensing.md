@@ -47,7 +47,8 @@ those allowed, which enterprise features are on, and until when.
 - **Seats:** active members count against the seat limit. Bots and livechat visitors never
   count, and guests have their own limit. When every seat is taken, new members cannot join
   until a seat is freed or the licence is extended. Nobody is ever deactivated to make room.
-- **When a licence ends** (expired, cancelled, unpaid or removed), enterprise features switch
-  off. Chat keeps working and your data is untouched; protections stay in force: rooms that
-  require attributes stay restricted, and legal holds still prevent deletion.
+- **When a licence ends** (expired, cancelled, unpaid or removed), enterprise features switch off.
+  Chat keeps working and your data is untouched; protections stay in force:
+  [access policies](admin-guide.md#access-policies) that are on still count, and legal holds still
+  prevent deletion.
 

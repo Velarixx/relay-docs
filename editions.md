@@ -87,8 +87,19 @@ Active users, messages and the busiest rooms over time, under **Administration �
 
 ### Attribute-based room access
 
-A room can require attributes of the people who join it, such as a department or a country,
-taken from single sign-on or the directory. People without them cannot join or be added.
+In Relay this is called **Access policies**. A policy says who may be in rooms, in a whole team or
+in every room of a classification level, by group, kind of account and profile fields such as a
+department or a clearance. People who no longer meet it leave by themselves, and a policy can add
+those who do. You see who leaves and who is added before you turn it on. Without a licence, policies
+that are on still count; you can turn them off and delete them, but not make or change them. See
+[Access policies](admin-guide.md#access-policies).
+
+A policy can also ask from where: a network, a device that was confirmed by email, or an app. It can
+cover only the files of a room, and be tried out first without refusing anybody.
+
+File rules about who may send and open which kinds of files are part of both editions. A rule for
+only the rooms from a classification level up is part of
+[classification](#terms-of-use-network-rules-and-classification).
 
 ### Advanced livechat
 
@@ -146,9 +157,9 @@ customer before it is sent. See [AI assistant](ai-assistant.md).
 ### SCIM provisioning and directory groups
 
 Your identity provider creates, changes and deactivates people through SCIM 2.0, and groups
-from SCIM, LDAP, SAML or OIDC become user groups that rooms and teams can follow. New members
+from SCIM, LDAP, SAML, CAS or OIDC become user groups that rooms and teams can follow. New members
 start with a room list that is already in sections, which you set up under
-**Administration → Settings → Accounts**. See [Identity](identity.md).
+**Administration → Registration and sessions**. See [Identity](identity.md).
 
 ### Audit stream to your log collector
 
@@ -163,7 +174,8 @@ while the collector is unreachable and delivered afterwards, under
 - **Network rules:** the address ranges that may open Administration, use access tokens or
   sign in at all.
 - **Classification labels:** levels you define, shown as a banner on a room and its exports,
-  with a highest level guests may enter.
+  with a highest level guests may enter. Discussions go along when their room gets another level,
+  except those that were given one of their own.
 - **Moving threads:** room moderators move a message with its replies to another room, and
   what stays behind says so.
 

@@ -36,9 +36,9 @@ Pictures in this guide follow your device: light by day, dark when your device i
 
 ## Getting started
 
-- **Sign in** with the username or email and password you chose, or with your organisation's
-  single sign-on button. If your admin requires it, you also set up two-factor sign-in with an
-  authenticator app, email codes or recovery codes.
+- **Sign in** with the username or email and password you chose, with a [passkey](#passkeys), or
+  with your organisation's single sign-on button. If your admin requires it, you also set up
+  two-factor sign-in with a passkey, an authenticator app or email codes.
 - **Your settings** are in the menu under your picture, under **Settings**: your name and
   picture, language (English, Nederlands, Deutsch, Français or Español), notifications and
   more; see [Your settings](#your-settings). **Theme**, in the same menu, is light, dark, a
@@ -66,6 +66,15 @@ Pictures in this guide follow your device: light by day, dark when your device i
   **New message**, is a place only you can see.
 - **Teams** group rooms together; joining a team can add you to its rooms. In **Room
   settings** an owner moves a room into a team, or turns the room itself into one.
+- **Closed teams** are found by their own members only, and so are the rooms in them. When you leave
+  one, you leave its rooms too: hand over the rooms that you alone own first. A room that moves into
+  a closed team comes out again only by the hand of an administrator.
+- **Manage team**, on the page of a team you own or moderate, shows its people, invitations and
+  rooms. If your administrator lets you, you invite people there by email or with a link. Whoever
+  gets an invitation makes an account with it, or chooses **I already have an account** and **Join
+  team**. After you remove somebody from the team, look whether a link that they know still works.
+- **Rooms with an access policy** let in only people who fit what your administrators ask, such as a
+  department. Ask one of them when you miss a room, or left one without doing anything yourself.
 - **Discussions** split a topic off from a room or a message into its own room.
 - **Broadcast rooms** are for announcements: only owners and moderators post; others reply
   in threads.
@@ -333,7 +342,8 @@ app of its own.
   and remembers it. To use another server, choose **Connect to a different server** on the
   sign-in page. If your organisation manages your device, the server address may already be filled in.
 - **Signing in** works as in the browser, including two-step sign-in and your organisation's
-  single sign-on.
+  single sign-on. For a passkey, or a provider that does not work in the app, use
+  [a code from your browser](#sign-in-the-app-with-a-code).
 - **Notifications.** The app asks once whether it may notify you. After that, mentions, direct
   messages and incoming calls reach your phone while the app is closed. Tapping a notification
   opens that message, and the app's icon shows how much is unread. Do not disturb and your
@@ -640,9 +650,10 @@ conversation the second, and the customer's details open from the **More** menu.
   the clock of that time zone. The time zone starts as the one your
   browser is in; to change it, type a city and choose it from the list. The time format is a 12
   or 24 hour clock, or what is usual for your language.
-- **Security**: your password, two-factor sign-in and the passphrase for encrypted rooms.
-- **Devices**: every browser and app you are signed in with, named by browser and system.
-  Sign out the ones you no longer use.
+- **Security**: [how you sign in](#how-you-sign-in), your password, [passkeys](#passkeys),
+  two-factor sign-in and the passphrase for encrypted rooms.
+- **Devices**: every browser and app you are signed in with, named by browser and system. Sign out
+  the ones you no longer use. Here you also make [a code for the app](#sign-in-the-app-with-a-code).
 - **Advanced**: personal access tokens for scripts, accounts linked through extensions, a
   download of your own data, and deleting your account.
 
@@ -654,6 +665,63 @@ conversation the second, and the customer's details open from the **More** menu.
 </picture>
 
 </div>
+
+### How you sign in
+
+**Settings → Security** shows your **Ways to sign in**. **Connect** adds the sign-in of your
+organisation or another provider, and **Disconnect** takes one away. The last one has no such
+button, because you could not get in any more. Relay sends you an email about each change. In the
+desktop and mobile apps, open Relay in a browser to connect one.
+
+When your password is going to end, a line in Relay says so from 14 days before. On the day itself,
+and after an administrator gave you a password, you first **Choose a new password**. After too many
+wrong attempts signing in can be locked for a while: wait, choose a new password with **Forgot
+password?**, or ask an administrator.
+
+Your organisation can turn passwords off, or move you to another way of signing in. You then get an
+email that says how you sign in from now on. Nothing changes until you do.
+
+### When a room or a file does not open
+
+A room with a lock in your list opens only from certain places. Relay says which: connect to the
+network of your organisation, or choose **Confirm this device** and open the link in the email. A
+file with a lock can be limited to some people. Your administrator can say who.
+
+### Passkeys
+
+With a passkey you sign in with your fingerprint, face or PIN, or with a security key. Nobody can
+guess it, and a false page cannot ask for it.
+
+- **To add one**, open **Settings → Security** in a browser and choose **Add a passkey**. Your
+  browser asks where to keep it. Keep the recovery codes that you get with the first one: when you
+  lose your device, each takes the place of the second step once, after your password. If you have
+  no password, choose one with **Forgot password?** first. You can have 20 passkeys.
+- **To sign in**, choose **Sign in with a passkey**. When you use your password instead, Relay also
+  asks for a second step from then on.
+- **Second step only** beside a passkey means that it does not check who you are, such as a key you
+  only touch. You use it after your password.
+- **Remove my password** lets you go on without one. It needs a passkey that signs you in, and
+  another way back: a second such passkey, a provider, or a recovery code. **Email me a password
+  link** gives you a password again.
+- **When you remove a passkey** in Relay, remove it from your device or password manager too.
+
+### Confirm that it is you
+
+Before an important change, such as a new access token, Relay asks you to confirm that it is you:
+with your password, a passkey, a code, or by signing in at your provider again. Close the window and
+nothing has changed. After you confirm, you are not asked again for a while. **Sign out and sign in
+again** always works too, and brings you back to the same page. In the desktop and mobile apps,
+signing in at a provider leaves the page, so what you had filled in is gone.
+
+### Sign in the app with a code
+
+Passkeys and some providers do not work in the desktop and mobile apps. Sign in to Relay in a
+browser instead, open **Settings → Devices**, and choose **Make a code** under **Sign in the app**.
+In the app, choose **Sign in with a code** and type it.
+
+The code works once, for two minutes. Whoever types it is signed in as you, so give it to nobody.
+Never use a code that somebody sent you: you would be in their account. The app shows whose account
+it is; when it is not yours, choose **This is not me**.
 
 ### Theme and display
 

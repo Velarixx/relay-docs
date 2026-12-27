@@ -10,7 +10,7 @@ are run against a real Relay by the test suite, so they keep working as Relay ch
 
 ## Authentication
 
-Create a **personal access token** in Relay under _Settings → API tokens_. Choose what it may do:
+Create a **personal access token** in Relay under _Settings → Advanced_. Choose what it may do:
 
 - `read` — see rooms, messages and people
 - `write` — send messages and change rooms
@@ -18,7 +18,7 @@ Create a **personal access token** in Relay under _Settings → API tokens_. Cho
 
 Send it on every request as `Authorization: Bearer rly_…`. Tokens never need the
 `x-requested-with` header that the browser app sends. Signing out everywhere, or an
-administrator doing that for you, also ends your tokens.
+administrator doing that for you or setting a password for you, also ends your tokens.
 
 A **bot** is an account for an integration. An administrator creates it under
 _Administration → Integrations_ and gets its token once; add the bot to the rooms it should work in.
@@ -49,6 +49,24 @@ async function relay(method, path, body) {
 const unique = (prefix) =>
   `${prefix}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 ```
+
+### Confirming who you are
+
+A personal access token or a bot is never asked who it is. A script that signs in with a username
+and password works as a browser does: an important change is refused with `403` and
+`confirm_required` when it proved too long ago who it is, after 15 minutes unless your administrator
+chose another time. That goes for nearly every change under `/api/v1/admin/`, but not for trials and
+previews, and for what changes an account, such as a new token. Use a token for such a script, or
+confirm:
+
+| Request                           | What it does                                                              |
+| --------------------------------- | ------------------------------------------------------------------------- |
+| `GET /api/v1/auth/confirm/ways`   | Says how this person can confirm, and for how many minutes it counts      |
+| `POST /api/v1/auth/confirm`       | Confirms, with `{ "way": "password", "password": "…" }` or another way    |
+| `POST /api/v1/auth/confirm/email` | Mails a code, for `{ "way": "email", "code": "…" }`                       |
+| `POST /api/v1/auth/confirm/check` | Refuses with `confirm_required` when a download at `path` would ask first |
+
+To a token they answer `session_required`.
 
 ## Who am I?
 
@@ -319,6 +337,84 @@ Each event is sent once, and carries the conversation as it stands then: its sta
 contact (name, email, phone) and score, your own fields, the priority, how the identity of the customer was
 verified (`verified`), and once it is closed what became of it (`outcome`).
 
+## Users, access and teams
+
+What the pages of Administration do, a token with the `admin` scope can do too, as far as the roles
+of its owner allow. These need more than the reference says at first sight:
+
+- **Permissions in two lists.** `GET /api/v1/me` and `GET /api/v1/admin/roles` give the permissions
+  of version 0.2.0 in `permissions` and later ones, such as `admin.view`, in `newPermissions`. Send
+  both when you change a role; without the second list, a role keeps what it had of it.
+  `GET /api/v1/admin/role-choices` lists the roles you can give.
+- **Finding people.** Writing to somebody, or adding them to a room, takes the permission
+  `directory.view` or a room you share. Without it the answer is `404` and `user_not_found`. The
+  role `bot` does not have it.
+- **A password.** `PUT /api/v1/admin/users/{userId}/password` sets one: leave `password` out and
+  Relay makes one up and returns it once. With `"mustChange": false` the person need not choose
+  their own. `POST /api/v1/admin/users/{userId}/unlock` ends a lock.
+- **Access policies** (Enterprise) are under `/api/v1/admin/access/policies`. A `PUT` takes the
+  whole policy, with the `updatedAt` that you read: `policy_changed` says that somebody else was
+  first. Turning one on is `POST /api/v1/admin/access/policies/{id}/state` with `state` and, in
+  `expect`, how many people leave and join as `POST /api/v1/admin/access/policies/preview` told you.
+  With other numbers by then, nothing changes: `preview_changed`. A `PUT` of a policy that is on
+  takes the same `expect`.
+- **Rooms.** `PATCH /api/v1/rooms/{roomId}` with a `teamId`, and
+  `PUT /api/v1/rooms/{roomId}/classification`, answer `409` and `people_would_leave` when an access
+  policy comes to hold that some people do not meet. The details say how many (`leave`), whether a
+  room loses its owner (`ownerless`) and whether nobody is left (`empty`). Send
+  `"expect": { "leave": 3 }` with that number to go on. `owner_would_leave` (`403`) means that an
+  owner of the room or an administrator has to do it.
+- **Profile fields.** `PATCH /api/v1/admin/profile-fields/{fieldId}` answers `field_has_values` when
+  you lock a field that people filled in: send `values` as `clear` or `keep`.
+  `people_would_lose_access` asks for `expectLost`, the number it gives. `choice_in_use` means that
+  a policy uses the field and somebody has that choice.
+- **Provisioning.** The list at `GET /api/v1/admin/scim/tokens` has `mayCreate`: whether you may
+  make a token there.
+
+- **From where, and only files.** An access policy has a `whereRule`: `null`, or `match` (`all` or
+  `any`) and in `of` up to 10 of `{ "kind": "network", "ranges": [...] }`,
+  `{ "kind": "device", "trusted": "mail" }` and `{ "kind": "app", "values": [...] }`. Each target can
+  have `"covers": "files"` in place of `"room"`. The `state` can also be `trying`;
+  `GET /api/v1/admin/access/policies/{id}/tries` says whom it would have refused. A room that is
+  closed where the caller is answers `403` and `room_closed_here`. A personal access token has no
+  confirmed device and no app, so a policy that asks for one keeps it out.
+- **Turning passwords off** is `PUT /api/v1/admin/sign-in-ways`, for an owner in a browser: a personal
+  access token cannot show that another way to sign in works. Moving people is under
+  `/api/v1/admin/sign-in-moves`.
+- **File rules** are under `/api/v1/admin/file-rules`. A file that somebody may not send answers
+  `403` and `file_rule_upload`, and one they may not open `403` and `file_rule_download`, or
+  `file_closed` when an access policy closes it. `GET /api/v1/me/file-limits` says beforehand what
+  the caller may not do. Bots are held to the rules too: name their role under `exceptRoles`.
+
+Teams:
+
+| Request                                             | What it does                                                                     | Who                     |
+| --------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------- |
+| `GET /api/v1/teams/{teamId}`                        | The team, its rooms, and who may be invited as what                              | Who runs the team       |
+| `GET /api/v1/teams/{teamId}/people`                 | Its people, 50 at a time from `offset`                                           | Who runs the team       |
+| `GET /api/v1/teams/{teamId}/invites`                | Open invitations; `POST` makes one                                               | Who may invite          |
+| `DELETE /api/v1/teams/{teamId}/invites/{inviteId}`  | Withdraws an invitation                                                          | Who may invite          |
+| `POST /api/v1/team-invites/{token}/accept`          | Joins the team with an invitation                                                | Anybody with an account |
+| `GET /api/v1/teams/{teamId}/rooms/{roomId}/preview` | Who leaves the room when it moves into the team                                  | Who may move it         |
+| `POST /api/v1/teams/{teamId}/close-preview`         | What closing or opening the team does, with a `mark`                             | Manage all rooms        |
+| `PUT /api/v1/admin/rooms/{teamId}/team`             | Closes or opens it with `closed` and that `mark` in `expect`; sets `teamInvites` | Manage all rooms        |
+| `GET /api/v1/teams/{teamId}/rooms/{roomId}/people`  | Who in the room can own it                                                       | Manage all rooms        |
+| `GET /api/v1/admin/users/{userId}/reach-preview`    | What somebody leaves when they find only their own teams                         | Manage users            |
+
+Inviting people takes a token with the `admin` scope. `PATCH /api/v1/admin/users/{userId}` with
+`"reach": "teams"` keeps somebody to their own teams, and `"reach": "workspace"` ends that.
+
+Sign-in providers:
+
+- `POST /api/v1/admin/identity-providers/{providerId}/sync` answers how many people were seen,
+  created, updated, deactivated and skipped. `held` is there when the sync
+  [stopped](identity.md#when-many-are-missing); send `"confirm": true` to deactivate them.
+- `POST /api/v1/admin/identity-providers/read-metadata` reads the metadata of a SAML provider, and
+  `POST /api/v1/admin/identity-providers/{providerId}/certificate` makes, uses or removes Relay's
+  own certificate (`action`: `new`, `use` or `remove`).
+- Deleting a provider that an access policy names answers `409` and `provider_in_policy`.
+- Trying a provider or a directory works in a signed-in browser only, not with a token.
+
 ## Answer a slash command or a button
 
 A custom command (`/weather paris`) or a click on a card's button is a `POST` to your endpoint:
@@ -342,7 +438,7 @@ the answer in the room; by default only the person who ran it sees it. For a cli
 
 Relay has a Model Context Protocol endpoint at `/api/v1/mcp`, so an AI tool that speaks the
 protocol can list your rooms, read them, search them and post in them. Make a personal access
-token under _Settings → API tokens_ and give the tool the URL and the token:
+token under _Settings → Advanced_ and give the tool the URL and the token:
 
 ```json
 {
@@ -366,3 +462,20 @@ are refused there, only tokens work.
 Errors always look like `{ "error": { "code": "…", "message": "…" } }` with a fitting HTTP status:
 `401` without a valid token, `403` when it is not allowed (`token_scope` when the token lacks a
 scope), `404` for things that do not exist or that you cannot see, `429` when you send too much.
+
+Some codes that a script meets around signing in and access:
+
+| Code                                     | Status | What it means                                                                       |
+| ---------------------------------------- | ------ | ----------------------------------------------------------------------------------- |
+| `confirm_required`                       | 403    | [Confirm who you are](#confirming-who-you-are) first                                |
+| `session_required`                       | 403    | Only a signed-in browser can do this                                                |
+| `account_locked`                         | 403    | Too many wrong attempts; `until` in the details says when it ends, or is empty      |
+| `password_change_required`               | 403    | The person has to choose another password first                                     |
+| `password_weak`                          | 400    | The password breaks a rule; the details say which, such as `kinds` or `used_before` |
+| `directory_away`                         | 503    | The directory that checks the password cannot be reached                            |
+| `managed_elsewhere`, `sign_in_elsewhere` | 409    | No password can be set: the account comes from SCIM or a sign-in provider           |
+| `not_for_bots`                           | 400    | A bot has no password; it uses its access token                                     |
+| `last_owner_inside`                      | 400    | Somebody has to own these `rooms` before you leave the team                         |
+| `request_kept_out`                       | 409    | Who asked to join may not come into the room, by a policy, a level or a closed team |
+| `team_closed`                            | 403    | Only who manages all rooms does this with a closed team                             |
+| `older_server_running`                   | 409    | A server of an older version runs beside this one                                   |

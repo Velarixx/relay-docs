@@ -15,8 +15,10 @@ Work through this list before people rely on Relay. Each line links to where it 
       **Administration → Registration and sessions**.
 - [ ] Owners and admins use two-factor sign-in, and the admin role requires it
       (**Administration → Roles**; see [Identity](identity.md#two-factor-sign-in-and-sessions)).
-- [ ] Single sign-on, if you use it, works for a test account, and account creation and role
-      mapping do what you expect ([Identity](identity.md)).
+- [ ] `PUBLIC_URL` has the name you will keep: passkeys belong to it
+      ([Passkeys](identity.md#passkeys)).
+- [ ] Single sign-on, if you use it, works for a test account, and account creation and role mapping
+      do what you expect. **Try it** shows what the provider sends ([Identity](identity.md)).
 
 ## Keeping it safe
 

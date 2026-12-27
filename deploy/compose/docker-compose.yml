@@ -49,7 +49,7 @@ services:
         condition: service_healthy
 
   relay:
-    image: ${RELAY_IMAGE:-ghcr.io/velarixx/relay:0.2.0}
+    image: ${RELAY_IMAGE:-ghcr.io/velarixx/relay:0.3.0}
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -58,6 +58,8 @@ services:
       - no-new-privileges:true
     cap_drop: [ALL]
     # Every other Relay setting (see "Settings from the environment" in the guides), one per line.
+    # So does PASSWORD_SIGN_IN_RESET=true, for one start, when nobody gets in since passwords were
+    # turned off: everyone may then sign in with a password again.
     env_file:
       - path: ./relay.env
         required: false
