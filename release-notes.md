@@ -6,6 +6,56 @@ What changed in each version of Relay, newest first. Read the version you are mo
 any in between, before you [upgrade](upgrade-guide.md). Anything you must do is under
 **Action needed**.
 
+## 0.3.1
+
+**Action needed**
+
+- **Only the people of a private room let others in.** An owner adds people, and so does a moderator whom an owner
+  chose. Administrators and access policies no longer do. Everybody who is in a room stays. Links and guest invitations
+  made by somebody who may not add people there have ended: ask an owner for a new one.
+- **Private rooms without an owner:** give them one under **Administration → Rooms**, best before you upgrade. A room
+  whose only owner is switched off counts as one without an owner.
+- **Private rooms that were a channel once:** look at who is owner or moderator there, because they let people in.
+- **Private rooms that a whole team joins, or that follow a directory group:** the group goes on bringing people in until
+  an owner lets it go. With a team, only people whom an owner or moderator of that team brings in still come along.
+- **Scripts that use a token of the bot of a webhook, an AI agent or an extension** stop working. Make a bot for them
+  under **Administration → Integrations**.
+- **People who have only Google:** most of them get a code by email before their first important change, because Google
+  often lets people in without asking. Set up a mail server, or let owners add a passkey or an authenticator app.
+- **SAML with a NameID that changes at every sign-in** (transient): it opens no new accounts any more. Let the provider
+  send a lasting one. Who is connected already gets in when the provider sends their email address.
+- **Outgoing webhooks of private rooms** send nothing when whoever made them has left the room or is switched off. The
+  audit log then says `webhook.outgoing_held`. An owner or moderator of the room makes a new one.
+
+More in the upgrade guide: [private rooms](upgrade-guide.md#private-rooms-since-031) and
+[signing in](upgrade-guide.md#signing-in-since-031).
+
+**New and changed**
+
+- **Ready settings for SAML** with Microsoft Entra ID, Okta, Google Workspace, Keycloak and AD FS, made from what they
+  document ([SAML 2.0](identity.md#saml-20)). **Try it** says what is missing: an email address, a name, groups or a
+  lasting ID.
+- SAML providers that sign only the answer or only the assertion work, and people can start at the app page of their
+  provider. A sign-in page that was left open starts again by itself, and signing in from two tabs works.
+- Whoever is in more groups than Entra ID sends keeps their groups, roles and rooms. Administrators see that it happened.
+- A SAML provider can be set not to vouch for email addresses. A SAML answer counts only in the browser that asked for it.
+- A username that comes from an email address moves somebody's sign-in only when it is the email address of the account.
+- A passkey that was only a second step can become enough to sign in ([Passkeys](user-guide.md#passkeys)).
+- SCIM keeps names of groups up to 256 characters.
+- When a channel becomes private, bots and guests lose their role as owner or moderator there, the whole team no longer
+  joins by itself, and whoever makes the change first sees who the other owners and moderators are.
+- In a private room only an owner or moderator sets up a webhook, has an AI agent serve it, lets an extension stay, or
+  shares it with a connected workspace.
+- A new token for a bot takes it out of private rooms you are not in, and gives it no higher role than yours in the
+  others. Relay asks first.
+- A room that follows a workflow in a private room hears from it only while somebody who had it follow is in that room.
+  A task no longer runs `/invite` or a command of an extension in a private room; somebody types it.
+- The room shows who made somebody an owner, a moderator or a regular member, and the audit log has it.
+- Nobody becomes owner of a room by their own change, such as closing a team or switching off an account. Another
+  moderator does, or the room waits for an owner under **Administration → Rooms**.
+- The last active owner of a room chooses another before leaving.
+- A private room set as a room that new accounts start in takes in nobody any more.
+
 ## 0.3.0
 
 **Action needed**

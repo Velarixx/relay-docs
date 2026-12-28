@@ -85,6 +85,36 @@ member role, and change it like any other role:
   they reach only the people they share a room with. Bots do not have it: give it to a role for a
   bot that has to write to people by itself.
 
+### Private rooms
+
+Only the people of a private room let others in: its owners, and the moderators they choose. No role in Administration
+changes that.
+
+- **What an administrator can do** with a private room: rename, archive or delete it, take it out of its team, and mute or
+  remove people who are not its owner.
+- **What an administrator cannot do:** add people or themselves, give roles, make a link, answer who asks to come in,
+  choose how people come in or which groups it follows, put it into a team, or turn it into one.
+- **A room without an active owner** is named under **Administration → Rooms**. Choose one of its people there. You cannot
+  choose yourself. When nobody can be chosen, switch the account of an earlier owner on again, or archive or delete the
+  room.
+- **Integrations:** a webhook, an AI agent, an extension or a connected workspace comes into a private room by an owner or
+  moderator of it. The lists of rooms leave out private rooms that you do not run. An outgoing webhook stops when
+  whoever made it leaves the room or is switched off.
+- **A new token for a bot** takes the bot out of private rooms you are not in, and gives it no higher role than yours in
+  the others. Its people can add it again. Bots of webhooks, AI agents and extensions have no token of their own.
+
+Private means closed to colleagues, not encrypted. These ways to what is said there remain, so give the roles behind them
+to few people:
+
+- The message audit, exports and whoever runs the server or its database.
+- An owner's own choice to have a whole team or a directory group join. Who comes that way later is up to whoever runs
+  that team or directory.
+- Taking over an account: whoever resets the password of an owner, or runs your sign-in provider, can sign in as them.
+  This is in the audit log.
+- Guests in a call of the room hear that call.
+
+For more than that, use an [encrypted room](user-guide.md#end-to-end-encryption).
+
 ### Closed teams
 
 A closed team is there for its own members only: nobody else finds its rooms or reads them. Guests
@@ -134,7 +164,8 @@ of them. Everybody who does not meet the policy leaves the room and cannot come 
    rooms of this team**, a policy covers all rooms of a team, also later ones. A discussion follows
    its room.
 4. **Add users who meet this policy to these rooms** brings people in as well. Without it, a policy
-   only keeps people out. Nobody is added to an encrypted room, because a member has to let them in.
+   only keeps people out. Nobody is added to a private or an encrypted room, because
+   its own people let others in.
 5. Under **Always let in**, name up to 50 users or bots who may be there all the same, each with a
    reason. This is in the audit log.
 6. Save it, and choose **Turn on**. Relay first says who leaves, who is added, and which rooms lose

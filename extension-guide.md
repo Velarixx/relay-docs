@@ -111,6 +111,10 @@ What `relay` offers:
 | `relay.channels.status({ channel, id, status })`             | `channels`      | says what became of an answer there                                 |
 | `relay.direct.open(userId)`                                  | `messages.post` | a direct message with someone who just used it, for private answers |
 
+In a private room `relay.rooms.follow` can be refused with the error `not_let_in`, because only its owners and
+moderators let somebody in. Call it before you store anything and let the error through: the person then reads that an
+owner or moderator has to use the extension there once.
+
 ### URLs for other systems
 
 Each entry in `webhooks` gets a URL, shown on the extension's card:

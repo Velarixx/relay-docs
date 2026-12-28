@@ -11,7 +11,8 @@ whether it answers, and either side can **End connection** at any time.
 To share a room, pick it and the server under **Shared rooms** and choose **Share**. The other
 server's admin sees the offer there and chooses **Accept**: that makes a private room on their
 side, with them as its owner, and they invite their own people as usual. The room's recent
-messages come along. From then on messages and thread replies appear on both sides as they are
+messages come along. A private room is shared by an administrator who is its owner or moderator; if
+they are no longer that when the other side accepts, the offer is over and has to be made again. From then on messages and thread replies appear on both sides as they are
 sent, and people from the other side carry their workspace's name next to theirs. Edits,
 deletions and reactions cross as well; people can only change their own messages, on either side. Files
 posted in the room are copied to the other server, within that server's own size limit.

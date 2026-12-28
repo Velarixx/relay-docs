@@ -56,7 +56,10 @@ Pictures in this guide follow your device: light by day, dark when your device i
   are no longer in use; they can still be read.
 - **Channels anyone can read**: your admins can open a channel to people without an account. A line
   in the room tells you so; what you write there, with your name, can be read outside.
-- **Private rooms** are for invited members only. An owner can let a private room be found:
+- **Private rooms** are for invited members only. Their owners and moderators add people. To let somebody
+  else do so, an owner makes them a moderator under **Members**; they can then also remove and mute
+  people and change settings, but not make others moderator. Everybody else reads there whom to ask.
+  A link into the room stops working when whoever made it is no longer its owner or moderator. An owner can let a private room be found:
   others then see its name and topic under **Browse channels** and choose **Ask to join**.
   The owners and moderators see the request above the messages and let the person in or not.
 - **Channels with a password** can be found by everyone; reading and joining take the
@@ -65,7 +68,11 @@ Pictures in this guide follow your device: light by day, dark when your device i
   turn it into a private room under **Room details**. **Notes to yourself**, under
   **New message**, is a place only you can see.
 - **Teams** group rooms together; joining a team can add you to its rooms. In **Room
-  settings** an owner moves a room into a team, or turns the room itself into one.
+  settings** an owner moves a room into a team, or turns the room itself into one. A private room that
+  everyone in the team joins takes in the whole team at once; later only people whom an owner or
+  moderator of the team brings in.
+- **A channel can become private.** Look at its owners and moderators first, because they let people in
+  from then on; Relay names them. Bots and guests lose that role, and the team no longer joins by itself.
 - **Closed teams** are found by their own members only, and so are the rooms in them. When you leave
   one, you leave its rooms too: hand over the rooms that you alone own first. A room that moves into
   a closed team comes out again only by the hand of an administrator.
@@ -562,7 +569,9 @@ them, and comment on them; everyone else sees it happen at once. A task can run 
 or call a webhook when it is ticked off. The person who started the run owns it: if the template
 asks for status updates, they are reminded to post one, and it goes to the room and to any rooms
 that follow the run. Finishing the run posts a summary, and its timeline keeps who did what, and
-when. A run in a private room is seen only by that room's members.
+when. A run in a private room is seen only by that room's members; another room that follows it hears
+from it only while somebody who had it follow is in the private room. A task there does not run
+`/invite` or a command of an extension: somebody types it.
 
 With an enterprise licence, people who manage workflows get **Reports** on the Workflows page:
 every run with how long it and each of its stages took, and how many tasks ran late, filtered by
@@ -700,6 +709,10 @@ guess it, and a false page cannot ask for it.
   asks for a second step from then on.
 - **Second step only** beside a passkey means that it does not check who you are, such as a key you
   only touch. You use it after your password.
+- **To make such a passkey enough by itself**, use it on the sign-in page and then sign in within 15
+  minutes in another full way, with a second step if you have one. That works when the passkey checked
+  who you are, and you get an email about it. When that email or a page names a passkey that is not
+  yours, remove it under **Settings → Security** and change your password.
 - **Remove my password** lets you go on without one. It needs a passkey that signs you in, and
   another way back: a second such passkey, a provider, or a recovery code. **Email me a password
   link** gives you a password again.

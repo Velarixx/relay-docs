@@ -128,6 +128,38 @@ Relay refuses to turn passwords off, to close a team, or to let somebody find on
 and a half after one broke off. **Never start an older server again once a team is closed:** it shows the rooms and
 people of that team to everybody. Go back with the backup ([If something goes wrong](#if-something-goes-wrong)).
 
+## Private rooms since 0.3.1
+
+Only owners and moderators of a private room let people into it ([Private rooms](admin-guide.md#private-rooms)). No
+stored data is rewritten: everybody who is in a private room stays, with their role, and so do agents, bots, webhooks,
+extensions and shared rooms.
+
+Before you upgrade, look for:
+
+- **Private rooms without an owner**, under **Administration → Rooms**. Give them one.
+- **Access policies that add people to private rooms.** They stay on and still keep people out, but add nobody there.
+- **Scripts with a token of the bot of a webhook, an AI agent or an extension.** Make a bot for them.
+
+Afterwards:
+
+- **Offers of a private room to a connected workspace** that were not accepted yet are refused. An administrator who is
+  owner or moderator of the room shares it again.
+- **While an old server runs beside the new one,** it lets people into private rooms and accepts old tokens as before.
+  Until the last one is replaced, do not end connections with other workspaces and do not offer them private rooms.
+
+## Signing in since 0.3.1
+
+Providers keep their settings, also the entity ID `relay`. Look at two things:
+
+- **Prepared moves by username**, with a provider that sends an email address as username: somebody moves only when it is
+  the email address of their account. Move the others by email address, or let them connect the provider themselves.
+- **Google with email domains:** write the issuer as `https://accounts.google.com`, without a slash at the end, and put
+  your main domain first on the list. With a slash, what Google says about the organisation is not checked.
+
+While an old server runs beside the new one, wait with adding SAML providers from ready settings and do not save a SAML
+provider there. An old server drops **This provider vouches for email addresses**, so turn that off only when the last
+one is replaced. It also counts every Google sign-in as proof, and cuts names of SCIM groups at 80 characters.
+
 ## Calls since 0.3.0
 
 LiveKit's own relay is on in the new Compose file, so that browsers in a call no longer ask public

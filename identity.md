@@ -104,24 +104,41 @@ hand**. After **Read metadata** the fields are filled in, and nothing is saved u
 provider on your own network has to be among the **Internal hosts integrations may call** first,
 under **Administration → General**.
 
-| Field                                    | Default                                      | Meaning                                                          |
-| ---------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------- |
-| Identity provider sign-in URL            | (required)                                   | Where Relay sends people to sign in (the SSO URL).               |
-| Identity provider signing certificate    | (required)                                   | One or more, below each other; assertions must be signed by one. |
-| Identity provider entity ID              | (optional)                                   | Checked against the assertion's issuer when given.               |
-| Relay entity ID                          | `relay`                                      | The audience your identity provider must use.                    |
-| Unique ID attribute                      | (the NameID)                                 | Which attribute identifies the person; empty uses NameID.        |
-| Username, email, name, groups attributes | `username`, `email`, `displayName`, `groups` | The attributes Relay reads.                                      |
+**Ready settings** fill in the names under which these providers send who somebody is. They follow what
+the makers document. **Try it** shows what your provider really sends, before anybody uses it.
 
-Every assertion must be signed and answer a request Relay made; one used before is refused. Three
-things to set at the provider:
+- **Microsoft Entra ID**: nothing to add for names and email addresses. Add the group claim, with
+  **Groups assigned to the application**.
+- **Okta** and **Google Workspace**: send the attributes `email`, `firstName`, `lastName` and `groups`.
+  Relay recognises people by their name or email address there. Where those can change, choose an
+  attribute that stays the same as **Unique ID attribute**, or somebody gets a second account.
+- **Keycloak**: add the mappers for email, given name and surname, and a group list with `groups` as
+  **Group attribute name** and **Full group path** off. Turn **Client signature required** off, or
+  turn **Sign our requests** on in Relay. Keycloak sends an email address whether or not somebody
+  checked it, so turn **This provider vouches for email addresses** on only when **Verify email** is on
+  there.
+- **AD FS**: add claim rules for Name ID, UPN, email address, given name, surname and groups.
 
-- **Microsoft Entra ID:** use the URL of Relay's metadata as **Relay entity ID**, and the same
-  under Identifier in Entra. A name that is not a URL, such as `relay`, comes back changed.
-- **Keycloak:** turn on **Sign assertions** for the client. It signs only the whole answer by default.
-- **Groups:** Entra leaves the groups out when somebody has more than 150 (200 with OpenID Connect).
-  Relay then takes them for somebody without groups. Let Entra send only the groups assigned to the
-  application.
+| Field                                    | Default                                      | Meaning                                                       |
+| ---------------------------------------- | -------------------------------------------- | ------------------------------------------------------------- |
+| Identity provider sign-in URL            | (required)                                   | Where Relay sends people to sign in (the SSO URL).            |
+| Identity provider signing certificate    | (required)                                   | One or more, below each other; answers must be signed by one. |
+| Identity provider entity ID              | (optional)                                   | Checked against the assertion's issuer when given.            |
+| Relay entity ID                          | the URL of its metadata                      | The audience your identity provider must use.                 |
+| Unique ID attribute                      | (the NameID)                                 | Which attribute identifies the person; empty uses NameID.     |
+| Username, email, name, groups attributes | `username`, `email`, `displayName`, `groups` | The attributes Relay reads.                                   |
+
+The provider has to sign the assertion or the whole answer; Relay reads only what is signed. An answer
+counts once, and only in the browser that asked for it. Whoever starts at the app page of the provider
+is sent through an ordinary sign-in there. Providers from before 0.3.1 keep the entity ID they have.
+
+- **Too many groups:** Entra leaves the groups out when somebody has more than 150 (200 with OpenID
+  Connect). Relay then leaves their groups, roles, rooms and profile fields as they are, and says so at
+  the provider. Let Entra send only the groups assigned to the application.
+- **A NameID that changes at every sign-in** (transient) opens no new account. Let the provider send a
+  lasting one, or fill in a **Unique ID attribute**.
+- **This provider vouches for email addresses**, on by default, decides whether an email address from
+  there opens the account that has it ([How people are matched](#how-people-are-matched-to-accounts)).
 
 Once saved, the provider's metadata URL is shown under it in **Administration → Single sign-on**;
 give that URL, or the file it serves, to your identity provider.
@@ -204,7 +221,8 @@ At each sign-in through a provider:
 
 1. Someone who signed in through this provider before gets the same account.
 2. Otherwise, an existing account with the same email address is linked, when the provider vouches
-   for the email address: always for SAML and LDAP, never for OAuth 2.0. For OIDC the
+   for the email address: always for LDAP, never for OAuth 2.0, and for SAML unless you turned that
+   off. For OIDC the
    `email_verified` claim has to be true, or **This provider vouches for email addresses** on when
    there is no such claim; for CAS that switch has to be on. An owner is never linked this way.
 3. Otherwise a new account is made, with the role `member`, when **Create an account at the first
@@ -327,7 +345,8 @@ get an email that says how they sign in now.
 With a passkey, people sign in with their fingerprint, face or PIN, or with a security key. They add
 and remove passkeys themselves under **Settings → Security** ([Passkeys](user-guide.md#passkeys)). A
 passkey that checks the person counts as both steps; one that only asks for a touch counts as the
-second step.
+second step. Some passkeys start to check only later: people can then raise theirs themselves
+([Passkeys](user-guide.md#passkeys)), which is `auth.passkey_raised` in the audit log.
 
 - **What it needs.** `PUBLIC_URL` with `https://` and a name; an IP address has no passkeys. They
   belong to that name: after changing it, everybody makes new ones, so see to it first that people
@@ -359,8 +378,10 @@ again. They are then not asked again for the **Minutes until asked who you are a
 asks; changes to somebody's own account then ask after 15 minutes. Personal access tokens are never
 asked. The audit log has `auth.confirmed` and `auth.confirm_failed`, with the way that was used.
 
-Relay tells the provider to ask for the sign-in anew, and Google to say when it did. If a provider says that this
-was longer ago than five minutes, it does not count. A provider that ignores the request and says
+Relay tells the provider to ask for the sign-in anew. If a provider says that this was longer ago than
+five minutes, it does not count. From Google, Relay wants to hear that it asked in the last five minutes, also at an
+ordinary sign-in. Otherwise people confirm with their password, a passkey, their authenticator app or a code by email,
+so set up a mail server when people have only Google. When no code can be sent, they sign out and in again. A provider that ignores the request and says
 nothing is believed, and so is a plain OAuth 2.0 provider such as GitHub. Where that is not enough,
 [require two-factor authentication](#two-factor-sign-in-and-sessions) for the roles that manage
 Relay.
@@ -391,6 +412,9 @@ accounts and groups through SCIM 2.0:
 - A user created for an email address that already has an account takes that account over, except an
   owner's ([Accounts nobody confirmed](#accounts-nobody-confirmed)).
 - An owner cannot be deactivated through SCIM, nor given another email address.
+- Names of groups have at most 256 characters; a longer one is refused with `400 invalidValue`. Before
+  0.3.1 they were cut at 80. Such a group gets its full name when the provider sends it again.
+- `excludedAttributes=members` leaves the members out of the answer.
 - Filters (`eq`, `ne`, `co`, `sw`, `ew`, `gt`, `ge`, `lt`, `le`, `pr`, `and`, `or`, `not`),
   paging (`startIndex`, `count` up to 200) and PATCH (`add`, `replace`, `remove`) work as the
   standard says. Bulk requests, sorting and ETags are not supported, as `/ServiceProviderConfig`
@@ -410,3 +434,5 @@ A room or team can **follow directory groups**: its owner picks them under **Roo
 Groups**. Everyone in those groups is then a member, and everyone else
 is removed, except the room's owners. Members of such a room are changed only through the
 groups; adding or removing people by hand is refused with an explanation.
+In a private room only an owner chooses the groups. When somebody else makes a channel private, it
+lets its groups go.
