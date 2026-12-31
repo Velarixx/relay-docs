@@ -59,12 +59,27 @@ member list asks for the status of the people shown only.
 Calls use LiveKit, which is sized separately (see LiveKit's own guidance, and
 [Calls and meetings](calls.md#call-quality-firewalls-and-turn) for the network). Phone calls take one UDP port each; see [Telephony](telephony.md#sizing).
 
+Measured with 100 people in calls at the same time, 70 with a camera and 30 with sound only, on the
+machine described under [Measurements](#measurements). The callers were simulated, on the same
+machine, so this says nothing about your internet connection. The figures are for the call server alone.
+
+| The 70 with a camera    | Processor | Memory | Sends      | Receives   |
+| ----------------------- | --------- | ------ | ---------- | ---------- |
+| 35 calls of two people  | 1.3 cores | 0.6 GB | 110 Mbit/s | 143 Mbit/s |
+| 14 calls of five people | 1.7 cores | 0.7 GB | 240 Mbit/s | 78 Mbit/s  |
+| One meeting of 70       | 3.0 cores | 1.4 GB | 435 Mbit/s | 25 Mbit/s  |
+
+In the meeting of 70 everybody received up to 25 cameras at once. The connection is usually the
+first limit, not the processor: for calls like these plan on a server with 1 Gbit/s, and on twice the
+cores when they are shared ones. Sharing screens and recording come on top.
+
 ## Measurements
 
 These figures come from one machine and synthetic traffic: an AMD Ryzen 7 9800X3D (8 cores),
 Docker Desktop with a 2 GB memory limit, Relay, Postgres 18, Valkey 8 and the k6 load
 generator all as containers. Each person holds a live connection in a room of 20, and every
-message is delivered live to the other 19. Real use has more reads, searches and file uploads,
+message is delivered live to the other 19. The rows below were measured before the load generator also
+fetched room lists and marked messages as read. Real use has more reads, searches and file uploads,
 so keep headroom and watch the dashboards in `deploy/grafana`.
 
 | People | Relay instances | Messages a second | Failed | Send time (median / 99th percentile) | Peak use                                                       |

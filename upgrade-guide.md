@@ -7,7 +7,8 @@ replace the image and restart.
 
 ## Before you upgrade
 
-1. Read the [release notes](release-notes.md) for anything marked **Action needed**.
+1. Read the **Upgrade notes** of the new version in the [release notes](release-notes.md), and of any version in
+   between. What takes more than a line is below.
 2. Take a backup: `docker compose run --rm backup` (see [Backups](operate.md#backups); on Kubernetes, [High availability](high-availability.md#backups-on-kubernetes)).
    Keep it until you are sure the new version is working.
 3. Note your current image tag, so you can go back to it.
@@ -53,9 +54,11 @@ can add it again under another name. This happens with `/call` since 0.3.0.
 In those seconds a request can fail, and now and then a message is refused. Whoever sent it sees that, and can send it
 again.
 
-**Before the upgrade, with a proxy of your own** in front of Relay: see that it passes on the host name that people
-use. In nginx that is `proxy_set_header Host $http_host;`. Without it, people who do not use the URL in `PUBLIC_URL`
-get no live connection, and new messages do not appear by themselves. The Caddy of the Compose file does this already.
+**Before the upgrade, with a proxy of your own** in front of Relay: see that it passes on the host name that people use.
+In nginx that is `proxy_set_header Host $http_host;`. `X-Forwarded-Host` works too, when the IP address of the proxy is
+in `TRUST_PROXY`. Without the host name, people who do not use the URL in `PUBLIC_URL` get no live connection, and new messages do
+not appear by themselves. The log then says "a live connection from another site was refused". The Caddy of the Compose
+file does this already.
 
 **After the upgrade**, first [check for strangers](#check-for-strangers-after-the-upgrade). Then:
 
@@ -79,17 +82,27 @@ get no live connection, and new messages do not appear by themselves. The Caddy 
   ([Accounts nobody confirmed](identity.md#accounts-nobody-confirmed)).
 - **Active Directory and other directories with IDs in bytes:** the first sync writes these IDs in another form. That
   sync can run twice or stop halfway; the next one finishes it.
-- **Bots and scripts** that write to people by id need the permission **Find users and browse channels**, or a room they
-  share with them.
+- **Bots and scripts** that write to people by id, or add them to rooms, need the permission **Find users and browse
+  channels**, or a room they share with them. Otherwise Relay answers `user_not_found`.
+- **Roles of your own that manage users or roles** can no longer give rights that they do not have, nor change people
+  with more rights. An owner can. This also holds for invitations, imports, SCIM and the groups of a sign-in provider.
+  In earlier versions they could take over the account of an owner, so see under **Administration → Users** whether the
+  owners are who you expect.
+- **A group of a provider that gave the guest or bot role** gives it to nobody any more. People who got the guest role
+  that way keep it until you take it away.
+- **Open guest invitations** keep their rooms, except direct messages, customer conversations and, since 0.3.1,
+  [some private rooms](#private-rooms-since-031). Look through them.
+- **A role that is the only one somebody has** cannot be deleted. Give those people another role first.
+- **Who is online** is shown to guests, and to others who may not find users, only of people they share a room with.
 
-Mail for a new password goes out a moment after the request, and is tried again when the mail server is away. Monitoring
-that signs in through a directory gets 503 (`directory_away`) when that directory is away, and no longer 401.
+Mail for a new password goes out a moment after the request, and is tried again when the mail server is away.
 
 ### Check for strangers after the upgrade
 
-This is for who comes from version 0.2.0. There a stranger could sign in to an account that has no password in Relay.
-The new version refuses that, but does not end sessions and access tokens from before. Check this once every server runs
-it:
+This is for who comes from version 0.2.0. There a stranger could sign in to an account that has no password in Relay: a
+bot, or somebody who came through a provider, a directory, SCIM or an import. Accounts with a password were safe, and
+two-factor sign-in was still asked. The new version refuses that, but does not end sessions and access tokens from
+before. Check this once every server runs it:
 
 1. Under **Administration → Audit log**, search for `auth.login` and choose **Export CSV**. The file holds the latest
    10,000 entries; choose dates to get older ones.
@@ -107,7 +120,7 @@ it:
 
 With more than one server, old and new ones answer side by side for a while. An old server does not know what is new.
 Until the last one is replaced, strangers can still get into accounts without a password through it, so do not leave it
-running. And until then:
+running, and keep Relay off the internet until then where you can. Also:
 
 - **Do not use what is new:** passkeys, going on without a password, access policies that ask for more than the
   attributes they had, file rules, locked profile fields, password rules and locks, CAS, and the new settings of SAML and other
@@ -136,12 +149,27 @@ extensions and shared rooms.
 
 Before you upgrade, look for:
 
-- **Private rooms without an owner**, under **Administration → Rooms**. Give them one.
+- **Private rooms without an owner**, under **Administration → Rooms**. Give them one. A room whose only owner is
+  switched off counts as one without an owner.
+- **Private rooms that were a channel once.** Look at who is owner or moderator there, because they let people in.
+- **Private rooms that a whole team joins, or that follow a directory group.** The group goes on bringing people in
+  until an owner lets it go. With a team, only people whom an owner or moderator of that team brings in still come
+  along.
+- **A private room that new accounts start in.** It takes in nobody any more.
 - **Access policies that add people to private rooms.** They stay on and still keep people out, but add nobody there.
-- **Scripts with a token of the bot of a webhook, an AI agent or an extension.** Make a bot for them.
+- **Scripts with a token of the bot of a webhook, an AI agent or an extension.** Make a bot for them under
+  **Administration → Integrations**.
 
 Afterwards:
 
+- **Links and guest invitations** made by somebody who may not add people to that room have ended. Ask an owner for a
+  new one.
+- **Outgoing webhooks** send nothing when whoever made them has left the room or is switched off. The audit log then
+  says `webhook.outgoing_held`. An owner or moderator of the room makes a new one.
+- **Workflows:** a room that follows a workflow in a private room hears from it only while somebody who had it follow is
+  in that room. A task no longer runs `/invite` or a command of an extension in a private room; somebody types it.
+- **Nobody becomes owner by their own change**, such as closing a team or switching off an account. Another moderator
+  does, or the room waits for an owner under **Administration → Rooms**.
 - **Offers of a private room to a connected workspace** that were not accepted yet are refused. An administrator who is
   owner or moderator of the room shares it again.
 - **While an old server runs beside the new one,** it lets people into private rooms and accepts old tokens as before.
@@ -149,8 +177,12 @@ Afterwards:
 
 ## Signing in since 0.3.1
 
-Providers keep their settings, also the entity ID `relay`. Look at two things:
+Providers keep their settings, also the entity ID `relay`. Look at four things:
 
+- **People who have only Google:** most of them get a code by email before their first important change, because Google
+  often lets people in without asking. Set up a mail server, or let owners add a passkey or an authenticator app.
+- **SAML with a NameID that changes at every sign-in** (transient) opens no new accounts any more. Let the provider send
+  a lasting one. Who is connected already gets in when the provider sends their email address.
 - **Prepared moves by username**, with a provider that sends an email address as username: somebody moves only when it is
   the email address of their account. Move the others by email address, or let them connect the provider themselves.
 - **Google with email domains:** write the issuer as `https://accounts.google.com`, without a slash at the end, and put
@@ -173,20 +205,97 @@ STUN servers for their IP address. When you run LiveKit with `--profile calls`:
 A LiveKit of your own keeps its own configuration; switch the relay on there as well
 ([Call quality, firewalls and TURN](calls.md#call-quality-firewalls-and-turn)).
 
+With two or more replicas on Kubernetes, upgrade at a moment without calls ([Kubernetes](#kubernetes-helm)).
+
+Users can now invite anybody to a meeting by email, also outside your organisation. Where that does not fit, take
+**Invite others to meetings by email** from a role under **Roles**, or turn guest links off for everyone.
+
+## Installation and licence since 0.3.0
+
+- **Docker Compose:** take the new `docker-compose.yml` and `.env.example` from the deploy files. Your `.env` keeps
+  working as it is.
+- **Own brand and telephony:** a licence from before this version does not name them. Ask for it to be issued again.
+- **The URL of your mail server** takes only options about the connection behind the `?`, such as `requireTLS` and
+  `tls.rejectUnauthorized`. Relay leaves out the rest.
+- **When a licence lapses**, WhatsApp, SMS and Telegram channels, the audit stream, scheduled compliance exports and
+  connected workspaces wait until there is a valid one again. Nothing is lost.
+
 ## Customer conversations since 0.3.0
 
 Nothing has to be done for the chat, the support mailbox and the channels you have: they go on, and your support mailbox
 is now an inbox under **Customer conversations → Set-up → Channels**. After the upgrade, look at these:
 
 1. **Check now** on that inbox, to see that it still reads your mail.
-2. The roles of your own, when agents have one: some new rights went only to the roles that Relay brings.
+2. The roles of your own, when agents have one. **Start customer conversations**, **Make and send campaigns**, **Delete
+   closed customer conversations** and **Supervise customer service of their own units** went only to the roles that
+   Relay brings: tick them where somebody should have them. Your roles that answer customers can now also ask a
+   colleague along, block a contact and send a transcript: take that away where it does not fit.
 3. **Calls to customers**, under **Administration → Conversation settings**: it is on. Turn it off when agents should not
    call visitors.
 4. **Customers can delete their data**, under **Set-up → Customers and their data**: it is on as well.
-5. What your privacy statement says about pages visited and figures about agents.
+5. What your privacy statement says. Agents now see which pages of your website a customer goes to during a chat, and
+   reports keep figures about agents until you choose after how many months they are deleted
+   ([What is kept of agents](livechat-reports.md#what-is-kept-of-agents)).
+6. `RATE_LIMIT_CHATS_PER_IP`, when many people chat from one office: no more than 20 chats can begin from one IP address
+   in an hour.
 
 A lot of chats and contacts makes the migration take longer, because their figures are counted once from what is there.
-Everything that is new and what changed is in the [release notes](release-notes.md#customer-conversations).
+
+These work differently from before:
+
+- **Answers by email and on messaging channels go out in the background.** One that does not arrive says so in the
+  conversation, with **Send again**.
+- **A new channel cannot call a server inside your own network** until its host name is among the **Internal hosts
+  integrations may call**. The channels you have keep working.
+- **Customers see the cards of your bots and extensions**, also in chats that were open already. Look at what your bots
+  post there.
+- **Only a person's answer counts as the first answer.** What a bot said counted before; the figures you have were
+  counted again. A target can count business hours only; your minutes to a first answer were kept as they were.
+- **The PDF of a conversation holds what the customer read**, without the internal notes. For those, open **Print**,
+  tick **Include internal notes** and choose **Download PDF** there.
+- **Threads stay between colleagues.** They were also sent to customers who wrote by email, WhatsApp, SMS or Telegram. A
+  transcript for agents has them; the customer never gets them.
+- **The URL of a page is kept without what follows a `?` or `#`**, also in the conversations you have.
+- **An email conversation begins with its subject.**
+- **The mailbox for answers to notifications** can no longer be one that an inbox of customer service reads, nor the
+  other way round.
+
+## Your own scripts since 0.3.0
+
+Signing in and access:
+
+- For `confirm_required`, see [Signing in and access](#signing-in-and-access-since-030).
+- `permissions` in `GET /api/v1/me` and `GET /api/v1/admin/roles` leaves out the permissions that are new; they are in
+  `newPermissions` beside it. Send both when you change a role.
+- Changing a room's level or team can be refused with `people_would_leave`, and a profile field with `field_has_values`,
+  `people_would_lose_access` or `choice_in_use`, until you say that you know ([Errors](api-guide.md#errors)).
+- Signing in through a directory that cannot be reached answers 503 with `directory_away`, where it was 401. Monitoring
+  can notice that.
+- A provider that an access policy names cannot be deleted: `provider_in_policy`.
+- A program that is sent as a picture is refused with 400 and `file_type`.
+- A file that is too large is refused with 413 and `file_too_large`. The logo of the widget, the import of contacts and
+  your own sounds answer 400. Some uploads gave `fst_req_file_too_large` before.
+
+Customer conversations:
+
+- The texts of the chat on your website and the minutes to a first answer moved out of `PATCH /api/v1/admin/settings`.
+  The keys `livechat.title`, `livechat.titleNl`, `livechat.intro`, `livechat.introNl` and the four `livechat.sla…` are
+  refused there now: use `livechat.texts`, which has every language, and `PUT /api/v1/livechat/priorities`. What you had
+  set is kept.
+- The three `livechat.email…` settings and the request that checked the support mailbox are gone. Inboxes are channels:
+  `/api/v1/livechat/channels`.
+- `GET /api/v1/livechat/tags` answers with `{ name, departmentIds }` for each tag, `GET /api/v1/livechat/canned` with
+  `responses` and `values`, `GET /api/v1/livechat/priorities` with targets, counts and `warnPercent`, and
+  `GET /api/v1/livechat/monitor` with a board.
+- New are `PUT /api/v1/livechat/priorities/levels`, which needs the `rev` you read, and `GET /api/v1/livechat/waiting`.
+- `GET /api/v1/livechat/conversations/{roomId}/transcript` includes what was said in threads.
+- `GET /api/v1/livechat/conversations/{roomId}/transcript.pdf` leaves out the internal notes unless you add
+  `notes=true`.
+- Closing can be refused with `tags_required` or `summary_required`.
+- Outgoing webhooks also hear `livechat.requeued`, `livechat.transferred`, `livechat.held`, `livechat.resumed` and
+  `livechat.target_missed`. Each event also has your own fields, the priority, how the customer was verified, and the
+  outcome ([Customer conversation events](api-guide.md#customer-conversation-events)).
+- In extensions, an error about what you passed on begins with `invalid_input: `.
 
 ## If something goes wrong
 
@@ -201,7 +310,6 @@ Everything that is new and what changed is in the [release notes](release-notes.
 
 ## Versions
 
-Relay follows semantic versioning. Patch and minor releases upgrade in place. A major release
-may need an action described in its release notes. You never have to step through the
-versions in between: you can always go straight from any older version to the newest. See
-[Support](support.md#versions) for which versions receive fixes.
+Relay follows semantic versioning. Patch and minor releases upgrade in place. What you have to do is under **Upgrade
+notes** in the release notes. You never have to step through the versions in between: you can always go straight from
+any older version to the newest. See [Support](support.md#versions) for which versions receive fixes.

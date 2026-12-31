@@ -31,8 +31,7 @@ release and are named in the [release notes](release-notes.md).
 Relay uses semantic versioning: `major.minor.patch`.
 
 - **Patch** releases fix problems; **minor** releases add features. Both upgrade in place.
-- A **major** release may need an action, described under **Action needed** in its release
-  notes.
+- What you have to do for a release is under **Upgrade notes** in its [release notes](release-notes.md).
 - You can always upgrade straight from any older version to the newest; you never have to step
   through the versions in between.
 - Fixes, including security fixes, go into the newest release only. Stay on the newest version

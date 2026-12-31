@@ -7,11 +7,9 @@ people, rooms or messages. **Enterprise** adds the features below, switched on b
 ([Licensing](licensing.md)); prices are on [relay.velarix.nl](https://relay.velarix.nl/#pricing).
 Both are covered by the [Relay Licence Agreement](licence-agreement.md).
 
-The site's comparison is made from the same list as this table.
-
 <!-- editions-table -->
 
-|                                                                                                  | Community | Enterprise |
+| Capability                                                                                       | Community | Enterprise |
 | ------------------------------------------------------------------------------------------------ | --------- | ---------- |
 | Channels, private rooms, direct messages, threads, files and search                              | yes       | yes        |
 | Voice and video calls with screen sharing                                                        | yes       | yes        |
