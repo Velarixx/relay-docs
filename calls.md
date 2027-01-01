@@ -145,7 +145,8 @@ under a name of its own, which Caddy gives a certificate, and send sound and pic
 ports directly.
 
 1. Point a second DNS name at the machine, for example `rtc.example.com`.
-2. Open port 7881 (TCP) and ports 7882 and 3478 (UDP) in the machine's firewall.
+2. Open port 7881 (TCP) and ports 7882 and 3478 (UDP) in the machine's firewall. Behind a router,
+   [send them on](#behind-a-router) to the machine as well.
 3. In `.env`:
 
    ```sh
@@ -165,6 +166,54 @@ and check **Administration → Calls** (see below). `LIVEKIT_TCP_PORT`, `LIVEKIT
 Finding that IP address takes one question to a public STUN server each time LiveKit starts, and
 LiveKit does not start without an answer. Set the IP address yourself and nothing is asked: see
 [Without internet](#without-internet), which works on a machine with internet too.
+
+### Behind a router
+
+A machine at home or in an office usually shares one public IP address with everything else on its
+network, and the router has to send calls on to it:
+
+1. Let the router always give the machine the same IP address, often called a DHCP reservation.
+2. Under **Port forwarding** or **NAT**, send 7881 (TCP), 7882 (UDP) and 3478 (UDP) on to that
+   IP address, each to the same port. They come beside 80 and 443 (TCP), which Relay and LiveKit's
+   signalling need, unless those go [through a tunnel](#behind-a-tunnel).
+3. Turn Wi-Fi off on a phone and [test the connection](#test-a-connection) over mobile data. Test it
+   once inside your own network too.
+
+Good to know:
+
+- **The router's own IP address can be a shared one.** When its status page shows another IP address
+  than a "what is my IP" website does, there is something in between. That can be a second
+  router, which then has to send the ports on to yours. It can also be your provider, which
+  shares one public IP address between customers (CGNAT). Sending ports on is not enough then: ask for
+  a public IP address of your own, or run LiveKit on a machine that has one.
+- **LiveKit logs `could not validate external IP`** when it cannot reach itself at the public IP address.
+  Either port 7882 (UDP) is not sent on yet, or your router does not let your own network
+  reach its public IP address. LiveKit announces that IP address all the same, so with the ports open
+  calls from outside can work.
+- **People on the same network as the machine** go to the public IP address too, out to the router and
+  back in. Not every router can do that, and some lose part of the sound and picture on the way.
+  LiveKit's relay on port 3478 takes the same way, so it does not help there. Behind a router that
+  cannot do it, the relay does not work for people outside either.
+- **When your public IP address changes**, LiveKit keeps announcing the old one, because it looks it
+  up only when it starts. Run `docker compose --profile calls restart livekit`. If you set
+  `LIVEKIT_NODE_IP`, change it in `.env` and run `docker compose --profile calls up -d` instead. DNS
+  names that point at the old IP address have to change as well.
+- Everyone in a call can find out the public IP address of your network.
+
+### Behind a tunnel
+
+A tunnel that carries websites, such as Cloudflare Tunnel, can carry LiveKit's signalling, which
+starts a call, but not the sound and picture.
+
+1. Give the tunnel a second name for LiveKit, for example `rtc.example.com`, and send it to port 7880
+   of LiveKit. It has to pass WebSocket connections on. The Compose file does not open that port on the
+   machine: a tunnel that runs as a container in the same Docker network reaches it at
+   `http://livekit:7880`.
+2. Set `LIVEKIT_URL` to that name, such as `wss://rtc.example.com`, and leave `LIVEKIT_DOMAIN` empty.
+   The other settings stay as above.
+3. Ports 7881, 7882 and 3478 still have to be open to the internet where LiveKit runs, also when the
+   tunnel was there to avoid that. If you cannot open them, run LiveKit on a machine with a
+   public IP address.
 
 ## Without internet
 
@@ -320,4 +369,5 @@ you about whatever does not work. Nobody is called, and the test does not count 
 **Download log** gives them a text file to send to you. It has no passwords or tokens in it, and the
 last part of their own IP address is masked.
 
-LiveKit is sized separately from Relay; see LiveKit's own guidance.
+LiveKit is sized separately from Relay: see [Voice and video](sizing.md#voice-and-video) for how much
+processor, memory and bandwidth calls took in a measurement.

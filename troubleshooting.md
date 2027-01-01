@@ -74,6 +74,18 @@ Look at **Administration → Calls**: failed joins mean browsers could not reach
 
 - Ports 7881/tcp and 7882/udp must be open from where people are, and LiveKit must announce an
   IP address they can reach ([Calls and meetings](calls.md#call-quality-firewalls-and-turn)).
+- It works inside your network and not from outside: the router has to send the ports on to the machine
+  ([Behind a router](calls.md#behind-a-router)). A tunnel does not carry sound and picture
+  ([Behind a tunnel](calls.md#behind-a-tunnel)).
+- It works from outside and not inside your network: your router may not let people there reach its
+  public IP address ([Behind a router](calls.md#behind-a-router)).
+- It worked until your public IP address changed: run `docker compose --profile calls restart livekit`,
+  or change `LIVEKIT_NODE_IP` first if you set it.
+- The ports are open and still nothing arrives: the machine's own firewall can block them without a
+  message. On a Mac or Windows PC, allow the program that runs your containers.
+- Calls connect but falter, and **Settings → Devices → Test your connection** says that **Direct over
+  UDP** does not work: check that port 7882 is open for UDP and not only for TCP, and that your
+  container software passes UDP on.
 - LiveKit keeps restarting and its log says `could not resolve external IP`: this machine cannot
   reach the internet, so set `LIVEKIT_NODE_IP` ([Without internet](calls.md#without-internet)).
 - On strict office networks, switch on LiveKit's TURN server on port 443.
