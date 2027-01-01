@@ -70,7 +70,7 @@ storage. A minimal `my-values.yaml`:
 
 ```yaml
 image:
-  tag: '0.3.1'
+  tag: '0.3.2'
 publicUrl: https://chat.example.com
 replicaCount: 2
 existingSecret: relay-secrets # SECRET_KEY, DATABASE_URL, VALKEY_URL, SMTP_URL, S3_ACCESS_KEY, S3_SECRET_KEY

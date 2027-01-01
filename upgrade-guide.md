@@ -192,6 +192,22 @@ While an old server runs beside the new one, wait with adding SAML providers fro
 provider there. An old server drops **This provider vouches for email addresses**, so turn that off only when the last
 one is replaced. It also counts every Google sign-in as proof, and cuts names of SCIM groups at 80 characters.
 
+## Limits since 0.3.2
+
+- **Requests without an account** may hold 128 KB. A larger one is refused with 413. With an account, a token or the URL
+  of a webhook the limit stays 1 MB. Uploading files works as before.
+- **Limits for one IP address** count everybody in an IPv6 network of 64 bits together, as they do for an office that
+  goes online with one IP address.
+- **SAML answers** with more than 5,000 tags or attributes are refused. One with 1,200 groups stays under that.
+- **Mail to customer service:** of a very long text the first 500,000 characters become the message. The whole text comes
+  along as `message.txt`.
+- **Photos above 52 million pixels** keep their size, get no small version and are not turned upright. Those of most
+  phones stay under it.
+- **The announcement of the workspace** is no longer in what the API tells without an account.
+
+**With a cache or CDN in front of Relay,** such as Cloudflare, empty it for Relay once every server runs the new version.
+It can hold exports from before.
+
 ## Calls since 0.3.0
 
 LiveKit's own relay is on in the new Compose file, so that browsers in a call no longer ask public

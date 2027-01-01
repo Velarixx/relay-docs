@@ -5,6 +5,31 @@
 What is new in each version of Relay, newest first. Before you [upgrade](upgrade-guide.md), read the **Upgrade notes**
 of the new version and of every version in between.
 
+## 0.3.2
+
+1 January 2027
+
+**Security update: upgrade soon, above all when Relay can be reached from the internet.** It closes the faults below
+and brings nothing else.
+
+**Security**
+
+- A cache or CDN in front of Relay no longer keeps exports of contacts, conversations and reports. It could give them
+  to people who are not signed in.
+- People without an account can no longer stop Relay with large requests, or with live connections that use up its
+  memory.
+- Messages, mails, pictures and SAML answers that are made to be slow no longer keep Relay busy.
+- Limits on tries, such as at signing in, also hold for people who change their IPv6 address each time.
+- The announcement of the workspace can only be read after signing in.
+
+**Upgrade notes**
+
+- Empty the cache of a CDN such as Cloudflare for the address of Relay after you upgrade.
+- Scripts that send more than 128 KB without an account are refused.
+- Photos above 52 million pixels keep their size and get no small version.
+
+More about [these limits](upgrade-guide.md#limits-since-032) in the upgrade guide.
+
 ## 0.3.1
 
 28 December 2026
