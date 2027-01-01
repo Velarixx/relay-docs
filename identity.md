@@ -255,6 +255,12 @@ An account that an administrator made, or somebody who followed a link that Rela
 confirmed and keeps everything. So does an account from before version 0.3.0, except of somebody who
 signed up without an invitation and never followed a link.
 
+- **An invitation:** the link in the mail confirms the email address. The one that Relay shows to whoever
+  invites opens the same invitation and does not.
+- **Forgot password?** confirms it, unless the account has a passkey, an authenticator app or a
+  connection with a provider that does not vouch for email addresses. Remove those first, and add
+  them again afterwards.
+
 ## Roles from groups
 
 **Group to role mapping** has one `group = role` pair per line, for example
@@ -313,7 +319,8 @@ Before it changes, Relay sees to it that you do not shut yourselves out:
 1. Sign out, and sign in with the provider or passkey that stays. Whoever came in with a password
    cannot turn passwords off.
 2. Choose the **Emergency account** and type its password once. That owner needs a
-   confirmed email address; **Forgot password?** on the sign-in page confirms it.
+   confirmed email address; **Forgot password?** on the sign-in page
+   [confirms it](#accounts-nobody-confirmed).
 3. Look at the people who have nothing but a password. **Show them** opens the list, where you can
    move them first.
 

@@ -100,8 +100,9 @@ changes that.
 - **Integrations:** a webhook, an AI agent, an extension or a connected workspace comes into a private room by an owner or
   moderator of it. The lists of rooms leave out private rooms that you do not run. An outgoing webhook stops when
   whoever made it leaves the room or is switched off.
-- **A new token for a bot** takes the bot out of private rooms you are not in, and gives it no higher role than yours in
-  the others. Its people can add it again. Bots of webhooks, AI agents and extensions have no token of their own.
+- **A new token for a bot** takes the bot out of every room that you cannot read, and gives it no higher role than yours in
+  the private ones you can. Its people can add it again. Its direct messages and customer conversations stay. Bots of
+  webhooks, AI agents and extensions have no token of their own.
 
 Private means closed to colleagues, not encrypted. These ways to what is said there remain, so give the roles behind them
 to few people:

@@ -198,6 +198,10 @@ Good to know:
   up only when it starts. Run `docker compose --profile calls restart livekit`. If you set
   `LIVEKIT_NODE_IP`, change it in `.env` and run `docker compose --profile calls up -d` instead. DNS
   names that point at the old IP address have to change as well.
+- **A VPN on the router or on the machine** can send LiveKit's traffic out through the VPN's
+  IP address. Calls with people outside then fail, while chat [through a tunnel](#behind-a-tunnel)
+  goes on working. Leave the machine out of the VPN, and restart LiveKit as above: it may have looked up
+  the VPN's IP address.
 - Everyone in a call can find out the public IP address of your network.
 
 ### Behind a tunnel

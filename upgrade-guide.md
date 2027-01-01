@@ -192,6 +192,35 @@ While an old server runs beside the new one, wait with adding SAML providers fro
 provider there. An old server drops **This provider vouches for email addresses**, so turn that off only when the last
 one is replaced. It also counts every Google sign-in as proof, and cuts names of SCIM groups at 80 characters.
 
+## Accounts and bots since 0.3.3
+
+- **Invitations by email** now have two links, one in the mail and one on the screen. Both open the same invitation, which
+  works once. Only the one in the mail confirms the email address. People who come in by the other one confirm it first
+  where you ask that of everybody, and a provider or your directory can later make the account somebody else's
+  ([Accounts nobody confirmed](identity.md#accounts-nobody-confirmed)).
+- **Forgot password?** confirms an email address only when the account has no passkey, no authenticator app and no connection
+  with a provider that does not vouch for email addresses. Who has one of those removes it first, and adds it again
+  afterwards.
+- **Notifications in the browser** stop when somebody whose email address was not confirmed chooses a new password by mail.
+  **Settings → Notifications** still says **On**. To get them again, take the permission for notifications back in the
+  settings of the browser, load Relay again and choose **Turn on**.
+- **Bots:** a new token takes the bot out of every room that whoever makes the token cannot read, and gives it no higher
+  role than theirs in private rooms, closed teams and rooms with an access policy. **Direct messages and customer
+  conversations stay**, so whoever makes the token can read those of the bot. To put the bot back, add it to the closed
+  team first, or to the room itself. Where an access policy applies, put the bot under **Always let in** before you add
+  it, or nothing happens. Tokens from before keep working.
+- **Plain OAuth 2.0:** Relay no longer follows the token and user info URLs to another server, port or protocol. Type the
+  final ones, and choose **Try it** after the upgrade.
+- **Fetching from other servers** takes at most 10 seconds for the page of a link preview and 10 more for its picture, 15
+  for a picture in a message, 4 minutes for a file of a messaging service, 15 minutes for one of a connected workspace,
+  and 30 seconds for most other things.
+
+Look once through your accounts: whoever was invited by email before this version counts as confirmed, also when the link
+was passed on by hand. Switch off accounts that nobody knows.
+
+While an old server runs beside the new one, send invitations by mail. The old one refuses the link that the new one shows
+on the screen.
+
 ## Limits since 0.3.2
 
 - **Requests without an account** may hold 128 KB. A larger one is refused with 413. With an account, a token or the URL

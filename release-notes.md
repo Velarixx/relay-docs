@@ -5,6 +5,42 @@
 What is new in each version of Relay, newest first. Before you [upgrade](upgrade-guide.md), read the **Upgrade notes**
 of the new version and of every version in between.
 
+## 0.3.3
+
+1 January 2027
+
+**Security update: upgrade soon.** It closes the faults below, which are in earlier versions too, and brings nothing
+new.
+
+**Security**
+
+- The link that Relay shows when you invite an email address no longer proves whose address it is. Only the link in the
+  mail does.
+- A new password by mail no longer confirms an email address while a passkey, an authenticator app or an outside
+  sign-in from before is on the account.
+- A new token for a bot takes the bot out of rooms that whoever makes the token cannot read. Direct messages and customer
+  conversations stay.
+- A sign-in provider with plain OAuth 2.0 can no longer send Relay on to another server.
+- Link previews, and everything else Relay fetches from other servers, end after a fixed time.
+- One faulty event from a connected workspace can no longer stop Relay.
+
+**Fixed**
+
+- Behind a Cloudflare Tunnel, signing out, adding a passkey, joining a channel and deleting a message failed. They work
+  there now, without a setting in your proxy.
+- When you go from one call to another, the new one no longer ends now and then.
+
+**Upgrade notes**
+
+- Open invitations keep working. Who uses one from before may have to confirm their email address.
+- Type the final token and user info URLs of a provider with plain OAuth 2.0.
+- Let somebody who is in the rooms of a bot make its new token, or add the bot to them again. Where an access policy
+  applies, put it under **Always let in** first.
+- Somebody with an unconfirmed email address who chooses a new password by mail turns notifications in the browser on
+  again.
+
+More about [these changes](upgrade-guide.md#accounts-and-bots-since-033) in the upgrade guide.
+
 ## 0.3.2
 
 1 January 2027
