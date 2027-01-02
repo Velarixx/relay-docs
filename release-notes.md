@@ -145,8 +145,8 @@ More about [private rooms](upgrade-guide.md#private-rooms-since-031) and
 
 27 December 2026
 
-**Security update: if you run 0.2.0, upgrade today.** Strangers could sign in to accounts that have no password in
-Relay, such as those of bots and of people who use a sign-in provider. After the upgrade,
+**Security, fixed in this release:** strangers could sign in to accounts that have no password in Relay, such as those
+of bots and of people who use a sign-in provider. After the upgrade,
 [check whether somebody did](upgrade-guide.md#check-for-strangers-after-the-upgrade).
 
 This version also brings passkeys, access policies, phone calls, themes and many new tools for customer service.
