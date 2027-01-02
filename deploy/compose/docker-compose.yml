@@ -49,7 +49,7 @@ services:
         condition: service_healthy
 
   relay:
-    image: ${RELAY_IMAGE:-ghcr.io/velarixx/relay:0.3.3}
+    image: ${RELAY_IMAGE:-ghcr.io/velarixx/relay:0.3.4}
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -137,7 +137,7 @@ services:
           enabled: true
           udp_port: ${LIVEKIT_TURN_PORT:-3478}
           # It refuses private addresses, and on a private network LiveKit's own is one.
-          allow_restricted_peer_cidrs: [${LIVEKIT_NODE_IP:+${LIVEKIT_NODE_IP}/32}]
+          allow_restricted_peer_cidrs: [${LIVEKIT_NODE_IP:+${LIVEKIT_NODE_IP:-}/32}]
         redis:
           address: valkey:6379
         keys:

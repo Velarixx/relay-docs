@@ -192,15 +192,65 @@ While an old server runs beside the new one, wait with adding SAML providers fro
 provider there. An old server drops **This provider vouches for email addresses**, so turn that off only when the last
 one is replaced. It also counts every Google sign-in as proof, and cuts names of SCIM groups at 80 characters.
 
+## Retention periods since 0.3.4
+
+**Read this before you upgrade when a room has a retention period of its own, and your licence has ended or will end.**
+That period now counts without a licence too. In older versions such a room followed the period of the workspace once the
+licence had ended. Where it has ended, messages in the room that are older than its own period are **deleted for good**
+within an hour after the upgrade.
+
+If you do not want that, [take a backup](#before-you-upgrade) and change the period **before** you upgrade:
+
+- **While your licence runs**, open **Administration → Retention**. Delete the period of the room, and the room follows
+  the one of the workspace. Or set it to 0, and its messages are kept for ever.
+- **When your licence has ended**, that page is closed. Change it in the database instead. The first command shows the
+  rooms with a period of their own, in days. The second makes all of them keep their messages for ever:
+
+  ```sh
+  docker compose exec postgres psql -U relay -d relay -c "select r.name, p.days from retention_policies p join rooms r on r.id = p.room_id"
+  docker compose exec postgres psql -U relay -d relay -c "update retention_policies set days = 0"
+  ```
+
+  On Kubernetes, or with a database of your own, run the same two statements there.
+
+After the upgrade, an administrator without a licence can remove the period of a room through the API only, with
+`DELETE /api/v1/admin/retention/rooms/<room id>`.
+
+## Accounts since 0.3.4
+
+**Forgot password?** now does more for an account whose email address nobody had confirmed, because somebody else can have
+made it. From then on the new password is the only thing that signs in by itself:
+
+- **Passkeys** become a second step. To use your own by itself again, try it on the sign-in page and then sign in with
+  the new password.
+- **Providers that do not vouch for email addresses** are no longer connected. Connect them again under
+  **Settings → Security**.
+- **An authenticator app or passkey that is not yours** is still asked for after the password. Ask an administrator for
+  **Reset two-factor authentication**, under **Administration → Users**. The mail about the change and the sign-in page
+  say this too.
+- **Access tokens, other devices and notifications** stop.
+
+**Look once at who chose a new password by mail before this version.** A passkey that somebody else added to such an
+account earlier can still sign in. This matters where people sign up by themselves or with an open invitation link, and
+you do not ask them to confirm their email address. Under **Administration → Audit log**, search for
+`auth.password_reset`. For each person:
+
+1. Choose **Reset two-factor authentication** under **Administration → Users**. This takes all passkeys and the
+   authenticator app away, also their own.
+2. Ask them to choose a new password with **Forgot password?** once more. Whoever else is signed in is then out.
+3. Ask them to look under **Settings → Security**, disconnect a provider that they do not know, and add their own
+   passkey or authenticator app again.
+
+While an old server runs beside the new one, a new password that is chosen there changes only the password.
+
 ## Accounts and bots since 0.3.3
 
 - **Invitations by email** now have two links, one in the mail and one on the screen. Both open the same invitation, which
   works once. Only the one in the mail confirms the email address. People who come in by the other one confirm it first
   where you ask that of everybody, and a provider or your directory can later make the account somebody else's
   ([Accounts nobody confirmed](identity.md#accounts-nobody-confirmed)).
-- **Forgot password?** confirms an email address only when the account has no passkey, no authenticator app and no connection
-  with a provider that does not vouch for email addresses. Who has one of those removes it first, and adds it again
-  afterwards.
+- **Forgot password?** confirms an email address only when the account has no passkey and no authenticator app. Who has one
+  of those removes it first, and adds it again afterwards.
 - **Notifications in the browser** stop when somebody whose email address was not confirmed chooses a new password by mail.
   **Settings → Notifications** still says **On**. To get them again, take the permission for notifications back in the
   settings of the browser, load Relay again and choose **Turn on**.

@@ -245,8 +245,8 @@ access tokens and notifications that were on it stop, and so do connections with
 not vouch for email addresses. The person gets an email about it.
 
 With SCIM, a connection stays when only one provider is in use and the person is connected to it.
-When that person has no password either, they stay signed in and get no email. With more than one,
-turn on **This provider vouches for email addresses** for your own provider before you start SCIM.
+When that person never had a password either, they stay signed in and get no email. With more than
+one, turn on **This provider vouches for email addresses** for your own provider before you start SCIM.
 Without it, somebody whom that provider brought loses the connection when SCIM finds them. It comes
 back at their next sign-in once the switch is on. **Administration → Single sign-on** warns when
 this can happen.
@@ -257,9 +257,10 @@ signed up without an invitation and never followed a link.
 
 - **An invitation:** the link in the mail confirms the email address. The one that Relay shows to whoever
   invites opens the same invitation and does not.
-- **Forgot password?** confirms it, unless the account has a passkey, an authenticator app or a
-  connection with a provider that does not vouch for email addresses. Remove those first, and add
-  them again afterwards.
+- **Forgot password?** confirms it, unless the account has a passkey or an authenticator app. Remove
+  those first, and add them again afterwards. After the new password such a passkey is only a second
+  step, until its owner has signed in with both. Providers that do not vouch for email addresses are
+  disconnected.
 
 ## Roles from groups
 

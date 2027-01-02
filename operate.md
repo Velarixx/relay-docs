@@ -14,8 +14,8 @@ Administration, extensions and search.
   is a ready-made Grafana dashboard for them. Set `METRICS_TOKEN` to keep it private.
   [Figures about calls](#figures-about-calls) are among them.
 - **Administration → Overview** shows people, rooms, messages and storage use.
-- Logs are JSON on standard output, one line per request or event, with cookies and tokens
-  removed. `LOG_LEVEL=debug` shows more while you look into a problem.
+- Logs are JSON on standard output, one line per request or event, without cookies, tokens or what
+  people wrote. `LOG_LEVEL=debug` shows more while you look into a problem.
 
 ### Customer conversations in the background
 

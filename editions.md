@@ -71,7 +71,8 @@ they can no longer sign in, and appear in a guest access report under
 
 Admins set how long messages are kept, for the workspace and per room, under
 **Administration → Retention**. A legal hold on a room or person keeps everything that would
-otherwise be deleted, until the hold is lifted.
+otherwise be deleted, until the hold is lifted. Nobody can delete a room or team with anything in it that
+a hold keeps. When a licence ends, the periods and holds that were set still count.
 
 ### Compliance export
 

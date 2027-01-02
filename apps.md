@@ -6,12 +6,13 @@ Relay works in any current browser. It also comes as a desktop app and as mobile
 show your server's own web client, so there is nothing extra to install or upgrade on the
 server.
 
-| App                               | Where to get it                                                            |
-| --------------------------------- | -------------------------------------------------------------------------- |
-| Browser                           | Open your Relay's URL; it can also be installed as an app from the browser |
-| Relay Desktop for Windows         | The installer linked from [relay.velarix.nl](https://relay.velarix.nl)     |
-| Relay Desktop for macOS and Linux | Coming; use the browser meanwhile                                          |
-| Android, iPhone and iPad          | Coming to the app stores; use the browser meanwhile                        |
+| App                       | Where to get it                                                            |
+| ------------------------- | -------------------------------------------------------------------------- |
+| Browser                   | Open your Relay's URL; it can also be installed as an app from the browser |
+| Relay Desktop for Windows | The installer linked from [relay.velarix.nl](https://relay.velarix.nl)     |
+| Relay Desktop for macOS   | The test version linked from [relay.velarix.nl](https://relay.velarix.nl)  |
+| Relay Desktop for Linux   | Coming; use the browser meanwhile                                          |
+| Android, iPhone and iPad  | Coming to the app stores; use the browser meanwhile                        |
 
 ## Relay Desktop
 
@@ -24,6 +25,10 @@ server. Only that server's pages may use the app's notifications and badge.
 The Windows installer is not code-signed yet, so Windows asks once before running it: choose
 **More info**, then **Run anyway**. It installs for the current user and updates by installing a
 newer version over it.
+
+On a Mac it is a test version, for macOS 13.3 or later. Apple has not checked it, so macOS
+refuses to open it the first time: choose **Done**, then **Open Anyway** under **System Settings →
+Privacy & Security**.
 
 ## Mobile apps
 

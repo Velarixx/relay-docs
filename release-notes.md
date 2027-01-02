@@ -5,6 +5,32 @@
 What is new in each version of Relay, newest first. Before you [upgrade](upgrade-guide.md), read the **Upgrade notes**
 of the new version and of every version in between.
 
+## 0.3.4
+
+2 January 2027
+
+**Security update: upgrade soon.** It closes the faults below, which are in earlier versions too. The
+[upgrade guide](upgrade-guide.md#accounts-since-034) says which accounts to look at afterwards.
+
+**Security**
+
+- After a new password by mail for an email address that nobody had confirmed, only that password signs in by itself.
+  A mail says what else changed on the account.
+- When an account goes to the person whose email address it has, access tokens end at the same moment as sessions.
+- Directory sync no longer keeps what somebody else left on an account that once had a password.
+- While somebody still has to choose another password, set up a second step or accept the terms, notifications and
+  emails tell them only that messages wait.
+- A room or team with messages under a legal hold can no longer be deleted.
+- A flagged message stays hidden in quotes, notifications and summaries too.
+- A room's own retention period still counts after a licence ends.
+- Warnings in the server log no longer contain text of messages.
+
+**Upgrade notes**
+
+- **Has your licence ended, and does a room have its own retention period?** It counts again: older messages there are
+  deleted for good within an hour. To keep them, follow [these steps](upgrade-guide.md#retention-periods-since-034)
+  before you upgrade.
+
 ## 0.3.3
 
 1 January 2027

@@ -50,7 +50,7 @@ Relay uses semantic versioning: `major.minor.patch`.
 | Search (Enterprise) | Built in (PostgreSQL), or OpenSearch 2.18 or newer 2.x                                                           |
 | Running it          | Docker Compose 2.24 or newer; Kubernetes with Helm 3                                                             |
 | Browsers            | The current and previous version of Chrome, Edge, Firefox and Safari                                             |
-| Apps                | Windows 10 and 11 (Relay Desktop); see [Apps](apps.md) for the others                                            |
+| Apps                | Relay Desktop on Windows 10 and 11, and as a test version on macOS 13.3 or later; see [Apps](apps.md)            |
 
 Every release is tested with PostgreSQL 18, Valkey 9, LiveKit 1.14, OpenSearch 2.18 and Chromium,
 and the deploy files in `deploy` pin the versions it was released with.
