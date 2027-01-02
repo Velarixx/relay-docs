@@ -71,7 +71,7 @@ spec:
   template:
     metadata:
       labels:
-        # A name of its own, so that Relay's Service and disruption budget leave it alone.
+        # A name of its own, so that Lockroom's Service and disruption budget leave it alone.
         app.kubernetes.io/name: {{ .Chart.Name }}-sip
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: sip

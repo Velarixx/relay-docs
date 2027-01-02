@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hands one email to Relay's "Mail to room" extension. A mail server runs it for each message to
+ * Hands one email to Lockroom's "Mail to room" extension. A mail server runs it for each message to
  * the rooms' domain, with the raw message on standard input, for example from Postfix:
  *
  *   relay-rooms unix - n n - - pipe
@@ -8,7 +8,7 @@
  *
  * with RELAY_MAIL_URL (the address shown on the extension's card) and RELAY_MAIL_TOKEN (the
  * token set there) in its environment. It needs only Node; it reads the plain-text part of the
- * message and the names of any attachments, and exits non-zero if Relay refused the mail, so the
+ * message and the names of any attachments, and exits non-zero if Lockroom refused the mail, so the
  * mail server keeps it and tries again.
  */
 import { pathToFileURL } from 'node:url';
@@ -122,7 +122,7 @@ async function main() {
     body: JSON.stringify({ ...mail, to }),
   });
   if (!res.ok) {
-    console.error(`Relay refused the mail: ${res.status}`);
+    console.error(`Lockroom refused the mail: ${res.status}`);
     process.exit(75);
   }
 }

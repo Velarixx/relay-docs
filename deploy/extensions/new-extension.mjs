@@ -65,4 +65,4 @@ mkdirSync(folder, { recursive: true });
 writeFileSync(path.join(folder, 'extension.json'), JSON.stringify(manifest, null, 2) + '\n');
 writeFileSync(path.join(folder, 'index.js'), code);
 console.log(`Created ${folder}`);
-console.log(`Set EXTENSIONS_DIR=${path.dirname(folder)} and restart Relay to see it.`);
+console.log(`Set EXTENSIONS_DIR=${path.dirname(folder)} and restart Lockroom to see it.`);

@@ -1,11 +1,11 @@
-# Relay in production on one machine: Caddy (TLS) in front of Relay, with Postgres and Valkey.
+# Lockroom in production on one machine: Caddy (TLS) in front of Lockroom, with Postgres and Valkey.
 #   cp .env.example .env   # then fill in every value marked "change me"
 #   docker compose up -d
 # With voice and video (LiveKit, see .env.example):
 #   docker compose --profile calls up -d
 # With telephony through your exchange as well (LiveKit SIP, see .env.example):
 #   docker compose --profile calls --profile telephony up -d
-# Any other Relay setting (for example S3 storage) goes in relay.env next to this file.
+# Any other Lockroom setting (for example S3 storage) goes in relay.env next to this file.
 name: relay
 
 services:
@@ -19,6 +19,8 @@ services:
     environment:
       RELAY_DOMAIN: ${RELAY_DOMAIN:?set RELAY_DOMAIN in .env}
       LIVEKIT_DOMAIN: ${LIVEKIT_DOMAIN:-}
+      # CARD_DOMAIN: ${CARD_DOMAIN}
+      # CARD_PROXY_SECRET: ${CARD_PROXY_SECRET}
       # Caddy gets and renews a certificate for the domain by itself (Let's Encrypt or ZeroSSL);
       # for "localhost" it uses its own local certificate authority. The config lives here so the
       # stack needs no files besides this one and .env.
@@ -31,6 +33,35 @@ services:
             -Server
           }
         }
+        ## Signing in with a client certificate or smart card (Enterprise). Lines with ## only
+        ## explain and stay as they are.
+        ## 1. Put these four lines in place of "reverse_proxy relay:3000" above. They take both
+        ##    headers away from whatever a browser sends:
+        ##      reverse_proxy relay:3000 {
+        ##        header_up -Client-Cert
+        ##        header_up -Relay-Proxy-Secret
+        ##      }
+        ## 2. Take the "# " away from every line with a single # below, up to the last one: "# }".
+        ## 3. Do the same at CARD_DOMAIN and CARD_PROXY_SECRET above and at card-issuers.pem under
+        ##    volumes, and set the first two in .env. Lockroom shows the secret under
+        ##    Administration → Single sign-on.
+        # {$$CARD_DOMAIN} {
+        #   tls {
+        #     client_auth {
+        #       mode request
+        #       trust_pool file /etc/caddy/card-issuers.pem
+        #     }
+        #   }
+        #   handle /api/v1/auth/certificate/* {
+        #     reverse_proxy relay:3000 {
+        #       header_up Client-Cert ":{http.request.tls.client.certificate_der_base64}:"
+        #       header_up Relay-Proxy-Secret "{$$CARD_PROXY_SECRET}"
+        #     }
+        #   }
+        #   handle {
+        #     respond 404
+        #   }
+        # }
     command:
       - sh
       - -c
@@ -44,12 +75,13 @@ services:
     volumes:
       - caddy-data:/data
       - caddy-config:/config
+      # - ./card-issuers.pem:/etc/caddy/card-issuers.pem:ro
     depends_on:
       relay:
         condition: service_healthy
 
   relay:
-    image: ${RELAY_IMAGE:-ghcr.io/velarixx/relay:0.3.4}
+    image: ${RELAY_IMAGE:-ghcr.io/velarixx/lockroom:0.4.0}
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -57,7 +89,7 @@ services:
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
-    # Every other Relay setting (see "Settings from the environment" in the guides), one per line.
+    # Every other Lockroom setting (see "Settings from the environment" in the guides), one per line.
     # So does PASSWORD_SIGN_IN_RESET=true, for one start, when nobody gets in since passwords were
     # turned off: everyone may then sign in with a password again.
     env_file:
@@ -174,7 +206,7 @@ services:
       valkey:
         condition: service_healthy
 
-  # Telephony (Enterprise), with `--profile telephony` beside `calls`: calls between Relay and your
+  # Telephony (Enterprise), with `--profile telephony` beside `calls`: calls between Lockroom and your
   # telephone exchange. Open its ports to the address of the exchange only.
   sip:
     image: livekit/sip:v1.30.0
@@ -283,7 +315,7 @@ services:
         find /relay/files -mindepth 1 -delete
         cp -R "$$from/files/." /relay/files/
         chown -R 1000:1000 /relay/files
-        echo "restored backups/$$name; start Relay again with: docker compose up -d"
+        echo "restored backups/$$name; start Lockroom again with: docker compose up -d"
       - restore
 
 volumes:

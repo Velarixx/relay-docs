@@ -1,8 +1,8 @@
-# Relay needs Postgres, Valkey and (with more than one replica) S3-compatible storage.
-# Bring your own; this chart runs Relay itself.
+# Lockroom needs Postgres, Valkey and (with more than one replica) S3-compatible storage.
+# Bring your own; this chart runs Lockroom itself.
 
 image:
-  repository: ghcr.io/velarixx/relay
+  repository: ghcr.io/velarixx/lockroom
   tag: ''
   pullPolicy: IfNotPresent
 
@@ -64,7 +64,7 @@ sip:
   address: ''
   port: 5060
   rtpPorts: 10000-10099
-  # A Secret of type kubernetes.io/tls, for TLS. The exchange uses it to call Relay, and to say that
+  # A Secret of type kubernetes.io/tls, for TLS. The exchange uses it to call Lockroom, and to say that
   # the other side hung up. Empty means no TLS here.
   tls:
     secretName: ''
@@ -105,6 +105,35 @@ ingress:
   tls:
     enabled: true
     secretName: relay-tls
+  # Signing in with a client certificate or smart card (Enterprise), with ingress-nginx. Lockroom shows
+  # the lines for an Ingress of its own, on the address where the card is asked for, under
+  # Administration → Single sign-on. This keeps browsers from sending the same headers themselves:
+  # annotations:
+  #   nginx.ingress.kubernetes.io/configuration-snippet: |
+  #     proxy_set_header Client-Cert "";
+  #     proxy_set_header Relay-Proxy-Secret "";
+  # ingress-nginx takes lines like these only with allow-snippet-annotations "true" and
+  # annotations-risk-level "Critical" in its own ConfigMap.
+  # And this is what asks for the card there, on an Ingress for /api/v1/auth/certificate/ alone, in
+  # the namespace of Lockroom. Put that in place of NAMESPACE. Its service is the name of the release
+  # with -relay behind it: relay-relay after "helm install relay". The secret card-issuers in the
+  # same namespace holds the certificates of the issuers as ca.crt. To refuse withdrawn cards,
+  # add ca.crl to it: then ca.crt needs every authority up to the root, and ca.crl a list of
+  # withdrawn cards from each of them, or no card works.
+  #   nginx.ingress.kubernetes.io/auth-tls-secret: NAMESPACE/card-issuers
+  #   nginx.ingress.kubernetes.io/auth-tls-verify-client: optional_no_ca
+  #   nginx.ingress.kubernetes.io/server-snippet: |
+  #     error_page 495 = @judged_by_lockroom;
+  #     location @judged_by_lockroom {
+  #       rewrite ^ $uri last;
+  #     }
+  #   nginx.ingress.kubernetes.io/configuration-snippet: |
+  #     set $card $ssl_client_escaped_cert;
+  #     if ($ssl_client_verify ~ "revoked|CRL") {
+  #       set $card "";
+  #     }
+  #     proxy_set_header Client-Cert $card;
+  #     proxy_set_header Relay-Proxy-Secret "the secret that Lockroom showed";
 
 resources:
   requests:
