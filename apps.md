@@ -9,7 +9,7 @@ your own server, so you do not have to install or upgrade anything extra on the 
 | ---------------------------- | ---------------------------------------------------------------------------- |
 | Browser                      | Open your Lockroom's URL. You can also install it as an app from the browser |
 | Lockroom Desktop for Windows | The installer linked from [lockroom.nl](https://lockroom.nl)                 |
-| Lockroom Desktop for macOS   | Coming as a test version; use the browser meanwhile                          |
+| Lockroom Desktop for macOS   | The test version linked from [lockroom.nl](https://lockroom.nl)              |
 | Lockroom Desktop for Linux   | Coming; use the browser meanwhile                                            |
 | Android                      | A preview, with no download yet; use the browser meanwhile                   |
 | iPhone and iPad              | Coming to the App Store; use the browser meanwhile                           |
@@ -26,11 +26,12 @@ anyway**. It installs for the current user. To update, install the newer version
 
 ### On a Mac
 
-There is no download for the Mac at the moment. This is what the test version does.
-
-It runs on macOS 13.3 and later, on Macs with Apple silicon and with an Intel processor. It was tested on
+The test version runs on macOS 13.3 and later, on Macs with Apple silicon and with an Intel processor. It was tested on
 macOS 27 only. Apple has not checked it, so your Mac refuses to open it the first time: choose **Done**, then **Open
 Anyway** under **System Settings → Privacy & Security**.
+
+Do you still have the old Relay app? Quit it first, move it to the Trash, and then open Lockroom. While Relay is open,
+Lockroom closes again without showing a window.
 
 - **The menu bar** is in the language of your Mac, and has an **Edit** menu for undo, copy and paste.
 - **Notifications:** your Mac asks once whether Lockroom may send them. Allow it. The unread count on the icon needs this

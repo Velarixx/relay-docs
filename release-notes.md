@@ -21,6 +21,7 @@ are. The [upgrade guide](upgrade-guide.md#the-new-name-since-040) lists what you
   whom you hide your status.
 - **[Recent sign-ins](user-guide.md#recent-sign-ins)** to your account, and an email when it is used on a new device.
 - You can change your own email address.
+- **[Lockroom Desktop for macOS](apps.md#on-a-mac)**, as a test version.
 - **[Notifications without internet on Android](closed-networks.md#android-phones), as a preview:** the app connects to
   your server directly. It is not in an app store yet.
 - **Voice call and Video call** are two buttons at the top of every conversation, on profiles, under **People** and in
@@ -124,7 +125,8 @@ are. The [upgrade guide](upgrade-guide.md#the-new-name-since-040) lists what you
 - The rules for the mobile app were tested in the iOS simulator and only partly on Android, not on real phones.
 - The Android app is a preview. We tested it on an emulated phone with Android 16, not on real phones, and it has no
   download yet.
-- [Lockroom Desktop for macOS](apps.md#on-a-mac) has no download yet. It is coming as a test version.
+- Lockroom Desktop for macOS is a test version that Apple has not checked. We tested it on macOS 27 with Apple silicon,
+  not on older versions or on a Mac with an Intel processor.
 - An iPhone or iPad without internet gets no notifications while Lockroom is closed.
 - Client certificates were tested with nginx and Caddy. Their configuration for Kubernetes was not tested in a cluster.
 - The outside policy service was tested with a stand-in that follows OpenID AuthZEN 1.0, not with a real product.

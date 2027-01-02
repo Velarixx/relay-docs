@@ -172,8 +172,9 @@ are, and everyone signs in the same way.
 2. The image is now `ghcr.io/velarixx/lockroom`. Change it in `RELAY_IMAGE`, or in `image.repository` with Helm. The old
    name still works for now, because new versions are also published as `ghcr.io/velarixx/relay`.
 3. Install Lockroom Desktop once. On Windows, the installer removes Relay and keeps the server and the sign-in. If you
-   open phone numbers with the app, choose Lockroom once under **Default apps** in Windows. There is no Lockroom Desktop
-   for the Mac yet, so keep using Relay there.
+   open phone numbers with the app, choose Lockroom once under **Default apps** in Windows. On a Mac, quit the
+   old Relay app first, move it to the Trash, and then open Lockroom. While Relay is open, Lockroom closes again without
+   showing a window. Apple has not checked this test version, so [your Mac stops it the first time](apps.md#on-a-mac).
 4. If somebody has a mail rule for the sender "Relay", change it. Mail now comes from "Lockroom", unless your workspace
    uses its own name or you chose another sender. Scripts that look for downloads called `relay-export-...` or
    `relay-audit-log.csv` need the new names, which begin with `lockroom-`.
