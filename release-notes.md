@@ -9,7 +9,7 @@ of the new version and of every version in between.
 
 2 January 2027
 
-**Security update: upgrade soon.** It closes the faults below, which are in earlier versions too. The
+This release fixes the security faults below, which are in earlier versions too. The
 [upgrade guide](upgrade-guide.md#accounts-since-034) says which accounts to look at afterwards.
 
 **Security**
@@ -35,8 +35,7 @@ of the new version and of every version in between.
 
 1 January 2027
 
-**Security update: upgrade soon.** It closes the faults below, which are in earlier versions too, and brings nothing
-new.
+This release fixes the security faults below, which are in earlier versions too, and brings nothing new.
 
 **Security**
 
@@ -71,8 +70,7 @@ More about [these changes](upgrade-guide.md#accounts-and-bots-since-033) in the 
 
 1 January 2027
 
-**Security update: upgrade soon, above all when Relay can be reached from the internet.** It closes the faults below
-and brings nothing else.
+This release fixes the security faults below, and brings nothing else.
 
 **Security**
 
